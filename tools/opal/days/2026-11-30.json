@@ -1,0 +1,59 @@
+{
+ "offset": 30,
+ "posts": [
+  {
+   "slug": "o_2026-11-30_a",
+   "theme": "light",
+   "template": "listing",
+   "args": {
+    "seed": 193,
+    "kicker_txt": "HOOKS THAT WORK",
+    "head": [
+     "The first second",
+     "*decides everything"
+    ],
+    "numbered": true,
+    "items": [
+     [
+      "A bold claim",
+      "Lead with the result, not the reason"
+     ],
+     [
+      "A direct question",
+      "Talk to one trader, not everyone"
+     ],
+     [
+      "A real number",
+      "Specific beats vague, every time"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "o_2026-11-30_b",
+   "theme": "navy",
+   "template": "stat",
+   "args": {
+    "seed": 197,
+    "kicker_txt": "DONE-FOR-YOU VOLUME",
+    "number": "20",
+    "label": "reels a day, done for you",
+    "body": "On Instagram, Facebook & X. Plus 14 a day on TikTok, paced to keep your account safe.",
+    "source": "Main Page Package · £1,500/month"
+   }
+  },
+  {
+   "slug": "o_2026-11-30_c",
+   "theme": "light",
+   "template": "cta",
+   "args": {
+    "seed": 211,
+    "head": [
+     "Book a call today.",
+     "*Live in 7 days."
+    ],
+    "sub": "Call · brand kit & grid plan · first batch"
+   }
+  }
+ ]
+}
