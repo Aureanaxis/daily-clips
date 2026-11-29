@@ -1,0 +1,6 @@
+{"n":23,"slug":"e23_double_bottom","theme":"light","hook":"What is a double bottom?","chart_title":"Double bottom",
+"candles":[[120,120.5,116,116.5],[116.5,117,112,112.5],[112.5,113,107.5,108],[108,111.5,107.6,111],[111,114.5,110.5,114],[114,114.5,111,111.5],[111.5,112,108.2,109],[109,111.2,107.8,110.8],[110.8,114,110.4,113.6],[113.6,116.8,113.2,116.4],[116.4,119.5,116,119],[119,121.5,117.8,118.4],[118.4,123,118,122.6]],
+"marks":[{"type":"hline","y":114.5,"label":"Neckline"},{"type":"tag","i":2,"text":"Low 1","pos":"below"},{"type":"ring","i":7},{"type":"tag","i":7,"text":"Low 2 holds","pos":"below"},{"type":"tag","i":9,"text":"Close above","pos":"above"}],
+"explain":"A double bottom forms when price tests the same low twice and fails to break it. Sellers are running out of steam.",
+"how_title":"How to use it","bullets":["Spot two lows at roughly the same level","Mark the neckline between them","Wait for a candle close above the neckline"],
+"cover_sub":"When sellers fail twice."}
