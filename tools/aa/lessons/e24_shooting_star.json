@@ -1,0 +1,6 @@
+{"n":24,"slug":"e24_shooting_star","theme":"light","hook":"What is a shooting star candle?","chart_title":"Shooting star",
+"candles":[[100,101.2,99.6,101],[101,102.6,100.7,102.3],[102.3,103,101.8,102.8],[102.8,104.6,102.5,104.3],[104.3,105.4,103.9,105.1],[105.1,106.6,104.8,106.3],[106.3,109.8,106,106.7],[106.7,107,104.9,105.2],[105.2,105.6,103.4,103.8],[103.8,104.3,102.6,102.9],[102.9,103.4,101.5,101.8],[101.8,102.4,100.9,101.4]],
+"marks":[{"type":"ring","i":6},{"type":"tag","i":6,"text":"Long upper wick","pos":"above"},{"type":"hline","y":106,"label":"Star low"},{"type":"tag","i":7,"text":"Close below","pos":"below"}],
+"explain":"A shooting star has a small body at the bottom and a long upper wick. Buyers pushed price up, but sellers slammed it back down.",
+"how_title":"How to use it","bullets":["Look for it after a clear move up","Upper wick at least twice the body","Wait for the next candle to close below it"],
+"cover_sub":"When buyers get rejected."}
