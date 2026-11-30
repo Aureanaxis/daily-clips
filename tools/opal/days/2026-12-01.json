@@ -1,0 +1,16 @@
+{
+ "offset": 33,
+ "posts": [
+  {"slug": "o_2026-12-01_a", "theme": "navy", "template": "statement",
+   "args": {"seed": 223, "kicker_txt": "PRIVACY FIRST", "head": ["Your page.", "*Your rules."],
+    "body": "We can post everything for you, or drop every reel into your private Google Drive so you post it yourself.",
+    "sub": "You trade. We post.", "size": 104}},
+  {"slug": "o_2026-12-01_b", "theme": "light", "template": "listing",
+   "args": {"seed": 227, "kicker_txt": "CLIPPING PAGES", "head": ["One page", "reaches some.", "*More pages", "*reach more."], "numbered": false,
+    "items": [["14 clips a day", "On every extra clipping page"], ["£1,000 per page", "Add as many as you need"], ["One brand, more reach", "Every page points back to you"]]}},
+  {"slug": "o_2026-12-01_c", "theme": "navy", "template": "myth",
+   "args": {"seed": 233, "myth_txt": "Your grid doesn't matter anymore.",
+    "fact_head": ["Your grid is your", "*first impression"],
+    "fact_body": "New visitors check your profile before they ever DM. We plan the grid so every tile looks like one brand."}}
+ ]
+}
