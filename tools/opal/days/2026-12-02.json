@@ -1,0 +1,12 @@
+{
+ "offset": 36,
+ "posts": [
+  {"slug": "o_2026-12-02_a", "theme": "light", "template": "statement",
+   "args": {"seed": 241, "kicker_txt": "VIEWS VS DMS", "head": ["Views are nice.", "*DMs pay."],
+    "body": "Every reel we post ends with one clear next step, so viewers turn into conversations, not just likes.",
+    "sub": "You trade. We post.", "size": 104}},
+  {"slug": "o_2026-12-02_c", "theme": "light", "template": "listing",
+   "args": {"seed": 247, "kicker_txt": "WHO WE WORK WITH", "head": ["Built for", "*trading brands"], "numbered": false,
+    "items": [["Prop firms", "Daily reach for your challenges"], ["Brokers & IBs", "A steady flow of new traders"], ["Educators", "Your lessons, clipped and posted"], ["VIP communities", "Keep members and fill new seats"]]}}
+ ]
+}

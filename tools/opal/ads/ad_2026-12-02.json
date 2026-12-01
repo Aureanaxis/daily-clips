@@ -1,0 +1,9 @@
+{"slug":"opal_ad_2026-12-02","music":"opal_theme_d.m4a","scenes":[
+ {"template":"statement","args":{"seed":251,"kicker_txt":"QUICK QUESTION","head":["A new trader","*just found","*your page."],"size":110},"vo":"A new trader just found your page. What do they see?"},
+ {"template":"statement","args":{"seed":252,"kicker_txt":"THE PROBLEM","head":["Last post:","*weeks ago."],"body":"A quiet page tells new visitors your brand has gone quiet too.","size":110},"vo":"If your last post was weeks ago, they scroll straight past."},
+ {"template":"stat","args":{"seed":253,"kicker_txt":"WHAT WE DO","number":"20","label":"reels a day","body":"Edited, captioned and posted for you.","source":null},"vo":"We fix that with twenty reels a day, done for you."},
+ {"template":"listing","args":{"seed":254,"kicker_txt":"EVERY PLATFORM","head":["Live on","*every platform"],"items":[["Instagram, Facebook & X","20 reels a day"],["TikTok","14 a day, paced to avoid bans"],["YouTube Shorts","5 a day"]],"numbered":false},"vo":"Instagram, Facebook, X, TikTok and YouTube. Every single day."},
+ {"template":"stat","args":{"seed":255,"kicker_txt":"LAST 60 DAYS","number":"4.36M","label":"views","body":"97% from people who didn't follow yet.","source":"Instagram Insights · trading pages we run"},"vo":"The trading pages we run hit four point three six million views in sixty days."},
+ {"template":"statement","args":{"seed":256,"kicker_txt":"YOUR JOB","head":["You trade.","*We post."],"size":120},"vo":"You trade. We post."},
+ {"template":"cta","args":{"seed":257,"head":["First impressions,","*every day."],"sub":"Book your free call today."},"vo":"Opal Marketing. D.M. us “Opal” to book your call."}
+]}
