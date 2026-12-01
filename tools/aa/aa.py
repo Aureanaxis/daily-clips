@@ -1,4 +1,15 @@
-"""Aurean Axis render kit — "GOLD 101" educational reels + IB/join promo reels.
+"""!!! FOUNDER REELS (added 1 Dec 2026 – read before the CHECKERED GRID check) !!!
+A separate daily task ("Founder-story reels", kit in tools/founder/, log tools/founder/history.tsv) posts a
+BRANDED founder-story reel on @aureanaxis every MONDAY, WEDNESDAY and FRIDAY at 14:30 UK (Instagram REEL +
+Facebook REEL + TikTok; captions contain #meetthefounder). Jakub asked for these. In the grid they are real
+reels with a fixed theme: cover 1300 ms = LIGHT, cover 2600 ms = DARK (same cover rule as yours).
+  - NEVER re-render, move, delete or re-theme a founder reel – you can't (it isn't an aa.py reel).
+  - Treat it as a fixed tile: pick YOUR reels' themes around it (the lesson before it and the promo after it,
+    and anything later) so no two consecutive Instagram REELs share a theme. If that needs one of your
+    already-scheduled reels flipped, re-render THAT reel (same content, other theme) as the grid rules say.
+  - Never schedule your own reel within 15 minutes of 14:30 on those days.
+
+Aurean Axis render kit — "GOLD 101" educational reels + IB/join promo reels.
 
 Usage:
   python3 aa.py lesson spec.json out_dir      -> out_dir/<slug>.mp4, <slug>_cover_light.jpg, <slug>.json (cover info)
