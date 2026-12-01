@@ -855,6 +855,20 @@
      ]
     },
     {
+     "pool": "weld",
+     "kicker": "12-HOUR NIGHT SHIFTS?",
+     "lines": [
+      [
+       "THOSE ARE",
+       0
+      ],
+      [
+       "DONE.",
+       1
+      ]
+     ]
+    },
+    {
      "pool": "life",
      "kicker": "OFFICE?",
      "lines": [
