@@ -1,0 +1,6 @@
+{"n":25,"slug":"e25_head_shoulders","theme":"light","hook":"What is a head and shoulders?","chart_title":"Head & shoulders",
+"candles":[[100,101,99.6,100.8],[100.8,102.4,100.5,102.1],[102.1,104.2,101.9,103.9],[103.9,104.3,102.6,102.8],[102.8,103.1,101.8,102.1],[102.1,104.6,101.9,104.4],[104.4,106.4,104.1,106.1],[106.1,106.3,103.6,103.9],[103.9,104.1,101.9,102.2],[102.2,103.8,102,103.6],[103.6,104.1,102.9,103.1],[103.1,103.3,101.6,101.7],[101.7,102,100.1,100.4],[100.4,100.8,99.1,99.4]],
+"marks":[{"type":"tag","i":2,"text":"Shoulder","pos":"above"},{"type":"tag","i":6,"text":"Head","pos":"above"},{"type":"tag","i":9,"text":"Shoulder","pos":"above"},{"type":"hline","y":102,"label":"Neckline"},{"type":"ring","i":11}],
+"explain":"Price makes a high, a higher high, then a lower high. Buyers are running out of steam, and the neckline is the level that matters.",
+"how_title":"How to use it","bullets":["Mark the neckline under both dips","Wait for a candle to close below it","Never call it before the break"],
+"cover_sub":"When an uptrend runs out of steam."}
