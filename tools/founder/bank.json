@@ -1,5 +1,5 @@
 {
- "_rules": "Seed bank of founder-story headlines. Every line here is based on facts Jakub has stated. 'aa' = Aurean Axis (branded, kicker usually MEET THE FOUNDER or a chapter word; NEVER income, profits, money made, lifestyle flexing or 'retired my mum' on aa - FCA). 'jx' = jakub.xau trial reels (no branding, personal, relatable, number/'I' hooks). pool = which footage pool in footage.tsv fits. When the bank runs out, write NEW beats in the same style from the facts list only - never invent other facts or numbers.",
+ "_rules": "Founder STORIES: each reel is 3-5 short scenes (~3.2 s each, hook scene 3.6 s) told in order, each scene with its own footage from the scene's pool + a big serif headline, then (Aurean Axis only) an end card with the logo, a closing line and a DM pill. Facts only from the facts list. aa = Aurean Axis (branded; NEVER income, profits, money made, cars/jets, 'retired my mum'). jx = jakub.xau trial reels (no branding, no end card, personal; ends on a punchline scene). When stories run out, write NEW ones in this style.",
  "facts": [
   "born in Poland, moved to the UK at 9 (dad moved first)",
   "was a welder by trade; did 12-hour night shifts",
@@ -13,44 +13,1240 @@
   "built Aurean Axis: education first, not a signals group; daily live sessions, free in-person events in Leeds",
   "members call him The Wizard"
  ],
- "beats": [
-  {"id":"aa01","brand":"aa","pool":"weld","kicker":"MEET THE FOUNDER","lines":[["I RAN THE BEST",0],["FAB COMPANY IN",0],["WEST YORKSHIRE.",1]]},
-  {"id":"aa02","brand":"aa","pool":"weld","kicker":"MEET THE FOUNDER","lines":[["I SWAPPED THE",0],["WELDING MASK",0],["FOR THE CHARTS.",1]]},
-  {"id":"aa03","brand":"aa","pool":"charts","kicker":"THE HARD PART","lines":[["I LOST OVER",0],["£65,000",1],["LEARNING TO TRADE.",1]]},
-  {"id":"aa04","brand":"aa","pool":"charts","kicker":"MEET THE FOUNDER","lines":[["IT TOOK ME",0],["4 YEARS",0],["BEFORE IT CLICKED.",1]]},
-  {"id":"aa05","brand":"aa","pool":"weld","kicker":"BEFORE THE CHARTS","lines":[["12-HOUR",0],["NIGHT SHIFTS.",0],["THEN I LEARNED",1],["TO TRADE.",1]]},
-  {"id":"aa06","brand":"aa","pool":"community","kicker":"WHY I BUILT THIS","lines":[["NOBODY SHOWED",0],["ME THE WAY.",0],["SO I BUILT",1],["AUREAN AXIS.",1]]},
-  {"id":"aa07","brand":"aa","pool":"community","kicker":"EDUCATION FIRST","lines":[["NOT ANOTHER",0],["SIGNALS GROUP.",0],["A CLASSROOM.",1]]},
-  {"id":"aa08","brand":"aa","pool":"city","kicker":"MEET THE FOUNDER","lines":[["POLAND TO",0],["THE UK",0],["AT 9 YEARS OLD.",1]]},
-  {"id":"aa09","brand":"aa","pool":"charts","kicker":"THE METHOD","lines":[["FIBS ON THE DAILY.",0],["SMC CONFLUENCE.",0],["CANDLE-CLOSE",1],["CONFIRMATION.",1]]},
-  {"id":"aa10","brand":"aa","pool":"weld","kicker":"FROM THE TOOLS","lines":[["SAME STEADY",0],["HANDS.",0],["NO MORE SPARKS.",1]]},
-  {"id":"aa11","brand":"aa","pool":"charts","kicker":"EVERY WEEKDAY","lines":[["6AM UK.",0],["LIVE ON TIKTOK.",0],["EVERY TRADE",1],["ON SCREEN.",1]]},
-  {"id":"aa12","brand":"aa","pool":"community","kicker":"THE COMMUNITY","lines":[["ONE WELDER",0],["WITH A LAPTOP.",0],["NOW A ROOM",1],["FULL OF TRADERS.",1]]},
-  {"id":"aa13","brand":"aa","pool":"charts","kicker":"THE LESSON","lines":[["I STOPPED",0],["CHASING TRADES.",0],["I STARTED",1],["WAITING.",1]]},
-  {"id":"aa14","brand":"aa","pool":"community","kicker":"IN PERSON","lines":[["FREE LIVE",0],["TRADING EVENTS.",0],["IN LEEDS.",1]]},
-  {"id":"aa15","brand":"aa","pool":"city","kicker":"THE MISSION","lines":[["NEXT YEAR:",0],["TWO CHARITIES.",0],["THAT'S THE",1],["REAL GOAL.",1]]},
-  {"id":"aa16","brand":"aa","pool":"charts","kicker":"THE RULE","lines":[["HALF RIGHT",0],["IS STILL",0],["WRONG.",1]]},
-  {"id":"aa17","brand":"aa","pool":"weld","kicker":"MEET THE FOUNDER","lines":[["A WELDER",0],["TEACHING GOLD?",0],["4 YEARS",1],["IN THE MAKING.",1]]},
-  {"id":"aa18","brand":"aa","pool":"community","kicker":"WHY THEY STAY","lines":[["LIVE SESSIONS.",0],["REAL MENTORS.",0],["EVERY DAY.",1]]},
-  {"id":"jx01","brand":"jx","pool":"weld","kicker":"3 YEARS AGO","lines":[["I WAS UNDER",0],["A WELDING MASK",0],["12 HOURS",1],["A DAY.",1]]},
-  {"id":"jx02","brand":"jx","pool":"life","kicker":"2026","lines":[["I RETIRED",0],["MY MUM.",0],["BEST THING",1],["I'VE EVER DONE.",1]]},
-  {"id":"jx03","brand":"jx","pool":"weld","kicker":"FROM THE TOOLS","lines":[["BEST FAB COMPANY",0],["IN WEST YORKSHIRE.",0],["THEN I",1],["WALKED AWAY.",1]]},
-  {"id":"jx04","brand":"jx","pool":"charts","kicker":"£65,000","lines":[["THAT'S WHAT",0],["LEARNING",0],["COST ME.",1]]},
-  {"id":"jx05","brand":"jx","pool":"charts","kicker":"4 YEARS","lines":[["OF LOSING",0],["BEFORE IT",0],["CLICKED.",1]]},
-  {"id":"jx06","brand":"jx","pool":"life","kicker":"AGE 9","lines":[["POLAND",0],["TO THE UK.",0],["NOW I WORK",1],["FROM ANYWHERE.",1]]},
-  {"id":"jx07","brand":"jx","pool":"weld","kicker":"NIGHT SHIFTS","lines":[["12 HOURS.",0],["EVERY NIGHT.",0],["NOW I CHOOSE",1],["MY HOURS.",1]]},
-  {"id":"jx08","brand":"jx","pool":"weld","kicker":"BIG BRO SAID","lines":[["RUSH A WELD,",0],["GRIND IT OUT.",0],["SAME RULE",1],["ON THE CHARTS.",1]]},
-  {"id":"jx09","brand":"jx","pool":"life","kicker":"THE PLAN","lines":[["TWO CHARITIES",0],["NEXT YEAR.",0],["THAT'S WHY",1],["I DO THIS.",1]]},
-  {"id":"jx10","brand":"jx","pool":"charts","kicker":"5AM","lines":[["USED TO BE",0],["FOR WORK.",0],["NOW IT'S FOR",1],["THE LONDON OPEN.",1]]},
-  {"id":"jx11","brand":"jx","pool":"weld","kicker":"SPARKS TO CHARTS","lines":[["SAME STEADY",0],["HANDS.",0],["DIFFERENT",1],["SCREEN.",1]]},
-  {"id":"jx12","brand":"jx","pool":"life","kicker":"THEY LAUGHED","lines":[["A WELDER",0],["TRADING GOLD?",0],["4 YEARS LATER.",1]]},
-  {"id":"jx13","brand":"jx","pool":"charts","kicker":"WHAT CHANGED","lines":[["I STOPPED",0],["CHASING.",0],["STARTED",1],["WAITING.",1]]},
-  {"id":"jx14","brand":"jx","pool":"life","kicker":"NOW","lines":[["ONE LAPTOP.",0],["ANY COUNTRY.",0],["SAME ROUTINE.",1]]},
-  {"id":"jx15","brand":"jx","pool":"weld","kicker":"LIL BRO ASKED","lines":[["WHERE'S YOUR",0],["HI-VIS?",0],["IT'S A HOODIE",1],["NOW.",1]]},
-  {"id":"jx16","brand":"jx","pool":"charts","kicker":"FEB 2026","lines":[["THE MONTH",0],["IT FINALLY",0],["CLICKED.",1]]},
-  {"id":"jx17","brand":"jx","pool":"weld","kicker":"BEFORE ALL THIS","lines":[["I WAS",0],["A WELDER.",0],["STILL AM,",1],["DEEP DOWN.",1]]},
-  {"id":"jx18","brand":"jx","pool":"life","kicker":"MY WHY","lines":[["LOOKING AFTER",0],["MY FAMILY.",0],["THAT'S IT.",1]]},
-  {"id":"jx19","brand":"jx","pool":"charts","kicker":"THE WIZARD","lines":[["THAT'S WHAT",0],["MY MEMBERS",0],["CALL ME.",1]]},
-  {"id":"jx20","brand":"jx","pool":"weld","kicker":"3 YEARS","lines":[["RUNNING MY OWN",0],["FAB BUSINESS.",0],["THEN THE",1],["CHARTS.",1]]}
+ "stories": [
+  {
+   "id": "aa01",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "MEET THE FOUNDER",
+     "lines": [
+      [
+       "BEFORE THE",
+       0
+      ],
+      [
+       "CHARTS,",
+       0
+      ],
+      [
+       "I WAS A WELDER.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "weld",
+     "kicker": "3 YEARS",
+     "lines": [
+      [
+       "I RAN THE BEST",
+       0
+      ],
+      [
+       "FAB COMPANY IN",
+       0
+      ],
+      [
+       "WEST YORKSHIRE.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "THEN I FOUND GOLD",
+     "lines": [
+      [
+       "I LOST OVER",
+       0
+      ],
+      [
+       "£65,000",
+       1
+      ],
+      [
+       "LEARNING IT.",
+       0
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "FEBRUARY 2026",
+     "lines": [
+      [
+       "IT FINALLY",
+       0
+      ],
+      [
+       "CLICKED.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "community",
+     "kicker": "NOW",
+     "lines": [
+      [
+       "I TEACH IT",
+       0
+      ],
+      [
+       "LIVE, EVERY DAY.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "EDUCATION FIRST.",
+      1
+     ],
+     [
+      "NOT SIGNALS.",
+      0
+     ]
+    ],
+    "pill": "DM \"GOLD\""
+   }
+  },
+  {
+   "id": "aa02",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "MEET THE FOUNDER",
+     "lines": [
+      [
+       "12-HOUR",
+       0
+      ],
+      [
+       "NIGHT SHIFTS.",
+       0
+      ],
+      [
+       "UNDER A MASK.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "ON MY DAYS OFF",
+     "lines": [
+      [
+       "I WAS LEARNING",
+       0
+      ],
+      [
+       "TO TRADE GOLD.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "4 YEARS",
+     "lines": [
+      [
+       "OF MISTAKES.",
+       0
+      ],
+      [
+       "NO MENTOR.",
+       0
+      ],
+      [
+       "NO STRUCTURE.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "community",
+     "kicker": "SO I BUILT",
+     "lines": [
+      [
+       "THE THING I",
+       0
+      ],
+      [
+       "NEVER HAD.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "AUREAN AXIS.",
+      1
+     ],
+     [
+      "LEARN IT LIVE.",
+      0
+     ]
+    ],
+    "pill": "DM \"GOLD\""
+   }
+  },
+  {
+   "id": "aa03",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "MEET THE FOUNDER",
+     "lines": [
+      [
+       "I SWAPPED THE",
+       0
+      ],
+      [
+       "WELDING MASK",
+       0
+      ],
+      [
+       "FOR THE CHARTS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "THE METHOD",
+     "lines": [
+      [
+       "FIBS ON THE",
+       0
+      ],
+      [
+       "DAILY & WEEKLY.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "CONFLUENCE",
+     "lines": [
+      [
+       "SMC ZONES THAT",
+       0
+      ],
+      [
+       "LINE UP.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "THE RULE",
+     "lines": [
+      [
+       "WAIT FOR THE",
+       0
+      ],
+      [
+       "CANDLE CLOSE.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "THE SAME STRATEGY",
+      0
+     ],
+     [
+      "I USE EVERY DAY.",
+      1
+     ]
+    ],
+    "pill": "DM \"GOLD\""
+   }
+  },
+  {
+   "id": "aa04",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "city",
+     "kicker": "MEET THE FOUNDER",
+     "lines": [
+      [
+       "POLAND TO",
+       0
+      ],
+      [
+       "THE UK",
+       0
+      ],
+      [
+       "AT 9 YEARS OLD.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "weld",
+     "kicker": "AT WORK",
+     "lines": [
+      [
+       "I BECAME",
+       0
+      ],
+      [
+       "A WELDER.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "weld",
+     "kicker": "THEN",
+     "lines": [
+      [
+       "MY OWN",
+       0
+      ],
+      [
+       "FAB BUSINESS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "THEN GOLD",
+     "lines": [
+      [
+       "4 YEARS",
+       0
+      ],
+      [
+       "TO GET IT RIGHT.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "NOW I TEACH IT,",
+      0
+     ],
+     [
+      "LIVE, EVERY DAY.",
+      1
+     ]
+    ],
+    "pill": "DM \"GOLD\""
+   }
+  },
+  {
+   "id": "aa05",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "charts",
+     "kicker": "THE HARD PART",
+     "lines": [
+      [
+       "I LOST OVER",
+       0
+      ],
+      [
+       "£65,000",
+       1
+      ],
+      [
+       "LEARNING TO TRADE.",
+       0
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "WHY?",
+     "lines": [
+      [
+       "NO MENTOR.",
+       0
+      ],
+      [
+       "NO PLAN.",
+       0
+      ],
+      [
+       "NO PATIENCE.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "WHAT CHANGED",
+     "lines": [
+      [
+       "I STOPPED",
+       0
+      ],
+      [
+       "CHASING TRADES.",
+       0
+      ],
+      [
+       "I STARTED WAITING.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "community",
+     "kicker": "WHY I BUILT THIS",
+     "lines": [
+      [
+       "SO YOU DON'T",
+       0
+      ],
+      [
+       "LEARN IT THE",
+       0
+      ],
+      [
+       "EXPENSIVE WAY.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "EDUCATION FIRST.",
+      1
+     ],
+     [
+      "ALWAYS.",
+      0
+     ]
+    ],
+    "pill": "DM \"GOLD\""
+   }
+  },
+  {
+   "id": "aa06",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "charts",
+     "kicker": "EVERY WEEKDAY",
+     "lines": [
+      [
+       "6AM UK.",
+       0
+      ],
+      [
+       "LIVE ON TIKTOK.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "NO EDITS",
+     "lines": [
+      [
+       "EVERY TRADE",
+       0
+      ],
+      [
+       "ON SCREEN.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "weld",
+     "kicker": "SAME AS THE TOOLS",
+     "lines": [
+      [
+       "SHOW UP.",
+       0
+      ],
+      [
+       "DO THE WORK.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "community",
+     "kicker": "THE COMMUNITY",
+     "lines": [
+      [
+       "LIVE SESSIONS.",
+       0
+      ],
+      [
+       "REAL MENTORS.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "COME TRADE",
+      0
+     ],
+     [
+      "WITH US.",
+      1
+     ]
+    ],
+    "pill": "DM \"GOLD\""
+   }
+  },
+  {
+   "id": "aa07",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "FROM THE TOOLS",
+     "lines": [
+      [
+       "SAME STEADY",
+       0
+      ],
+      [
+       "HANDS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "TO THE CHARTS",
+     "lines": [
+      [
+       "SAME PATIENCE.",
+       0
+      ],
+      [
+       "NO SPARKS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "community",
+     "kicker": "IN PERSON",
+     "lines": [
+      [
+       "FREE LIVE",
+       0
+      ],
+      [
+       "TRADING EVENTS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "community",
+     "kicker": "LEEDS",
+     "lines": [
+      [
+       "COME AND",
+       0
+      ],
+      [
+       "MEET US.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "EDUCATION FIRST.",
+      1
+     ],
+     [
+      "NOT SIGNALS.",
+      0
+     ]
+    ],
+    "pill": "DM \"GOLD\""
+   }
+  },
+  {
+   "id": "aa08",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "MEET THE FOUNDER",
+     "lines": [
+      [
+       "A WELDER",
+       0
+      ],
+      [
+       "TEACHING GOLD?",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "4 YEARS",
+     "lines": [
+      [
+       "OF LEARNING",
+       0
+      ],
+      [
+       "THE HARD WAY.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "HALF RIGHT",
+     "lines": [
+      [
+       "IS STILL",
+       0
+      ],
+      [
+       "WRONG.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "city",
+     "kicker": "THE MISSION",
+     "lines": [
+      [
+       "NEXT YEAR:",
+       0
+      ],
+      [
+       "TWO CHARITIES.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "THIS IS",
+      0
+     ],
+     [
+      "AUREAN AXIS.",
+      1
+     ]
+    ],
+    "pill": "DM \"GOLD\""
+   }
+  },
+  {
+   "id": "jx01",
+   "brand": "jx",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "3 YEARS AGO",
+     "lines": [
+      [
+       "I WAS UNDER",
+       0
+      ],
+      [
+       "A WELDING MASK",
+       0
+      ],
+      [
+       "12 HOURS A DAY.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "weld",
+     "kicker": "ON THE SIDE",
+     "lines": [
+      [
+       "4 YEARS",
+       0
+      ],
+      [
+       "LEARNING",
+       0
+      ],
+      [
+       "TO TRADE.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "£65,000",
+     "lines": [
+      [
+       "LOST",
+       0
+      ],
+      [
+       "BEFORE IT",
+       0
+      ],
+      [
+       "CLICKED.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "life",
+     "kicker": "2026",
+     "lines": [
+      [
+       "I RETIRED",
+       0
+      ],
+      [
+       "MY MUM.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "life",
+     "kicker": "NOW",
+     "lines": [
+      [
+       "I WORK FROM",
+       0
+      ],
+      [
+       "ANYWHERE.",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jx02",
+   "brand": "jx",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "3 YEARS",
+     "lines": [
+      [
+       "RUNNING MY OWN",
+       0
+      ],
+      [
+       "FAB BUSINESS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "weld",
+     "kicker": "BEST IN",
+     "lines": [
+      [
+       "WEST",
+       0
+      ],
+      [
+       "YORKSHIRE.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "AND STILL",
+     "lines": [
+      [
+       "I WALKED",
+       0
+      ],
+      [
+       "AWAY.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "life",
+     "kicker": "FOR THIS.",
+     "lines": [
+      [
+       "ONE LAPTOP.",
+       0
+      ],
+      [
+       "ANY COUNTRY.",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jx03",
+   "brand": "jx",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "LIL BRO ASKED",
+     "lines": [
+      [
+       "WHERE'S YOUR",
+       0
+      ],
+      [
+       "HI-VIS?",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "BRO.",
+     "lines": [
+      [
+       "IT'S A",
+       0
+      ],
+      [
+       "HOODIE NOW.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "life",
+     "kicker": "OFFICE?",
+     "lines": [
+      [
+       "WHEREVER",
+       0
+      ],
+      [
+       "I WANT.",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jx04",
+   "brand": "jx",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "BIG BRO SAID",
+     "lines": [
+      [
+       "RUSH A WELD,",
+       0
+      ],
+      [
+       "GRIND IT OUT.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "SAME RULE",
+     "lines": [
+      [
+       "ON THE",
+       0
+      ],
+      [
+       "CHARTS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "SO I",
+     "lines": [
+      [
+       "WAIT FOR THE",
+       0
+      ],
+      [
+       "CANDLE CLOSE.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "life",
+     "kicker": "PATIENCE",
+     "lines": [
+      [
+       "PAID FOR",
+       0
+      ],
+      [
+       "ALL OF THIS.",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jx05",
+   "brand": "jx",
+   "scenes": [
+    {
+     "pool": "charts",
+     "kicker": "4 YEARS",
+     "lines": [
+      [
+       "OF LOSING.",
+       0
+      ],
+      [
+       "£65,000 GONE.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "FEB 2026",
+     "lines": [
+      [
+       "IT FINALLY",
+       0
+      ],
+      [
+       "CLICKED.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "life",
+     "kicker": "THE FIRST THING",
+     "lines": [
+      [
+       "I RETIRED",
+       0
+      ],
+      [
+       "MY MUM.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "life",
+     "kicker": "MY WHY",
+     "lines": [
+      [
+       "LOOKING AFTER",
+       0
+      ],
+      [
+       "MY FAMILY.",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jx06",
+   "brand": "jx",
+   "scenes": [
+    {
+     "pool": "city",
+     "kicker": "AGE 9",
+     "lines": [
+      [
+       "POLAND",
+       0
+      ],
+      [
+       "TO THE UK.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "weld",
+     "kicker": "THEN",
+     "lines": [
+      [
+       "I BECAME",
+       0
+      ],
+      [
+       "A WELDER.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "THEN",
+     "lines": [
+      [
+       "I LEARNED",
+       0
+      ],
+      [
+       "TO TRADE.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "life",
+     "kicker": "NOW",
+     "lines": [
+      [
+       "I SEE",
+       0
+      ],
+      [
+       "THE WORLD.",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jx07",
+   "brand": "jx",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "NIGHT SHIFTS",
+     "lines": [
+      [
+       "12 HOURS.",
+       0
+      ],
+      [
+       "EVERY NIGHT.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "NOW",
+     "lines": [
+      [
+       "I CHOOSE",
+       0
+      ],
+      [
+       "MY HOURS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "life",
+     "kicker": "SAME DISCIPLINE",
+     "lines": [
+      [
+       "DIFFERENT",
+       0
+      ],
+      [
+       "VIEW.",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jx08",
+   "brand": "jx",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "THEY LAUGHED",
+     "lines": [
+      [
+       "A WELDER",
+       0
+      ],
+      [
+       "TRADING GOLD?",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "4 YEARS",
+     "lines": [
+      [
+       "OF KEEPING",
+       0
+      ],
+      [
+       "QUIET.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "life",
+     "kicker": "2026",
+     "lines": [
+      [
+       "NOBODY'S",
+       0
+      ],
+      [
+       "LAUGHING.",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jx09",
+   "brand": "jx",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "5AM",
+     "lines": [
+      [
+       "USED TO BE",
+       0
+      ],
+      [
+       "FOR WORK.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "NOW 5AM",
+     "lines": [
+      [
+       "IS FOR THE",
+       0
+      ],
+      [
+       "LONDON OPEN.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "life",
+     "kicker": "AFTER THAT",
+     "lines": [
+      [
+       "THE DAY'S",
+       0
+      ],
+      [
+       "MINE.",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jx10",
+   "brand": "jx",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "BEFORE ALL THIS",
+     "lines": [
+      [
+       "I WAS",
+       0
+      ],
+      [
+       "A WELDER.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "charts",
+     "kicker": "THE PLAN",
+     "lines": [
+      [
+       "TWO CHARITIES",
+       0
+      ],
+      [
+       "NEXT YEAR.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "life",
+     "kicker": "THAT'S WHY",
+     "lines": [
+      [
+       "I DO",
+       0
+      ],
+      [
+       "THIS.",
+       1
+      ]
+     ]
+    }
+   ]
+  }
  ]
 }

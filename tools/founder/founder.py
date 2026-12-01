@@ -1,21 +1,26 @@
-"""Founder-story reel: real footage + big serif headline
-(the Aurean Axis 'MEET THE FOUNDER / BEFORE THE CHARTS, I WAS A WELDER.' style that did well on IG + TikTok).
+"""Founder-story reel: a short multi-scene STORY (4-5 scenes, ~15-18 s) told with real footage + big serif
+headlines - the style of the Aurean Axis "MEET THE FOUNDER / BEFORE THE CHARTS, I WAS A WELDER." reel and the
+original "4 years ago I was a welder" story reel (hook -> fab business -> £65k lost -> it clicked -> CTA).
 
 usage: python3 founder.py spec.json out.mp4
 
-spec keys:
-  clip        path to a vertical source video (any size, scaled to fill)
-  start       second in the clip to start from
-  dur         length in seconds (default 10)
-  brand       true -> small gold "AUREAN AXIS" at the top (Aurean Axis pages); false -> no branding (jakub.xau)
-  theme       "light" (default) = full-bleed footage, headline over a dark bottom fade
-              "dark"  = black tile, footage in a framed window, headline on black below it
-              (Aurean Axis grid: light reels use cover 1300 ms, dark reels cover 2600 ms)
-  kicker      small spaced caps line above the headline, e.g. "MEET THE FOUNDER" (optional)
-  lines       [[text, gold], ...]  gold=1 draws the line in gold. Keep 2-4 lines, CAPS, last line(s) gold.
-  music       optional audio file to bake in (TikTok/Facebook need it; Instagram gets library audio instead)
-  music_start optional seconds into the music file
-All text is fully on screen by 1.2 s and stays until the end.
+spec:
+{
+  "brand": true,                 # true -> small gold "AUREAN AXIS" label on every scene + logo end card
+  "theme": "light" | "dark",     # light = full-bleed footage scenes; dark = black tile, footage in a gold-framed window
+                                 # (Aurean Axis grid: light reels use cover 1300 ms, dark reels cover 2600 ms)
+  "scenes": [                    # 3-5 scenes, each ~3-3.8 s. Scene 1 is the hook (>= 3.2 s so the 1.3 s cover shows it)
+     {"clip": "src/weld1.mp4", "start": 128, "dur": 3.6,
+      "kicker": "MEET THE FOUNDER",                     # optional small spaced caps line
+      "lines": [["BEFORE THE", 0], ["CHARTS,", 0], ["I WAS A WELDER.", 1]]},   # 1 = gold line
+     ...
+  ],
+  "end": {"lines": [["NOW I TEACH THE", 0], ["STRATEGY I USE", 0], ["EVERY DAY.", 1]],
+          "pill": "DM \\"GOLD\\"", "dur": 3.2},           # optional end card (Aurean Axis: logo + lines + pill;
+                                                          #  TikTok copy: pill "FOLLOW @AUREANAXIS")
+  "music": "track.m4a", "music_start": 0                 # optional baked music (TikTok/Facebook); must be longer than the reel
+}
+Text on each scene is fully on screen 0.6 s after the scene starts. Scenes cross-fade (0.35 s).
 """
 import json, subprocess, sys, os, tempfile
 from PIL import Image, ImageDraw, ImageFont
@@ -24,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 1080, 1920
 CREAM = (244, 236, 222, 255)
 GOLD = (201, 162, 88, 255)
-BG = (10, 10, 10)
+XF = 0.35  # crossfade
 
 
 def font(size, wght=700, name='LibreCaslonText.ttf'):
@@ -54,59 +59,55 @@ def layer(fn, path):
     return path
 
 
-def main(spec_path, out):
-    s = json.load(open(spec_path))
-    tmp = tempfile.mkdtemp()
-    dark = s.get('theme', 'light') == 'dark'
-    lines = s['lines']
-    dur = float(s.get('dur', 10))
-    x0 = 90
+def fit(lines, size, maxw):
     probe = ImageDraw.Draw(Image.new('RGB', (10, 10)))
-    size = s.get('size', 124 if dark else 132)
-    while size > 64 and max(probe.textlength(t, font=font(size)) for t, _ in lines) > W - 2 * x0:
+    while size > 60 and max(probe.textlength(t, font=font(size)) for t, _ in lines) > maxw:
         size -= 4
+    return size
+
+
+def run(cmd):
+    subprocess.run(cmd, check=True)
+
+
+def scene(sc, brand, dark, tmp, k, out):
+    lines, dur = sc['lines'], float(sc['dur'])
+    x0 = 90
+    size = fit(lines, sc.get('size', 124 if dark else 132), W - 2 * x0)
     hf = font(size)
     lh = int(size * 1.02)
     if dark:
-        win = (90, 300, 990, 1300)            # footage window
-        ytop = 1300 + 150 + (s.get('kicker') and 20 or 0)
-        ytop = min(ytop, H - 170 - lh * len(lines))
+        win = (90, 300, 990, 1300)
+        ytop = min(1300 + 170, H - 170 - lh * len(lines))
     else:
         ytop = H - 300 - lh * len(lines)
-
     layers = []
-    if s.get('brand'):
+    if brand:
         layers.append((layer(lambda d: spaced(d, (0, 176), 'AUREAN AXIS', font(40, 500), GOLD, 7, True),
-                             os.path.join(tmp, 'brand.png')), 0.0))
-    if s.get('kicker'):
-        layers.append((layer(lambda d: spaced(d, (x0 + 4, ytop - 74), s['kicker'], font(38, 600),
-                                              (240, 233, 220, 255), 6), os.path.join(tmp, 'kick.png')), 0.1))
+                             os.path.join(tmp, f's{k}_brand.png')), 0.0, 0.01))
+    if sc.get('kicker'):
+        layers.append((layer(lambda d: spaced(d, (x0 + 4, ytop - 74), sc['kicker'], font(38, 600),
+                                              (240, 233, 220, 255), 6), os.path.join(tmp, f's{k}_kick.png')), 0.05, 0.3))
     for i, (t, gold) in enumerate(lines):
         y = ytop + i * lh
         layers.append((layer(lambda d, t=t, y=y, gold=gold: d.text((x0, y), t, font=hf, fill=GOLD if gold else CREAM),
-                             os.path.join(tmp, f'l{i}.png')), 0.2 + 0.18 * i))
-
+                             os.path.join(tmp, f's{k}_l{i}.png')), 0.1 + 0.12 * i, 0.3))
     if dark:
         ww, wh = win[2] - win[0], win[3] - win[1]
-        vid = (f"[0:v]trim=start={s['start']}:duration={dur},setpts=PTS-STARTPTS,"
-               f"scale={ww}:{wh}:force_original_aspect_ratio=increase,crop={ww}:{wh},"
-               f"zoompan=z='min(1+0.003*on,1.10)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={ww}x{wh}:fps=30,"
-               "eq=contrast=1.06:saturation=0.9:brightness=-0.02[clip]")
-        frame = Image.new('RGBA', (W, H), BG + (255,))
+        frame = Image.new('RGBA', (W, H), (10, 10, 10, 255))
         fd = ImageDraw.Draw(frame)
         fd.rectangle([win[0] - 3, win[1] - 3, win[2] + 2, win[3] + 2], outline=GOLD, width=2)
         fd.rectangle(win, fill=(0, 0, 0, 0))
-        fp = os.path.join(tmp, 'frame.png'); frame.save(fp)
-        inputs = ['-f', 'lavfi', '-i', f'color=c=0x0a0a0a:s={W}x{H}:r=30:d={dur}', '-i', s['clip'],
+        fp = os.path.join(tmp, f's{k}_frame.png'); frame.save(fp)
+        inputs = ['-f', 'lavfi', '-i', f'color=c=0x0a0a0a:s={W}x{H}:r=30:d={dur}',
+                  '-ss', str(sc['start']), '-t', str(dur + 0.5), '-i', sc['clip'],
                   '-loop', '1', '-t', str(dur), '-i', fp]
-        vid = vid.replace('[0:v]', '[1:v]')
-        fc = [vid, f'[0:v][clip]overlay={win[0]}:{win[1]}[b0]', '[b0][2:v]overlay=0:0[v1]']
+        fc = [f"[1:v]setpts=PTS-STARTPTS,fps=30,scale={ww}:{wh}:force_original_aspect_ratio=increase,crop={ww}:{wh},"
+              f"zoompan=z='min(1+0.004*on,1.10)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={ww}x{wh}:fps=30,"
+              "eq=contrast=1.06:saturation=0.9:brightness=-0.02[clip]",
+              f'[0:v][clip]overlay={win[0]}:{win[1]}:shortest=1[b0]', '[b0][2:v]overlay=0:0[v1]']
         first = 3
     else:
-        vid = (f"[0:v]trim=start={s['start']}:duration={dur},setpts=PTS-STARTPTS,"
-               "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
-               "zoompan=z='min(1+0.0035*on,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,"
-               "eq=contrast=1.06:saturation=0.92:brightness=-0.03[v0]")
         g = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         gd = ImageDraw.Draw(g)
         for y in range(int(H * 0.42), H):
@@ -115,28 +116,106 @@ def main(spec_path, out):
         for y in range(0, 330):
             a = int(150 * (1 - y / 330) ** 1.5)
             gd.line([(0, y), (W, y)], fill=(8, 8, 8, a))
-        gp = os.path.join(tmp, 'grad.png'); g.save(gp)
-        inputs = ['-i', s['clip'], '-loop', '1', '-t', str(dur), '-i', gp]
-        fc = [vid, '[v0][1:v]overlay=0:0[v1]']
+        gp = os.path.join(tmp, f's{k}_grad.png'); g.save(gp)
+        inputs = ['-ss', str(sc['start']), '-t', str(dur + 0.5), '-i', sc['clip'], '-loop', '1', '-t', str(dur), '-i', gp]
+        fc = ["[0:v]setpts=PTS-STARTPTS,fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+              "zoompan=z='min(1+0.004*on,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,"
+              "eq=contrast=1.06:saturation=0.92:brightness=-0.03[v0]", '[v0][1:v]overlay=0:0[v1]']
         first = 2
-
     cur = 'v1'
-    for k, (p, st) in enumerate(layers):
+    for j, (p, st, fd_) in enumerate(layers):
         inputs += ['-loop', '1', '-t', str(dur), '-i', p]
-        fc.append(f"[{first + k}:v]format=rgba,fade=in:st={st}:d=0.4:alpha=1[t{k}]")
-        fc.append(f"[{cur}][t{k}]overlay=0:0[o{k}]")
-        cur = f'o{k}'
-    fc.append(f"[{cur}]fade=out:st={dur - 0.4}:d=0.4,format=yuv420p[vout]")
+        fc.append(f"[{first + j}:v]format=rgba,fade=in:st={st}:d={fd_}:alpha=1[t{j}]")
+        fc.append(f"[{cur}][t{j}]overlay=0:0[o{j}]")
+        cur = f'o{j}'
+    fc.append(f"[{cur}]trim=duration={dur},setpts=PTS-STARTPTS,format=yuv420p[vout]")
+    run(['ffmpeg', '-y', '-v', 'error'] + inputs + ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-an',
+         '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', out])
+
+
+def end_card(e, brand, tmp, out):
+    dur = float(e.get('dur', 3.2))
+    bg = Image.new('RGB', (W, H), (10, 10, 10))
+    bd = ImageDraw.Draw(bg)
+    for y in range(H):  # soft gold glow in the middle
+        a = max(0, 1 - abs(y - H * 0.45) / (H * 0.45))
+        c = int(10 + 22 * a ** 2)
+        bd.line([(0, y), (W, y)], fill=(c + 6, c + 2, max(10, c - 8)))
+    bp = os.path.join(tmp, 'end_bg.png'); bg.save(bp)
+    lines = e['lines']
+    size = fit(lines, 104, W - 180)
+    hf = font(size)
+    lh = int(size * 1.05)
+    ytop = 960 if brand else 760
+    lays = []
+    if brand:
+        logo = Image.open(os.path.join(HERE, '..', 'aa', 'logo_gold.png')).convert('RGBA')
+        logo.thumbnail((380, 380))
+        def dl(d, logo=logo):
+            pass
+        im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); im.alpha_composite(logo, ((W - logo.width) // 2, 470))
+        lp = os.path.join(tmp, 'end_logo.png'); im.save(lp); lays.append((lp, 0.0))
+
+    def dtext(d):
+        for i, (t, gold) in enumerate(lines):
+            tw = d.textlength(t, font=hf)
+            d.text(((W - tw) / 2, ytop + i * lh), t, font=hf, fill=GOLD if gold else CREAM)
+    lays.append((layer(dtext, os.path.join(tmp, 'end_text.png')), 0.15))
+    if e.get('pill'):
+        def dpill(d):
+            pf = font(44, 700)
+            tw = d.textlength(e['pill'], font=pf)
+            x1, y1 = (W - tw) / 2 - 44, ytop + len(lines) * lh + 70
+            d.rounded_rectangle([x1, y1, x1 + tw + 88, y1 + 92], radius=46, fill=GOLD)
+            d.text((x1 + 44, y1 + 18), e['pill'], font=pf, fill=(16, 14, 10, 255))
+        lays.append((layer(dpill, os.path.join(tmp, 'end_pill.png')), 0.5))
+    inputs = ['-loop', '1', '-t', str(dur), '-i', bp]
+    fc = ['[0:v]format=rgba[v0]']
+    cur = 'v0'
+    for j, (p, st) in enumerate(lays):
+        inputs += ['-loop', '1', '-t', str(dur), '-i', p]
+        fc.append(f"[{j + 1}:v]format=rgba,fade=in:st={st}:d=0.35:alpha=1[t{j}]")
+        fc.append(f"[{cur}][t{j}]overlay=0:0[o{j}]")
+        cur = f'o{j}'
+    fc.append(f"[{cur}]fps=30,format=yuv420p[vout]")
+    run(['ffmpeg', '-y', '-v', 'error'] + inputs + ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-t', str(dur),
+         '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', out])
+    return dur
+
+
+def main(spec_path, out):
+    s = json.load(open(spec_path))
+    tmp = tempfile.mkdtemp()
+    brand, dark = bool(s.get('brand')), s.get('theme', 'light') == 'dark'
+    segs, durs = [], []
+    for k, sc in enumerate(s['scenes']):
+        p = os.path.join(tmp, f'seg{k}.mp4')
+        scene(sc, brand, dark, tmp, k, p)
+        segs.append(p); durs.append(float(sc['dur']))
+    if s.get('end'):
+        p = os.path.join(tmp, 'end.mp4')
+        durs.append(end_card(s['end'], brand, tmp, p)); segs.append(p)
+    inputs, fc = [], []
+    for p in segs:
+        inputs += ['-i', p]
+    cur, off = '0:v', 0.0
+    for k in range(1, len(segs)):
+        off += durs[k - 1] - XF
+        fc.append(f"[{cur}][{k}:v]xfade=transition=fade:duration={XF}:offset={off:.3f}[x{k}]")
+        cur = f'x{k}'
+        off = off  # running offset already accounts for overlap
+    total = sum(durs) - XF * (len(segs) - 1)
+    fc.append(f"[{cur}]fade=out:st={total - 0.35:.3f}:d=0.35,format=yuv420p[vout]")
     amap = []
     if s.get('music'):
         inputs += ['-ss', str(s.get('music_start', 0)), '-i', s['music']]
-        ai = first + len(layers)
-        fc.append(f"[{ai}:a]atrim=0:{dur},asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st={dur - 1.2}:d=1.2[aout]")
+        fc.append(f"[{len(segs)}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.3,"
+                  f"afade=t=out:st={total - 1.2:.3f}:d=1.2[aout]")
         amap = ['-map', '[aout]', '-c:a', 'aac', '-b:a', '192k']
-    cmd = ['ffmpeg', '-y', '-v', 'error'] + inputs + ['-filter_complex', ';'.join(fc), '-map', '[vout]'] + amap + \
-          ['-t', str(dur), '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',
-           '-movflags', '+faststart', out]
-    subprocess.run(cmd, check=True)
+    run(['ffmpeg', '-y', '-v', 'error'] + inputs + ['-filter_complex', ';'.join(fc), '-map', '[vout]'] + amap +
+        ['-t', f'{total:.3f}', '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',
+         '-movflags', '+faststart', out])
+    print(f'{out}: {total:.1f}s, {len(segs)} segments')
 
 
 if __name__ == '__main__':
