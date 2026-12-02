@@ -1,0 +1,16 @@
+{
+ "offset": 39,
+ "posts": [
+  {"slug": "o_2026-12-03_a", "theme": "navy", "template": "statement",
+   "args": {"seed": 251, "kicker_txt": "AUTOMATED POSTING", "head": ["Never miss", "*the London open."],
+    "body": "Your reels go out automatically at the times your audience is scrolling, even while you're mid-trade.",
+    "sub": "You trade. We post.", "size": 104}},
+  {"slug": "o_2026-12-03_b", "theme": "light", "template": "listing",
+   "args": {"seed": 257, "kicker_txt": "STORY SEQUENCES", "head": ["2 story sequences", "*every week"], "numbered": true,
+    "items": [["The hook", "A first frame that stops the tap"], ["The poll", "A sticker that gets them involved"], ["The proof", "Something real they can check"], ["The ask", "One clear reason to DM you"]]}},
+  {"slug": "o_2026-12-03_c", "theme": "navy", "template": "myth",
+   "args": {"seed": 263, "myth_txt": "Posting more means lower quality.",
+    "fact_head": ["Volume and quality", "*go together"],
+    "fact_body": "Every reel is built on your brand kit and grid plan, so 20 a day still looks like one premium brand."}}
+ ]
+}
