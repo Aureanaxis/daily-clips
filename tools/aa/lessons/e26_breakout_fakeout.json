@@ -1,0 +1,6 @@
+{"n":26,"slug":"e26_breakout_fakeout","theme":"light","hook":"Breakout or fakeout?","chart_title":"Breakout vs fakeout",
+"candles":[[101,102.4,100.8,102.1],[102.1,103.8,101.9,103.6],[103.6,103.9,102.4,102.6],[102.6,103.2,101.6,101.9],[101.9,103.4,101.7,103.2],[103.2,104.9,103,103.5],[103.5,103.7,102.2,102.4],[102.4,103.3,101.9,103.1],[103.1,103.8,102.8,103.6],[103.6,105.6,103.5,105.3],[105.3,105.5,104.1,104.3],[104.3,105.9,104.1,105.7],[105.7,107.1,105.5,106.8],[106.8,107.6,106.3,107.3]],
+"marks":[{"type":"hline","y":104,"label":"Range high"},{"type":"tag","i":5,"text":"Fakeout","pos":"above"},{"type":"tag","i":9,"text":"Breakout","pos":"above"},{"type":"ring","i":10}],
+"explain":"A fakeout pokes above the level but closes back inside the range. A real breakout closes above it and often comes back to retest it.",
+"how_title":"How to tell them apart","bullets":["Wait for the candle to close","Close outside = breakout, wick only = fakeout","Let price retest the level first"],
+"cover_sub":"Not every move through a level is real."}
