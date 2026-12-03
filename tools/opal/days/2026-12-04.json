@@ -1,0 +1,14 @@
+{
+ "offset": 42,
+ "posts": [
+  {"slug": "o_2026-12-04_a", "theme": "light", "template": "offer",
+   "args": {"seed": 271}},
+  {"slug": "o_2026-12-04_b", "theme": "navy", "template": "statement",
+   "args": {"seed": 277, "kicker_txt": "CONSISTENCY", "head": ["Traders don't buy", "*from strangers."],
+    "body": "They buy from pages they've seen every day for weeks. Daily reels make you familiar long before they DM.",
+    "sub": "Show up daily. We'll make sure you do.", "size": 104}},
+  {"slug": "o_2026-12-04_c", "theme": "light", "template": "cta",
+   "args": {"seed": 281, "head": ["Next week could", "*look different."],
+    "sub": "Book your call now · fully running in 7 days"}}
+ ]
+}
