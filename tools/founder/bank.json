@@ -1089,6 +1089,20 @@
      ]
     },
     {
+     "pool": "weld",
+     "kicker": "ON MY DAYS OFF",
+     "lines": [
+      [
+       "I WAS LEARNING",
+       0
+      ],
+      [
+       "TO TRADE.",
+       1
+      ]
+     ]
+    },
+    {
      "pool": "charts",
      "kicker": "NOW",
      "lines": [
@@ -1151,8 +1165,22 @@
      ]
     },
     {
+     "pool": "charts",
+     "kicker": "FEB 2026",
+     "lines": [
+      [
+       "IT FINALLY",
+       0
+      ],
+      [
+       "CLICKED.",
+       1
+      ]
+     ]
+    },
+    {
      "pool": "life",
-     "kicker": "2026",
+     "kicker": "NOW",
      "lines": [
       [
        "NOBODY'S",
