@@ -1,0 +1,16 @@
+{
+ "offset": 45,
+ "posts": [
+  {"slug": "o_2026-12-05_a", "theme": "navy", "template": "stat",
+   "args": {"seed": 283, "kicker_txt": "REELS REACH", "number": "97%", "label": "of views from non-followers",
+    "body": "On the trading pages we run, almost every view came from people who didn't follow yet. Reels are how new traders find you.",
+    "source": "4.36M Instagram views in 60 days · Instagram Insights"}},
+  {"slug": "o_2026-12-05_b", "theme": "light", "template": "listing",
+   "args": {"seed": 293, "kicker_txt": "INTERACTIVE STICKERS", "head": ["Let them tap", "*before they DM."], "numbered": false,
+    "items": [["Poll", "\"Long or short on gold today?\""], ["Quiz", "Test what your audience knows"], ["Slider", "\"How confident are you this week?\""], ["Question box", "Collect questions, answer in reels"]]}},
+  {"slug": "o_2026-12-05_c", "theme": "navy", "template": "statement",
+   "args": {"seed": 307, "kicker_txt": "BEHIND THE SCENES", "head": ["Every reel is planned", "*before it's posted."],
+    "body": "Your brand kit, your grid plan and the hook come first. Then each reel is built, checked and scheduled for the right time.",
+    "sub": "Nothing goes out off-brand.", "size": 96}}
+ ]
+}
