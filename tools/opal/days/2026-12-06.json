@@ -1,0 +1,16 @@
+{
+ "offset": 48,
+ "posts": [
+  {"slug": "o_2026-12-06_a", "theme": "light", "template": "listing",
+   "args": {"seed": 311, "kicker_txt": "HOOKS", "head": ["One second to", "*stop the scroll."], "numbered": true,
+    "items": [["Call out the viewer", "\"Prop firm traders, read this.\""], ["Ask a question", "\"Did you trade the London open?\""], ["Challenge a belief", "\"More indicators won't fix this.\""], ["Open a loop", "\"Most traders miss this on gold.\""]]}},
+  {"slug": "o_2026-12-06_b", "theme": "navy", "template": "myth",
+   "args": {"seed": 317, "myth_txt": "Only big brands can post every day.",
+    "fact_head": ["Daily is a system,", "*not a big budget."],
+    "fact_body": "We build, schedule and post it for you. 20 reels a day, from £1,500 a month."}},
+  {"slug": "o_2026-12-06_c", "theme": "light", "template": "statement",
+   "args": {"seed": 331, "kicker_txt": "SUNDAY NIGHT", "head": ["Monday's reels are", "*already scheduled."],
+    "body": "While you mark up your charts for the week, your content is planned, built and lined up to post at the right times.",
+    "sub": "You trade. We post.", "size": 96}}
+ ]
+}
