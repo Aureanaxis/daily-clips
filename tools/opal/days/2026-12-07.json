@@ -1,0 +1,16 @@
+{
+ "offset": 51,
+ "posts": [
+  {"slug": "o_2026-12-07_a", "theme": "navy", "template": "statement",
+   "args": {"seed": 337, "kicker_txt": "MONDAY", "head": ["New week, new setups.", "*Silence on your page?"],
+    "body": "Your audience checks the markets every morning. If your page hasn't posted since last week, they're watching someone else.",
+    "sub": "Daily reels keep you in their feed.", "size": 92}},
+  {"slug": "o_2026-12-07_b", "theme": "light", "template": "listing",
+   "args": {"seed": 347, "kicker_txt": "PROFILE CHECK", "head": ["Would you DM", "*your own page?"], "numbered": true,
+    "items": [["A clear bio", "Who you help and how to start"], ["Highlights that sell", "Start here, proof, FAQs"], ["A grid that matches", "Same colours, same style"], ["Fresh reels", "Posted today, not last month"]]}},
+  {"slug": "o_2026-12-07_c", "theme": "navy", "template": "stat",
+   "args": {"seed": 353, "kicker_txt": "FIRST WEEK", "number": "7 days", "label": "from first call to fully running",
+    "body": "We start with a call, build your brand kit and grid plan, then deliver your first batch. By day seven you're posting daily.",
+    "source": "Call · brand kit & grid plan · first batch · live"}}
+ ]
+}
