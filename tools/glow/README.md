@@ -1,0 +1,15 @@
+# Glow style (Jakub, 7 Dec 2026: "all the posts on Aurean Axis, as well as on Opal, need to be more this style")
+
+Reference: @maciejletek reels. Pitch black, ONE glowing object per beat, 2–6 word caption at the top with the key
+word coloured, a new beat every ~1.9 s, dust particles + floor glow, ending on logo + a glowing CTA box.
+Every reel: python3 make.py … (see make.py docstring). Check a contact sheet (one frame per scene) with Read before posting.
+
+Rules
+- Captions short and punchy, one idea per beat, British English. 8–12 beats + end card → 22–30 s.
+- Grid: a LIGHT tile = spec "light" opener (ivory tile 0–1.5 s, cover 1300). DARK tile = no "light" key (cover 2000).
+- Aurean Axis: palette "gold", logo "logo_gold.png". Lessons = chart animation (copy lesson_golden_pocket.html:
+  edit candles C, captions CAPS, fib/annotations/camera keys) – or, if the concept has no chart, a promo spec with chart/clock/target objects.
+  Instagram end box "DM" / "“GOLD”"; TikTok copy end box "Follow for daily lessons" / "@aureanaxis" and no DM/comment/link wording.
+- Opal: palette "opal", logo "opal_logo.png", logoLight "opal_logo_light.png", logoW 300. End box "DM" / "“OPAL”".
+  NEVER mention prices or packages (Jakub, 7 Dec 2026).
+- No profits, returns, win rates or income claims anywhere.

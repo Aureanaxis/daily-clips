@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#030303;color:#F2EFE8}
+#light{position:absolute;inset:0}
+.cap{position:absolute;left:60px;right:60px;top:300px;text-align:center;font-weight:500;font-size:60px;letter-spacing:-.5px;line-height:1.15}
+.cap b{font-weight:800}
+.sub{position:absolute;left:100px;right:100px;top:1420px;text-align:center;font-weight:600;font-size:36px;line-height:1.35;color:#9a958c}
+#floor{position:absolute;left:-200px;right:-200px;top:1300px;height:900px}
+#beam{position:absolute;left:240px;width:600px;top:0;height:1920px}
+#dust{position:absolute;inset:0}
+svg{position:absolute;left:0;top:0}
+.endbox{position:absolute;left:50%;top:1060px;transform:translateX(-50%);min-width:320px;padding:0 50px;height:300px;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;white-space:nowrap;background:rgba(12,10,14,.85)}
+.endbox .l1{font-size:34px;font-weight:500} .endbox .l2{font-size:50px;font-weight:800}
+#risk{position:absolute;left:120px;right:120px;top:1560px;text-align:center;font-size:24px;line-height:1.45;color:#6d675d}
+</style></head><body>
+<div id="beam"></div><div id="floor"></div><canvas id="dust" width="1080" height="1920"></canvas>
+<svg id="sv" width="1080" height="1920"></svg>
+<div id="cap" class="cap"></div><div id="sub" class="sub"></div>
+<img id="logo" style="position:absolute;width:300px;left:390px;top:560px;opacity:0">
+<div id="kick" style="position:absolute;left:0;right:0;top:930px;text-align:center;font-weight:700;font-size:32px;letter-spacing:6px;opacity:0"></div>
+<div id="endbox" class="endbox" style="opacity:0"><svg width="80" height="64" style="position:relative" id="eicon"></svg><div class="l1" id="el1"></div><div class="l2" id="el2"></div></div>
+<div id="risk" style="opacity:0"></div>
+<div id="light"></div>
+<script src="common.js"></script><script>
+const SPEC=__SPEC__;
+const PAL={gold:{a:'#F1CF7A',b:'#F6E2A8',c:'#A97B2C',glow:'246,210,120',deep:'#2a1d06',light:'#F3EEE4',lightInk:'#16130E',lightAcc:'#A97B2C',lightMut:'#7A6F5E'},
+ opal:{a:'#E9A6F2',b:'#B9E6FF',c:'#7C5CFF',glow:'200,150,255',deep:'#140a24',light:'#F4F1FA',lightInk:'#0F1430',lightAcc:'#7C5CFF',lightMut:'#6B6F86'}}[SPEC.palette||'gold'];
+const G=`rgba(${PAL.glow},`;
+document.querySelectorAll('.cap').forEach(e=>e.style.setProperty('--a',PAL.a));
+$('floor').style.background=`radial-gradient(ellipse at 50% 0%,${G}.30),${G}0) 55%)`;$('beam').style.background=`radial-gradient(ellipse at 50% 55%,${G}.10),rgba(0,0,0,0) 60%)`;
+$('logo').src=SPEC.logo;$('logo').style.width=(SPEC.logoW||300)+'px';$('logo').style.left=(540-(SPEC.logoW||300)/2)+'px';$('kick').textContent=SPEC.kicker||'';$('kick').style.color=PAL.a;$('el1').textContent=SPEC.end.l1;$('el2').textContent=SPEC.end.l2;$('el2').style.color=PAL.a;
+const eb=$('endbox');eb.style.border=`2px solid ${PAL.a}`;eb.style.boxShadow=`0 0 50px ${G}.45),inset 0 0 40px ${G}.22)`;
+$('eicon').innerHTML=SPEC.end.icon==='send'?`<path d="M8 32 L72 6 L52 58 L38 38 Z" fill="none" stroke="#F2EFE8" stroke-width="4" stroke-linejoin="round"/>`:`<rect x="6" y="6" width="68" height="44" rx="10" fill="none" stroke="#F2EFE8" stroke-width="4"/><path d="M22 50 L22 62 L36 50" fill="none" stroke="#F2EFE8" stroke-width="4"/><line x1="20" y1="22" x2="60" y2="22" stroke="#F2EFE8" stroke-width="4"/><line x1="20" y1="34" x2="48" y2="34" stroke="#F2EFE8" stroke-width="4"/>`;
+$('risk').textContent=SPEC.risk||'';
+// light opener (cover) when SPEC.light
+if(SPEC.light){const L=SPEC.light;$('light').style.background=PAL.light;$('light').innerHTML=`<div style="position:absolute;inset:0;background-image:linear-gradient(${G}.13) 1.5px,transparent 1.5px),linear-gradient(90deg,${G}.13) 1.5px,transparent 1.5px);background-size:120px 120px"></div>
+ <img src="${SPEC.logoLight||SPEC.logo}" style="position:absolute;width:${SPEC.logoW||250}px;left:${540-(SPEC.logoW||250)/2}px;top:420px"><div style="position:absolute;left:0;right:0;top:730px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:${PAL.lightAcc}">${SPEC.kicker||''}</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;text-align:center;font-weight:800;font-size:100px;line-height:1.05;color:${PAL.lightInk};letter-spacing:-2px">${L.title}</div>
+ <div style="position:absolute;left:80px;right:80px;top:${1060+(L.title.split('<br>').length-2)*105}px;text-align:center;font-weight:600;font-size:40px;color:${PAL.lightMut}">${L.sub||''}</div>`;}
+else $('light').style.display='none';
+const rnd=(()=>{let s=5;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();const P=[...Array(70)].map(()=>[rnd()*1080,rnd()*1920,.6+rnd()*2.4,rnd()*6.28,.2+rnd()*.6]);
+function dust(t){const c=$('dust').getContext('2d');c.clearRect(0,0,1080,1920);P.forEach(p=>{let y=(p[1]-t*30*p[4])%1920;if(y<0)y+=1920;c.fillStyle=`${G}${.22+.22*Math.sin(t*2+p[3])})`;c.beginPath();c.arc(p[0]+Math.sin(t*.5+p[3])*12,y,p[2],0,7);c.fill();});}
+const GL=`filter="url(#gl)"`;
+const defs=`<defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="orb" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="${PAL.a}"/><stop offset="1" stop-color="${PAL.c}"/></radialGradient>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${PAL.b}"/><stop offset="1" stop-color="${PAL.a}"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${G}.35)"/><stop offset="1" stop-color="${G}0)"/></linearGradient></defs>`;
+const S='stroke="url(#lg)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+// object library: (l = local time in scene, p = param) → svg centred at 0,0, ~ 440px
+const OBJ={
+ shield:(l)=>`<path d="M0 -210 L170 -150 L170 10 C170 120 90 190 0 225 C-90 190 -170 120 -170 10 L-170 -150 Z" ${S} ${GL} fill="${G}.08)"/><path d="M-70 10 L-15 65 L85 -45" ${S} stroke-width="14" stroke-dasharray="260" stroke-dashoffset="${260*(1-eo(clamp((l-.3)/.6)))}" ${GL}/>`,
+ funnel:(l)=>[0,1,2,3].map(i=>{const w=220-i*45,y=-150+i*95;const k=eo(clamp((l-i*.15)/.5));return `<ellipse cx="0" cy="${y}" rx="${w*k}" ry="${34-i*4}" ${S} ${GL} fill="${G}.10)"/>`}).join('')+`<circle cx="0" cy="${-210+eo(clamp(l/1.4))*390}" r="16" fill="url(#orb)" ${GL}/><path d="M-40 230 L40 230" ${S} ${GL}/>`,
+ laptop:(l)=>`<rect x="-210" y="-170" width="420" height="270" rx="16" ${S} ${GL} fill="${G}.07)"/><path d="M-260 125 L260 125 L230 160 L-230 160 Z" ${S} ${GL}/>`+[0,1].map(i=>{const y=-20-i*60-((l*90)%60);return `<path d="M-50 ${y+30} L0 ${y-10} L50 ${y+30}" ${S} stroke-width="12" ${GL}/>`}).join(''),
+ phone:(l)=>`<rect x="-140" y="-250" width="280" height="500" rx="42" ${S} ${GL} fill="${G}.06)"/>`+[0,1,2,3].map(i=>{const y=-200+i*130-((l*60)%130);return y>-215&&y<200?`<rect x="-100" y="${y}" width="200" height="110" rx="16" fill="${G}.25)" stroke="${PAL.a}" stroke-width="3"/><path d="M-12 ${y+35} L18 ${y+55} L-12 ${y+75} Z" fill="#fff"/>`:''}).join(''),
+ coin:(l,p)=>{const k=back(clamp(l/.6));return `<g transform="scale(${k}) rotate(${Math.sin(l*2)*4})"><circle r="210" fill="url(#orb)" ${GL}/><circle r="210" fill="none" stroke="${PAL.b}" stroke-width="5"/><circle r="170" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/><text y="${p.length>3?30:46}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${p.length>4?90:p.length>3?110:150}" fill="${PAL.deep}">${p}</text></g>`},
+ bulb:(l)=>`<circle cx="0" cy="-60" r="150" ${S} ${GL} fill="${G}${.08+.08*Math.sin(l*5)})"/><path d="M-60 100 L60 100 M-50 140 L50 140 M-30 180 L30 180" ${S} ${GL}/>`+[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;const r1=190,r2=230+10*Math.sin(l*6+i);return `<line x1="${Math.cos(a)*r1}" y1="${-60+Math.sin(a)*r1}" x2="${Math.cos(a)*r2}" y2="${-60+Math.sin(a)*r2}" ${S} ${GL}/>`}).join(''),
+ target:(l)=>[210,150,90,35].map(r=>`<circle r="${r}" ${S} ${GL} ${r===35?`fill="${PAL.a}"`:''}/>`).join('')+(()=>{const k=eio(clamp((l-.3)/.5));const x=-420+420*k,y=-300+300*k;return `<line x1="${x-120}" y1="${y-90}" x2="${x}" y2="${y}" ${S} stroke-width="8" ${GL}/><path d="M${x} ${y} L${x-40} ${y-10} M${x} ${y} L${x-12} ${y-40}" ${S} ${GL}/>`})(),
+ chart:(l)=>[0,1,2,3,4].map(i=>{const h=(60+i*55)*eo(clamp((l-i*.12)/.5));return `<rect x="${-220+i*92}" y="${170-h}" width="64" height="${h}" rx="10" fill="${G}.22)" stroke="${PAL.a}" stroke-width="3" ${GL}/>`}).join('')+(()=>{const k=eo(clamp((l-.6)/.8));return `<path d="M-190 110 L-100 40 L-10 60 L80 -60 L180 -170" ${S} stroke-width="8" stroke-dasharray="560" stroke-dashoffset="${560*(1-k)}" ${GL}/>`})(),
+ clock:(l)=>`<circle r="200" ${S} ${GL} fill="${G}.06)"/>`+[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<line x1="${Math.cos(a)*170}" y1="${Math.sin(a)*170}" x2="${Math.cos(a)*185}" y2="${Math.sin(a)*185}" stroke="${PAL.a}" stroke-width="4"/>`}).join('')+`<line x1="0" y1="0" x2="${Math.cos(l*3-1.57)*150}" y2="${Math.sin(l*3-1.57)*150}" ${S} ${GL}/><line x1="0" y1="0" x2="${Math.cos(l*.25-1.57)*95}" y2="${Math.sin(l*.25-1.57)*95}" ${S} stroke-width="10" ${GL}/><circle r="14" fill="${PAL.a}"/>`,
+ chat:(l)=>`<path d="M-220 -150 Q-220 -190 -180 -190 L180 -190 Q220 -190 220 -150 L220 60 Q220 100 180 100 L-60 100 L-150 180 L-130 100 L-180 100 Q-220 100 -220 60 Z" ${S} ${GL} fill="${G}.07)"/>`+[0,1,2].map(i=>`<circle cx="${-80+i*80}" cy="-45" r="${20+8*Math.max(0,Math.sin(l*6-i*.9))}" fill="${PAL.a}" ${GL}/>`).join(''),
+ lock:(l)=>{const o=eio(clamp((l-.5)/.4))*60;return `<rect x="-160" y="-40" width="320" height="250" rx="34" ${S} ${GL} fill="${G}.08)"/><path d="M-100 -40 L-100 ${-120-o} A100 100 0 0 1 100 ${-120-o} L100 ${-60-o}" ${S} stroke-width="14" ${GL}/><circle cx="0" cy="70" r="26" fill="${PAL.a}" ${GL}/>`},
+ grid:(l)=>[...Array(9)].map((_,i)=>{const k=back(clamp((l-i*.12)/.4));const x=-150+(i%3)*150,y=-150+Math.floor(i/3)*150;return `<rect x="${x-60}" y="${y-60}" width="120" height="120" rx="18" transform="translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})" fill="${i%2?G+'.10)':G+'.30)'}" stroke="${PAL.a}" stroke-width="3" ${GL}/>`}).join(''),
+ calendar:(l)=>`<rect x="-230" y="-200" width="460" height="400" rx="30" ${S} ${GL} fill="${G}.05)"/><line x1="-230" y1="-110" x2="230" y2="-110" ${S}/>`+[...Array(7)].map((_,i)=>{const x=-170+(i%4)*113,y=-40+Math.floor(i/4)*120;const on=l>.3+i*.18;return `<rect x="${x-40}" y="${y-40}" width="80" height="80" rx="14" fill="${on?PAL.a:'none'}" stroke="${PAL.a}" stroke-width="3" ${on?GL:''}/>${on?`<path d="M${x-18} ${y} L${x-4} ${y+16} L${x+20} ${y-14}" stroke="${PAL.deep}" stroke-width="7" fill="none"/>`:''}`}).join(''),
+ orb:(l)=>`<circle r="${170+8*Math.sin(l*3)}" fill="url(#orb)" ${GL}/><circle r="250" fill="none" stroke="${G}.4)" stroke-width="2" stroke-dasharray="6 14" transform="rotate(${l*30})"/>`,
+ text:(l,p)=>{const k=back(clamp(l/.6));return `<g transform="scale(${k})"><text y="60" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${p.length>6?150:200}" fill="url(#lg)" ${GL}>${p}</text></g>`},
+ users:(l)=>[[-170,40],[0,-10],[170,40]].map(([x,y],i)=>{const k=back(clamp((l-i*.15)/.45));return `<g transform="translate(${x} ${y}) scale(${k})"><circle cy="-70" r="55" ${S} ${GL} fill="${G}.10)"/><path d="M-95 110 Q-95 10 0 10 Q95 10 95 110" ${S} ${GL}/></g>`}).join('')
+};
+let T=SPEC.light?1.55:0.2;const SC=SPEC.scenes.map(s=>{const d=s.dur||1.9;const r={...s,a:T,b:T+d};T+=d;return r});const END=T;const TOTAL=END+3.6;
+function render(t){
+ dust(t);
+ if(SPEC.light){const k=prog(t,1.35,.35);$('light').style.opacity=1-eio(k);$('light').style.transform=`scale(${1+k*.08})`;}
+ const sc=SC.find(s=>t>=s.a&&t<s.b);let o=defs;const cap=$('cap'),sub=$('sub');
+ if(sc){const l=t-sc.a;const ki=eo(clamp(l/.35)),ko=clamp((t-(sc.b-.22))/.22);cap.innerHTML=sc.cap.replace(/<b>/g,`<b style="color:${PAL.a}">`);cap.style.opacity=ki*(1-ko);cap.style.transform=`translateY(${(1-ki)*22}px)`;
+  sub.textContent=sc.sub||'';sub.style.opacity=clamp((l-.35)/.35)*(1-ko);
+  const kk=back(clamp(l/.55));const fl=1-clamp(l/.25);
+  o+=`<g transform="translate(540 ${1000+Math.sin(t*1.4)*10}) scale(${(.6+.4*kk)*1.18*(1+l*.025)})" opacity="${(1-ko)}">${(OBJ[sc.obj]||OBJ.orb)(l,sc.p||'')}</g>`;
+  if(fl>0)o+=`<circle cx="540" cy="1000" r="${300+300*(1-fl)}" fill="${G}${.18*fl})"/>`;}
+ else{cap.style.opacity=0;sub.style.opacity=0;}
+ $('sv').innerHTML=o;
+ const e=t>=END;const ke=eo(prog(t,END,.6));$('logo').style.opacity=e?ke:0;$('logo').style.transform=`translateY(${(1-ke)*30}px)`;$('kick').style.opacity=e?eo(prog(t,END+.2,.5)):0;
+ const kb=back(clamp(prog(t,END+.6,.6)));eb.style.opacity=e?clamp(prog(t,END+.6,.3)):0;eb.style.transform=`translateX(-50%) scale(${.6+.4*kb})`;$('risk').style.opacity=e?clamp(prog(t,END+.9,.5)):0;
+ $('floor').style.opacity=.7+.3*Math.sin(t*1.3);
+}
+window.TOTAL=TOTAL;render(0);
+</script></body></html>

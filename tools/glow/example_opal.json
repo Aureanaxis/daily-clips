@@ -1,0 +1,16 @@
+{"palette":"opal","logo":"opal_logo.png","logoLight":"opal_logo_light.png","logoW":300,"kicker":"OPAL MARKETING",
+ "light":{"title":"Your business,<br><span style='color:#7C5CFF'>seen every day.</span>","sub":"Daily content that builds trust on autopilot."},
+ "scenes":[
+  {"cap":"Your customers <b>scroll</b> every day.","obj":"phone"},
+  {"cap":"If you're <b>not there</b>…","obj":"orb"},
+  {"cap":"…they find <b>someone else</b>.","obj":"users"},
+  {"cap":"We post for you. <b>Every day.</b>","obj":"calendar"},
+  {"cap":"Animated reels that <b>stop the scroll</b>.","obj":"laptop"},
+  {"cap":"Clipping pages that <b>multiply reach</b>.","obj":"grid"},
+  {"cap":"Stories that <b>turn views into DMs</b>.","obj":"chat"},
+  {"cap":"Built to <b>build trust</b>.","obj":"shield"},
+  {"cap":"From first view <b>to first call</b>.","obj":"funnel"},
+  {"cap":"4.36M views in 60 days","obj":"text","p":"4.36M","sub":"Trading pages we run, Instagram Insights"},
+  {"cap":"Coaches. Clinics. Property. <b>Trades.</b>","obj":"target"}
+ ],
+ "end":{"icon":"chat","l1":"DM","l2":"“OPAL”"}}

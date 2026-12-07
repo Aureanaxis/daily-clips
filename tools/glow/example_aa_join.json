@@ -1,0 +1,15 @@
+{"palette":"gold","logo":"logo_gold.png","logoW":300,"kicker":"AUREAN AXIS",
+ "scenes":[
+  {"cap":"Trading gold <b>alone</b>?","obj":"orb"},
+  {"cap":"Random tips. <b>No plan.</b>","obj":"chat"},
+  {"cap":"Nobody to ask <b>mid-trade</b>.","obj":"clock"},
+  {"cap":"So we built <b>Aurean Axis</b>.","obj":"shield"},
+  {"cap":"Live sessions. <b>Every day.</b>","obj":"laptop"},
+  {"cap":"A course, <b>step by step</b>.","obj":"chart"},
+  {"cap":"An AI coach <b>in your pocket</b>.","obj":"phone"},
+  {"cap":"Rules that keep you <b>disciplined</b>.","obj":"lock"},
+  {"cap":"A community that <b>trades together</b>.","obj":"users"},
+  {"cap":"Education <b>first</b>.","obj":"coin","p":"1st"}
+ ],
+ "end":{"icon":"chat","l1":"DM","l2":"“GOLD”"},
+ "risk":"Trading forex and CFDs is high risk. Only risk what you can afford to lose. Past results are not a guarantee of future results. Not financial advice."}

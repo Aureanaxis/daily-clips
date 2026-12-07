@@ -1,0 +1,11 @@
+@font-face{font-family:Inter;src:url(../aa/fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:Inter;src:url(../aa/fonts/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:Inter;src:url(../aa/fonts/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:Inter;src:url(../aa/fonts/Inter-ExtraBold.otf);font-weight:800}
+@font-face{font-family:Inter;src:url(../aa/fonts/Inter-Black.otf);font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter}
+.scene{position:absolute;inset:0}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.cursor{position:absolute;width:64px;height:64px;z-index:50}
