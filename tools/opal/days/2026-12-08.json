@@ -1,0 +1,16 @@
+{
+ "offset": 54,
+ "posts": [
+  {"slug": "o_2026-12-08_a", "theme": "light", "template": "myth",
+   "args": {"seed": 367, "myth_txt": "An agency needs your passwords.",
+    "fact_head": ["Your page.", "*Your choice."],
+    "fact_body": "We can post for you, or drop every reel into your private Google Drive so you post it yourself."}},
+  {"slug": "o_2026-12-08_b", "theme": "navy", "template": "listing",
+   "args": {"seed": 373, "kicker_txt": "HIGHLIGHTS", "head": ["Highlights that sell", "*while you trade."], "numbered": true,
+    "items": [["Start here", "Who you are and who you help"], ["How it works", "Your offer in three taps"], ["FAQs", "Answer questions before they ask"], ["Book a call", "One tap to your DMs"]]}},
+  {"slug": "o_2026-12-08_c", "theme": "light", "template": "statement",
+   "args": {"seed": 379, "kicker_txt": "CLIPPING PAGES", "head": ["Your best clips,", "*on more feeds."],
+    "body": "Each extra clipping page posts 14 clips a day, putting your content in front of more traders.",
+    "sub": "£1,000 a month per extra page.", "size": 104}}
+ ]
+}
