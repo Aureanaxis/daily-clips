@@ -1,0 +1,11 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Your stories<br><span style='color:#7C5CFF'>can sell for you.</span>","sub":"Story sequences that turn views into clients."},
+ "business":{"name":"Mindset with Maya","handle":"@mindsetwithmaya","icon":"✿","posts0":4,"followers0":"2,140","tiles":["✿","☀","✦","♥","◆","✧","●","☾","★","◉","✿","▲"]},
+ "beats":[
+  {"t":"reel","cap":"Your followers <b>already watch</b>.","title":"3 habits that changed my mornings","line":"Save this for tomorrow","dur":2.4},
+  {"t":"notifs","cap":"So give them a <b>reason to reply</b>.","items":["📊 voted in your poll","💬 replied to your story","↗ shared your story"],"dur":2.4},
+  {"t":"week","cap":"Hook. Poll. Method. <b>Ask.</b>","title":"This week's stories","dur":2.4},
+  {"t":"dms","cap":"Replies turn into <b>clients</b>.","dms":[{"n":"Ella","m":"Is your next group open?"},{"n":"Josh","m":"How does the 1:1 work?"},{"n":"Nadia","m":"Loved today's story!"}],"dur":2.6},
+  {"t":"fill","cap":"Plus reels <b>every day</b>.","dur":2.6},
+  {"t":"multi","cap":"Planned and <b>posted for you</b>.","dur":2.2},
+  {"t":"stale","cap":"You coach. <b>We fill the feed.</b>","dur":2.2}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

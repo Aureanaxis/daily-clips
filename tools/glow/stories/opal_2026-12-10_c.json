@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Wild Oak Skincare","handle":"@wildoakskin","icon":"❀","posts0":3,"followers0":"931","tiles":["❀","✿","☀","◆","♥","✦","●","❀","★","◉","✧","▲"]},
+ "beats":[
+  {"t":"stale","cap":"Your shop deserves <b>daily reels</b>.","dur":2.3},
+  {"t":"week","cap":"Day one: <b>a call</b>.","title":"Your first week","dur":2.4},
+  {"t":"fill","cap":"Then your grid <b>comes alive</b>.","dur":2.8},
+  {"t":"reel","cap":"Products, <b>shown off</b>.","title":"How we make the night cream","line":"Small batch, made by hand","dur":2.4},
+  {"t":"notifs","cap":"New people <b>find you</b>.","items":["❤ liked your reel","➕ started following you","🛍 saved your post"],"dur":2.2},
+  {"t":"dms","cap":"And they <b>message</b>.","dms":[{"n":"Grace","m":"Is the night cream back?"},{"n":"Sam","m":"Do you ship to Ireland?"},{"n":"Holly","m":"Gift set still available?"}],"dur":2.6},
+  {"t":"stat","cap":"4.36M views in <b>60 days</b>.","p":"4.36M","sub":"Trading pages we run · Instagram Insights","dur":2.3},
+  {"t":"stale","cap":"You make it. <b>We post it.</b>","dur":2.2}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
