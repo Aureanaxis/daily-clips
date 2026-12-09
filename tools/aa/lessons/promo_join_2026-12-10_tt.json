@@ -1,0 +1,55 @@
+{
+"palette": "gold",
+"logo": "logo_gold.png",
+"logoW": 300,
+"kicker":"EDUCATION FIRST",
+"scenes": [
+{
+"cap": "Stuck on a <b>gold chart</b>?",
+"obj": "chart"
+},
+{
+"cap": "Videos can&#39;t <b>answer back</b>.",
+"obj": "laptop"
+},
+{
+"cap": "So ask it <b>live</b>.",
+"obj": "chat"
+},
+{
+"cap": "Live Q&amp;A. <b>Every day.</b>",
+"obj": "clock"
+},
+{
+"cap": "Weekly <b>mindset</b> calls.",
+"obj": "bulb"
+},
+{
+"cap": "1-to-1 <b>mentors</b>.",
+"obj": "users"
+},
+{
+"cap": "Free events in <b>Leeds</b>.",
+"obj": "calendar"
+},
+{
+"cap": "A course and an <b>AI coach</b>.",
+"obj": "phone"
+},
+{
+"cap": "Your account. <b>Your pace.</b>",
+"obj": "lock"
+},
+{
+"cap": "Education <b>first</b>. Always.",
+"obj": "coin",
+"p": "1st"
+}
+],
+"end": {
+"icon": "send",
+"l1": "Follow for daily lessons",
+"l2": "@aureanaxis"
+},
+"risk": "Trading forex and CFDs is high risk. Educational content only. Not financial advice."
+}

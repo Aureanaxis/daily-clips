@@ -1,0 +1,16 @@
+{"palette":"gold","logo":"logo_gold.png","logoW":300,"kicker":"EDUCATION FIRST",
+ "light":{"title":"Got a gold<br><span style='color:#A97B2C'>question?</span>","sub":"Ask it live, every day."},
+ "scenes":[
+  {"cap":"Stuck on a <b>gold chart</b>?","obj":"chart"},
+  {"cap":"Videos can&#39;t <b>answer back</b>.","obj":"laptop"},
+  {"cap":"So ask it <b>live</b>.","obj":"chat"},
+  {"cap":"Live Q&amp;A. <b>Every day.</b>","obj":"clock"},
+  {"cap":"Weekly <b>mindset</b> calls.","obj":"bulb"},
+  {"cap":"1-to-1 <b>mentors</b>.","obj":"users"},
+  {"cap":"Free events in <b>Leeds</b>.","obj":"calendar"},
+  {"cap":"A course and an <b>AI coach</b>.","obj":"phone"},
+  {"cap":"Your account. <b>Your pace.</b>","obj":"lock"},
+  {"cap":"Education first. <b>Not signals.</b>","obj":"coin","p":"1st"}
+ ],
+ "end":{"icon":"chat","l1":"DM","l2":"“GOLD”"},
+ "risk":"Trading forex and CFDs is high risk. Only risk what you can afford to lose. Past results are not a guarantee of future results. Not financial advice."}
