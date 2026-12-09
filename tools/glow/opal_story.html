@@ -1,0 +1,158 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+/* OPAL "interactive story" reel: one glowing phone that evolves beat by beat (like the Aurean Axis chart lessons).
+   Spec: see make.py docstring ("story" mode). */
+body{background:#030303;color:#F2EFE8}
+#light{position:absolute;inset:0}
+.cap{position:absolute;left:60px;right:60px;top:250px;text-align:center;font-weight:500;font-size:60px;letter-spacing:-.5px;line-height:1.15}
+.cap b{font-weight:800;color:#E9A6F2}
+.sub{position:absolute;left:100px;right:100px;top:1500px;text-align:center;font-weight:600;font-size:34px;line-height:1.35;color:#8f8a9c}
+#floor{position:absolute;left:-200px;right:-200px;top:1330px;height:900px;background:radial-gradient(ellipse at 50% 0%,rgba(200,150,255,.30),rgba(200,150,255,0) 55%)}
+#beam{position:absolute;left:240px;width:600px;top:0;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(200,150,255,.10),rgba(0,0,0,0) 60%)}
+#dust{position:absolute;inset:0}
+svg{position:absolute;left:0;top:0}
+.endbox{position:absolute;left:50%;top:1060px;transform:translateX(-50%);min-width:320px;padding:0 50px;height:300px;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;white-space:nowrap;background:rgba(12,10,14,.85);border:2px solid #E9A6F2;box-shadow:0 0 50px rgba(200,150,255,.45),inset 0 0 40px rgba(200,150,255,.22)}
+.endbox .l1{font-size:34px;font-weight:500} .endbox .l2{font-size:50px;font-weight:800;color:#E9A6F2}
+</style></head><body>
+<div id="beam"></div><div id="floor"></div><canvas id="dust" width="1080" height="1920"></canvas>
+<svg id="sv" width="1080" height="1920"></svg>
+<div id="cap" class="cap"></div><div id="sub" class="sub"></div>
+<img id="logo" src="opal_logo.png" style="position:absolute;width:300px;left:390px;top:560px;opacity:0">
+<div id="kick" style="position:absolute;left:0;right:0;top:930px;text-align:center;font-weight:700;font-size:32px;letter-spacing:6px;color:#E9A6F2;opacity:0">OPAL MARKETING</div>
+<div id="endbox" class="endbox" style="opacity:0"><svg width="80" height="64" style="position:relative"><rect x="6" y="6" width="68" height="44" rx="10" fill="none" stroke="#F2EFE8" stroke-width="4"/><path d="M22 50 L22 62 L36 50" fill="none" stroke="#F2EFE8" stroke-width="4"/><line x1="20" y1="22" x2="60" y2="22" stroke="#F2EFE8" stroke-width="4"/><line x1="20" y1="34" x2="48" y2="34" stroke="#F2EFE8" stroke-width="4"/></svg><div class="l1" id="el1">DM</div><div class="l2" id="el2">“OPAL”</div></div>
+<div id="light"></div>
+<script src="common.js"></script><script>
+const SPEC=__SPEC__;
+const A='#E9A6F2',B='#B9E6FF',V='#7C5CFF',NAVY='#141A3A',IVORY='#F4F1FA',INK='#0F1430',MUT='#8f8a9c';
+const BIZ=Object.assign({name:'Your Business',handle:'@yourbusiness',icon:'★',posts0:3,followers0:'412',tiles:['✦','★','◆','●','▲','✚','♥','☀','✿','⚑','✧','◉']},SPEC.business||{});
+if(SPEC.end){$('el1').textContent=SPEC.end.l1||'DM';$('el2').textContent=SPEC.end.l2||'“OPAL”';}
+// ---- light opener (ivory cover tile 0-1.5 s, cover at 1300 ms) ----
+const LIGHT=!!SPEC.light, T0=LIGHT?1.55:0.25;
+if(LIGHT){const L=SPEC.light;$('light').style.background=IVORY;$('light').innerHTML=`<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(124,92,255,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(124,92,255,.10) 1.5px,transparent 1.5px);background-size:120px 120px"></div>
+ <img src="opal_logo_light.png" style="position:absolute;width:280px;left:400px;top:420px"><div style="position:absolute;left:0;right:0;top:730px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:${V}">${SPEC.kicker||'OPAL MARKETING'}</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;text-align:center;font-weight:800;font-size:100px;line-height:1.05;color:${INK};letter-spacing:-2px">${L.title}</div>
+ <div style="position:absolute;left:80px;right:80px;top:${1060+(L.title.split('<br>').length-2)*105}px;text-align:center;font-weight:600;font-size:40px;color:#6B6F86">${L.sub||''}</div>`;}
+else $('light').style.display='none';
+// ---- timeline ----
+let tt=T0;const BEATS=SPEC.beats.map(b=>{const o=Object.assign({dur:2.2},b);o.s=tt;tt+=o.dur;o.e=tt;return o;});
+const TEND=tt, DUR=TEND+3.6;
+const beatAt=t=>BEATS.find(b=>t>=b.s&&t<b.e);
+const firstOf=type=>BEATS.find(b=>b.t===type);
+const kOf=(type,t,d=1)=>{const b=firstOf(type);return b?eo(prog(t,b.s+.1,d)):0;};
+const after=(type,t)=>{const b=firstOf(type);return b&&t>=b.s;};
+// ---- dust ----
+const rnd=(()=>{let s=7;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();const P=[...Array(70)].map(()=>[rnd()*1080,rnd()*1920,.6+rnd()*2.4,rnd()*6.28,.2+rnd()*.6]);
+function dust(t){const c=$('dust').getContext('2d');c.clearRect(0,0,1080,1920);P.forEach(p=>{const y=(p[1]-t*30*p[4])%1920;const yy=y<0?y+1920:y;c.fillStyle=`rgba(210,170,255,${.22+.22*Math.sin(t*2+p[3])})`;c.beginPath();c.arc(p[0]+Math.sin(t*.5+p[3])*12,yy,p[2],0,7);c.fill();});}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// ---- phone pieces (phone local coords: screen 0..460 x 0..940) ----
+const PW=460,PH=940;
+function frame(){return `<defs><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${B}"/><stop offset=".5" stop-color="${A}"/><stop offset="1" stop-color="${V}"/></linearGradient>
+ <linearGradient id="vid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d4a"/><stop offset="1" stop-color="#0b0a18"/></linearGradient>
+ <clipPath id="scr"><rect x="0" y="0" width="${PW}" height="${PH}" rx="46"/></clipPath></defs>
+ <rect x="-14" y="-14" width="${PW+28}" height="${PH+28}" rx="58" fill="#07060b" stroke="url(#rim)" stroke-width="5" style="filter:drop-shadow(0 0 14px rgba(200,150,255,.8)) drop-shadow(0 0 40px rgba(124,92,255,.5))"/>
+ <rect x="0" y="0" width="${PW}" height="${PH}" rx="46" fill="#0b0a12"/><rect x="${PW/2-55}" y="14" width="110" height="26" rx="13" fill="#000"/>`;}
+function tile(x,y,w,i,a=1,glow=false){const dark=i%2===0;const g=BIZ.tiles[i%BIZ.tiles.length];
+ return `<g opacity="${a}"><rect x="${x}" y="${y}" width="${w}" height="${w*1.25}" fill="${dark?NAVY:IVORY}" ${glow?'style="filter:drop-shadow(0 0 10px rgba(233,166,242,.9))"':''}/>
+ <text x="${x+w/2}" y="${y+w*.72}" text-anchor="middle" font-family="Inter" font-size="${w*.38}" fill="${dark?A:V}">${g}</text></g>`;}
+function profile(t){ // header + grid; state from stale/fill beats
+ const fb=firstOf('fill');const kf=fb?clamp((t-fb.s-.15)/(fb.dur-.5)):0;const n=Math.floor(kf*9.99);
+ const posts=BIZ.posts0+(after('fill',t)?n:0);
+ let s=`<circle cx="70" cy="120" r="44" fill="${NAVY}" stroke="url(#rim)" stroke-width="4"/><text x="70" y="136" text-anchor="middle" font-family="Inter" font-size="40" fill="${A}">${BIZ.icon}</text>
+ <text x="130" y="105" font-family="Inter" font-weight="700" font-size="25" fill="#F2EFE8">${esc(BIZ.handle)}</text>
+ <text x="130" y="140" font-family="Inter" font-weight="800" font-size="24" fill="#F2EFE8">${posts}</text><text x="${130+String(posts).length*16+8}" y="140" font-family="Inter" font-size="22" fill="${MUT}">posts</text>
+ <text x="260" y="140" font-family="Inter" font-weight="800" font-size="24" fill="#F2EFE8">${BIZ.followers0}</text><text x="${268+BIZ.followers0.length*15}" y="140" font-family="Inter" font-size="22" fill="${MUT}">followers</text>
+ <text x="30" y="200" font-family="Inter" font-weight="600" font-size="22" fill="#cfcad8">${esc(BIZ.name)}</text>`;
+ // status pill
+ const fresh=after('fill',t)&&kf>.3;const pc=fresh?'rgba(80,220,160,':'rgba(240,90,90,';
+ s+=`<rect x="30" y="222" width="${fresh?230:300}" height="44" rx="22" fill="${pc}.15)" stroke="${pc}.8)" stroke-width="2"/><text x="${fresh?145:180}" y="252" text-anchor="middle" font-family="Inter" font-weight="700" font-size="20" fill="${pc}1)">${fresh?'● Posted today':'● Last post: 19 days ago'}</text>`;
+ // grid 3 cols
+ const w=(PW-8)/3,y0=290;const tiles=after('fill',t)?3+n:3;
+ for(let i=0;i<Math.min(12,tiles);i++){const row=Math.floor(i/3),col=i%3;const isNew=after('fill',t)&&i>=3;
+  const ki=isNew?eo(clamp((kf*9.99-(i-3))*1.4)):1;const yy=y0+row*(w*1.25+4)-(1-ki)*80;
+  s+=isNew?tile(col*(w+4),yy,w,i,ki,ki<1):`<g opacity="${after('fill',t)?.9:.55}"><rect x="${col*(w+4)}" y="${y0+row*(w*1.25+4)}" width="${w}" height="${w*1.25}" fill="#24222c"/></g>`;}
+ return s;}
+function reel(t,b){ // full-screen reel playing, hearts + notifications
+ const k=prog(t,b.s,b.dur);let s=`<rect x="0" y="0" width="${PW}" height="${PH}" fill="url(#vid)"/>`;
+ // fake "video": glowing shapes moving
+ s+=`<circle cx="${230+Math.sin(t*1.7)*60}" cy="${380+Math.cos(t*1.3)*40}" r="120" fill="rgba(124,92,255,.35)"/><circle cx="${260+Math.cos(t*1.1)*70}" cy="${470+Math.sin(t)*50}" r="90" fill="rgba(233,166,242,.30)"/>`;
+ {const words=String(b.title||BIZ.name).split(' ');const lines=[];let cur='';words.forEach(w=>{if((cur+' '+w).trim().length>14){lines.push(cur.trim());cur=w;}else cur+=' '+w;});lines.push(cur.trim());
+  lines.forEach((ln,i)=>{s+=`<text x="${PW/2}" y="${420+(i-(lines.length-1)/2)*62}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="54" fill="#fff">${esc(ln)}</text>`;});}
+ s+=`<rect x="24" y="${PH-14}" width="${(PW-48)*k}" height="5" rx="2" fill="${A}"/>`;
+ s+=`<text x="30" y="${PH-90}" font-family="Inter" font-weight="700" font-size="24" fill="#fff">${esc(BIZ.handle)}</text><text x="30" y="${PH-55}" font-family="Inter" font-size="21" fill="#ddd">${esc(b.line||'New reel, posted for you today')}</text>`;
+ // side icons
+ ['♥','💬','➤'].forEach((ic,i)=>{s+=`<text x="${PW-48}" y="${560+i*90}" text-anchor="middle" font-family="Inter" font-size="40" fill="${i===0&&k>.25?'#ff5c8a':'#fff'}">${ic}</text>`;});
+ // hearts floating
+ for(let i=0;i<8;i++){const st=.2+i*.09;const kk=clamp((k-st)/.45);if(kk<=0||kk>=1)continue;s+=`<text x="${PW-60+Math.sin(i*2.1+kk*5)*30}" y="${540-kk*330}" font-size="${30+i%3*8}" fill="#ff6b9a" opacity="${1-kk}">♥</text>`;}
+ return s;}
+function notifs(t,b){ // banners dropping in over the screen
+ const items=b.items||['❤ liked your reel','➕ started following you','↗ shared your reel','💬 commented: "love this"'];let s='';
+ items.forEach((it,i)=>{const kk=eo(clamp(prog(t,b.s+.15+i*.38,.4)));if(kk<=0)return;const y=70+i*96;
+  s+=`<g opacity="${kk}" transform="translate(0 ${(1-kk)*-40})"><rect x="20" y="${y}" width="${PW-40}" height="80" rx="20" fill="rgba(30,26,44,.95)" stroke="rgba(233,166,242,.6)" stroke-width="2"/>
+  <circle cx="62" cy="${y+40}" r="22" fill="${V}"/><text x="62" y="${y+48}" text-anchor="middle" font-family="Inter" font-size="22" fill="#fff">${String.fromCharCode(65+i*3)}</text>
+  <text x="98" y="${y+49}" font-family="Inter" font-weight="600" font-size="23" fill="#F2EFE8">${esc(it)}</text></g>`;});
+ return s;}
+function inbox(t,b){ // DM inbox
+ const dms=b.dms||[{n:'Sophie',m:'Hi! Are you taking bookings?'},{n:'James',m:'Saw your reel, how much is…'},{n:'Aisha',m:'Do you have space this week?'}];
+ let s=`<rect x="0" y="0" width="${PW}" height="${PH}" fill="#0b0a12"/><text x="30" y="110" font-family="Inter" font-weight="800" font-size="34" fill="#fff">Messages</text>
+ <rect x="30" y="140" width="${PW-60}" height="50" rx="25" fill="#1b1924"/><text x="60" y="173" font-family="Inter" font-size="22" fill="${MUT}">Search</text>`;
+ dms.forEach((d,i)=>{const kk=back(clamp(prog(t,b.s+.25+i*.45,.45)));if(kk<=0)return;const y=230+i*130;
+  s+=`<g opacity="${clamp(kk)}" transform="translate(${(1-kk)*120} 0)"><circle cx="70" cy="${y+50}" r="40" fill="${i%2?NAVY:'#3a2a5c'}" stroke="url(#rim)" stroke-width="3"/><text x="70" y="${y+62}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="32" fill="${A}">${esc(d.n[0])}</text>
+  <text x="130" y="${y+40}" font-family="Inter" font-weight="800" font-size="25" fill="#fff">${esc(d.n)}</text><text x="130" y="${y+76}" font-family="Inter" font-weight="600" font-size="21" fill="#E6E1F0">${esc(d.m)}</text>
+  <circle cx="${PW-40}" cy="${y+50}" r="11" fill="${A}" style="filter:drop-shadow(0 0 8px ${A})"/></g>`;});
+ return s;}
+function week(t,b){ // content calendar
+ const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];let s=`<rect x="0" y="0" width="${PW}" height="${PH}" fill="#0b0a12"/><text x="30" y="110" font-family="Inter" font-weight="800" font-size="32" fill="#fff">${esc(b.title||'This week')}</text>`;
+ days.forEach((d,i)=>{const y=160+i*104;const kk=clamp(prog(t,b.s+.2+i*.22,.3));
+  s+=`<rect x="24" y="${y}" width="${PW-48}" height="88" rx="18" fill="#17151f" stroke="${kk>=1?'rgba(233,166,242,.7)':'rgba(255,255,255,.08)'}" stroke-width="2"/>
+  <text x="50" y="${y+55}" font-family="Inter" font-weight="700" font-size="25" fill="#cfcad8">${d}</text>`;
+  for(let j=0;j<3;j++)s+=`<rect x="${150+j*64}" y="${y+16}" width="52" height="56" rx="8" fill="${(i+j)%2?NAVY:IVORY}" opacity="${eo(clamp(kk*3-j))}"/>`;
+  if(kk>=1)s+=`<circle cx="${PW-62}" cy="${y+44}" r="22" fill="rgba(80,220,160,.2)" stroke="#50dca0" stroke-width="3"/><path d="M${PW-73} ${y+44} l8 8 l14 -16" fill="none" stroke="#50dca0" stroke-width="4"/>`;});
+ return s;}
+function chart(t,b){ // reach dashboard
+ const k=eio(prog(t,b.s+.05,b.dur*.55));let s=`<rect x="0" y="0" width="${PW}" height="${PH}" fill="#0b0a12"/><text x="30" y="110" font-family="Inter" font-weight="800" font-size="32" fill="#fff">${esc(b.title||'Accounts reached')}</text>
+ <text x="30" y="150" font-family="Inter" font-size="22" fill="${MUT}">${esc(b.note||'Last 30 days')}</text>`;
+ const pts=[...Array(12)].map((_,i)=>[40+i*35,780-(Math.pow(i/11,1.6)*470+Math.sin(i*1.7)*18)]);const n=Math.max(2,Math.ceil(k*12));
+ const d=pts.slice(0,n).map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+ s+=[...Array(5)].map((_,i)=>`<line x1="30" x2="${PW-30}" y1="${260+i*135}" y2="${260+i*135}" stroke="rgba(255,255,255,.06)"/>`).join('');
+ s+=`<path d="${d} L${pts[n-1][0]} 800 L40 800 Z" fill="rgba(124,92,255,.18)"/><path d="${d}" fill="none" stroke="${A}" stroke-width="6" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px ${A})"/><circle cx="${pts[n-1][0]}" cy="${pts[n-1][1]}" r="10" fill="#fff"/>`;
+ if(b.big){s+=`<text x="${PW/2}" y="880" text-anchor="middle" font-family="Inter" font-weight="900" font-size="88" fill="${A}" opacity="${clamp(prog(t,b.s+.9,.4))}" style="filter:drop-shadow(0 0 14px rgba(233,166,242,.8))">${esc(b.big)}</text>`;
+  if(b.bigsub)s+=`<text x="${PW/2}" y="920" text-anchor="middle" font-family="Inter" font-weight="600" font-size="22" fill="${MUT}" opacity="${clamp(prog(t,b.s+1.1,.4))}">${esc(b.bigsub)}</text>`;}
+ return s;}
+function screenFor(t){const b=beatAt(t)||BEATS[BEATS.length-1];
+ // the most recent "screen" beat decides what the phone shows
+ let cur=null;for(const x of BEATS){if(x.s<=t&&['stale','fill','reel','dms','week','chart'].includes(x.t))cur=x;}
+ if(!cur)cur=BEATS[0];
+ let s='';if(cur.t==='reel')s=reel(t,cur);else if(cur.t==='dms')s=inbox(t,cur);else if(cur.t==='week')s=week(t,cur);else if(cur.t==='chart')s=chart(t,cur);else s=profile(t);
+ if(b&&b.t==='notifs')s+=notifs(t,b);
+ return s;}
+function render(t){
+ dust(t);
+ $('light').style.opacity=LIGHT?1-eio(prog(t,1.35,.35)):0;
+ const b=beatAt(t);const cap=$('cap'),sub=$('sub');
+ if(b&&t<TEND){cap.innerHTML=b.cap;const k=eo(prog(t,b.s,.35)),o=prog(t,b.e-.2,.2);cap.style.opacity=k*(1-o);cap.style.transform=`translateY(${(1-k)*20}px)`;
+  sub.textContent=b.sub||'';sub.style.opacity=b.sub?k*(1-o):0;}else{cap.style.opacity=0;sub.style.opacity=0;}
+ // phone placement + camera (multi beat pulls back to 3 phones)
+ const on=clamp(prog(t,T0-.1,.5))*(1-clamp(prog(t,TEND-.1,.5)));
+ const mb=firstOf('multi');const km=mb&&t>=mb.s&&t<mb.e?eio(prog(t,mb.s,.6))*(1-eio(prog(t,mb.e-.4,.4))):0;
+ const sc=(1.0+Math.sin(t*.6)*.006)*(1-.36*km), cx=540, cy=960+40;
+ let s='';
+ const phoneAt=(dx,lbl,a)=>`<g opacity="${a}" transform="translate(${cx+dx-PW*sc/2} ${cy-PH*sc/2+ (1-on)*60}) scale(${sc})">${frame()}<g clip-path="url(#scr)">${screenFor(t)}</g>${lbl?`<text x="${PW/2}" y="${PH+80}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="44" fill="${A}">${lbl}</text>`:''}</g>`;
+ if(km>0){s+=phoneAt(-330*km,'TikTok',on*km);s+=phoneAt(330*km,'Facebook',on*km);}
+ s+=phoneAt(0,km>.5?'Instagram':'',on);
+ // stat beat: phone dims, big glowing number
+ if(b&&b.t==='stat'){const k=back(clamp(prog(t,b.s,.55)));const f=1-clamp(prog(t,b.e-.3,.3));
+  s+=`<rect x="0" y="0" width="1080" height="1920" fill="rgba(3,3,3,${.85*clamp(prog(t,b.s,.3))*f})"/><g opacity="${clamp(prog(t,b.s,.3))*f}" transform="translate(540 1000) scale(${k})"><text y="40" text-anchor="middle" font-family="Inter" font-weight="900" font-size="200" fill="${A}" style="filter:drop-shadow(0 0 20px rgba(233,166,242,.9))">${esc(b.p)}</text></g>`;}
+ $('sv').innerHTML=s;
+ // end card
+ const e=t>=TEND;const ke=eo(prog(t,TEND,.6));$('logo').style.opacity=e?ke:0;$('logo').style.transform=`translateY(${(1-ke)*30}px)`;$('kick').style.opacity=e?eo(prog(t,TEND+.2,.5)):0;
+ const kb=back(clamp(prog(t,TEND+.6,.6)));$('endbox').style.opacity=e?clamp(prog(t,TEND+.6,.3)):0;$('endbox').style.transform=`translateX(-50%) scale(${.6+.4*kb})`;
+ $('floor').style.opacity=.7+.3*Math.sin(t*1.3);
+}
+window.DURATION=DUR;window.EVENTS=(()=>{const ev=[[0,'whoosh',.3],[LIGHT?1.5:.1,'bass',.5]];
+ BEATS.forEach(b=>{ev.push([b.s,'whoosh',.35],[b.s+.08,'pop',.55]);
+  if(b.t==='fill')for(let i=0;i<9;i++)ev.push([b.s+.2+i*(b.dur-.5)/9,'click',.5]);
+  if(b.t==='notifs'||b.t==='dms')for(let i=0;i<4;i++)ev.push([b.s+.2+i*.4,'pop',.5]);
+  if(b.t==='week')for(let i=0;i<7;i++)ev.push([b.s+.5+i*.22,'click',.6]);
+  if(b.t==='stat'||b.t==='chart')ev.push([b.s+.2,'chime',.3]);});
+ ev.push([TEND,'whoosh',.5],[TEND+.1,'bass',.6],[TEND+.6,'pop',.8],[TEND+.65,'chime',.3]);return ev;})();
+render(0);
+</script></body></html>

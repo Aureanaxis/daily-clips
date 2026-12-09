@@ -1,0 +1,14 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Glow Aesthetics Clinic","handle":"@glowaesthetics","icon":"✦","posts0":3,"followers0":"412","tiles":["✦","♥","✿","◆","☀","✧","●","✚","★","◉","▲","⚑"]},
+ "beats":[
+  {"t":"stale","cap":"Patients check your page <b>first</b>.","dur":2.4},
+  {"t":"stale","cap":"Last post: <b>19 days ago</b>.","dur":1.9},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8},
+  {"t":"reel","cap":"Reels that <b>stop the scroll</b>.","title":"Before your first visit","line":"What to expect at your consultation","dur":2.4},
+  {"t":"notifs","cap":"New people <b>notice</b>.","items":["❤ liked your reel","➕ started following you","↗ shared your reel"],"dur":2.2},
+  {"t":"dms","cap":"Views turn into <b>bookings</b>.","dms":[{"n":"Sophie","m":"Hi! Any space this Friday?"},{"n":"Hannah","m":"Saw your reel, do you do…"},{"n":"Leah","m":"Can I book a consultation?"}],"dur":2.6},
+  {"t":"week","cap":"Every day. <b>Done for you.</b>","dur":2.4},
+  {"t":"multi","cap":"On <b>every platform</b>.","dur":2.2},
+  {"t":"stale","cap":"You run the clinic. <b>We fill the feed.</b>","dur":2.2}
+ ],
+ "end":{"l1":"DM","l2":"“OPAL”"}}

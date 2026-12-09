@@ -18,11 +18,89 @@ SPEC (promo)
    "scenes":[{"cap":"Build <b>trust</b>.","obj":"shield","p":"optional text for coin/text","sub":"optional small line","dur":1.9}, ...],
    "end":{"icon":"chat"|"send","l1":"DM","l2":"“GOLD”"}, "risk":"risk line shown under the box"}
   objects: shield funnel laptop phone coin(p) bulb target chart clock chat lock grid calendar orb text(p) users
+
+STORY (Opal "interactive" reels – one glowing phone that evolves beat by beat, like the Aurean Axis chart lessons):
+    python3 make.py story spec.json out.mp4 [--music FILE]      (duration and sound effects come from the spec)
+  {"kicker":"OPAL MARKETING", "light":{"title":"...<br><span style='color:#7C5CFF'>...</span>","sub":"..."}  (optional ivory opener = LIGHT tile, cover 1300; omit = DARK, cover 2000),
+   "business":{"name":"Glow Aesthetics","handle":"@glowaesthetics","icon":"✦","posts0":3,"followers0":"412","tiles":["✦","♥",...]},
+   "beats":[ {"t":"stale","cap":"Your page went <b>quiet</b>."},                 profile, 3 grey tiles, red "Last post: 19 days ago"
+             {"t":"fill","cap":"We post <b>every day</b>.","dur":2.6},            9 checkered tiles drop in, posts count rises, pill turns green
+             {"t":"reel","cap":"Reels that <b>stop the scroll</b>.","title":"3 signs…","line":"…"},  reel playing, hearts float
+             {"t":"notifs","cap":"People <b>notice</b>.","items":["❤ liked your reel",...]},       banners drop over the current screen
+             {"t":"dms","cap":"Views turn into <b>DMs</b>.","dms":[{"n":"Sophie","m":"Are you taking bookings?"},...]},  inbox
+             {"t":"week","cap":"Every day. <b>Done for you.</b>","title":"This week"},  Mon–Sun calendar ticks
+             {"t":"chart","cap":"Reach <b>grows</b>.","title":"Accounts reached","big":"97%","bigsub":"non-followers"},  line chart draws up
+             {"t":"multi","cap":"On <b>every platform</b>."},                       pulls back: Instagram + TikTok + Facebook phones
+             {"t":"stat","cap":"…","p":"4.36M","sub":"Trading pages we run · Instagram Insights"} ],   big glowing number
+   "end":{"l1":"DM","l2":"“OPAL”"}}
+  Any beat may carry "vo": "<one short spoken line>" – then a British female voiceover (bf_emma, always) is added, the beat
+  stretches to fit the line and the music ducks under it (needs: pip install kokoro-onnx soundfile, and kokoro-v1.0.onnx +
+  voices-v1.0.bin from https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/ in $KOKORO_DIR).
+  Default beat length 2.2 s ("dur" to change). 8–10 beats → 22–28 s + 3.6 s end card. Captions use <b> for the accent word.
 """
 import json, os, subprocess, sys, tempfile, argparse, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sfx
+
+VO_VOICE = 'bf_emma'   # Jakub: Opal voiceovers are ALWAYS the British female voice
+VO_SR = 24000
+
+def voice_lines(spec):
+    """Synthesize each beat's "vo" with Kokoro (model files in $KOKORO_DIR, default tools/opal/tts) and stretch beat
+    durations so every line fits (+0.5 s). Returns {beat_index: samples} or {} when no beat has "vo"."""
+    idx = [i for i, b in enumerate(spec['beats']) if b.get('vo')]
+    if not idx:
+        return {}
+    import numpy as np
+    from kokoro_onnx import Kokoro
+    kd = os.environ.get('KOKORO_DIR', os.path.join(HERE, '..', 'opal', 'tts'))
+    k = Kokoro(os.path.join(kd, 'kokoro-v1.0.onnx'), os.path.join(kd, 'voices-v1.0.bin'))
+    out = {}
+    for i in idx:
+        a, _ = k.create(spec['beats'][i]['vo'], voice=VO_VOICE, speed=1.0, lang='en-gb')
+        a = a.astype(np.float32); nz = np.where(np.abs(a) > 0.01)[0]
+        a = a[max(nz[0] - 240, 0): nz[-1] + 1200] if len(nz) else a
+        out[i] = a
+        spec['beats'][i]['dur'] = max(spec['beats'][i].get('dur', 2.2), len(a) / VO_SR + 0.5)
+    return out
+
+def mix_voice(spec, vo, out, dur):
+    """Lay the voice lines at their beat starts and duck the music/SFX under them, in out.mp4 and out_ig.mp4."""
+    import numpy as np, wave
+    t = 1.55 if spec.get('light') else 0.25
+    track = np.zeros(int((dur + 1) * VO_SR), np.float32)
+    for i, b in enumerate(spec['beats']):
+        if i in vo:
+            s0 = int((t + 0.15) * VO_SR); track[s0:s0 + len(vo[i])] += vo[i][:len(track) - s0]
+        t += b.get('dur', 2.2)
+    track = track[:int(dur * VO_SR)]; track /= max(np.abs(track).max(), 1e-6) / 0.9
+    wav = out + '.vo.wav'
+    with wave.open(wav, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(VO_SR); w.writeframes((track * 32767).astype(np.int16).tobytes())
+    fc = ('[1:a]highpass=f=90,equalizer=f=180:t=q:w=1:g=2,equalizer=f=6500:t=q:w=1.5:g=-2,'
+          'acompressor=threshold=-22dB:ratio=2.5:attack=10:release=150,aecho=0.8:0.5:28|46:0.10|0.06,'
+          'loudnorm=I=-14:TP=-1.5:LRA=7,aresample=44100,asplit=2[v1][v2];'
+          '[0:a]volume=0.6[m];[m][v1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];'
+          '[md][v2]amix=inputs=2:normalize=0:weights=1 1,alimiter=limit=0.95[a]')
+    for f in (out, out[:-4] + '_ig.mp4'):
+        tmp = f + '.tmp.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-i', wav, '-filter_complex', fc, '-map', '0:v', '-map', '[a]',
+                        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp], check=True)
+        os.replace(tmp, f)
+    os.remove(wav)
+
+def page_info(html_text):
+    """Read window.DURATION / window.EVENTS computed by a self-timing page (opal_story.html)."""
+    from playwright.sync_api import sync_playwright
+    tmp = os.path.join(HERE, '_info_%d.html' % os.getpid()); open(tmp, 'w').write(html_text)
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch(args=['--allow-file-access-from-files']); pg = b.new_page(viewport={'width': 1080, 'height': 1920})
+            pg.goto('file://' + tmp); info = pg.evaluate('[window.DURATION, window.EVENTS]'); b.close()
+    finally:
+        os.remove(tmp)
+    return info
 
 def render_frames(html_text, outdir, dur, w=1080, h=1920):
     from playwright.sync_api import sync_playwright
@@ -78,7 +156,7 @@ def encode(frames, dur, events, music, mstart, out):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('mode', choices=['promo', 'html']); ap.add_argument('src'); ap.add_argument('out')
+    ap.add_argument('mode', choices=['promo', 'html', 'story']); ap.add_argument('src'); ap.add_argument('out')
     ap.add_argument('--music'); ap.add_argument('--music-start', type=float, default=0)
     ap.add_argument('--dur', type=float); ap.add_argument('--repl', default='{}'); ap.add_argument('--events')
     a = ap.parse_args()
@@ -87,6 +165,11 @@ if __name__ == '__main__':
         spec = json.load(open(a.src))
         html = open(os.path.join(HERE, 'glow_promo.html')).read().replace('__SPEC__', json.dumps(spec))
         ev, dur = promo_events(spec)
+    elif a.mode == 'story':
+        spec = json.load(open(a.src))
+        vo = voice_lines(spec)  # beats with "vo" get a British female voiceover (Kokoro bf_emma); beat lengths stretch to fit
+        html = open(os.path.join(HERE, 'opal_story.html')).read().replace('__SPEC__', json.dumps(spec))
+        dur, ev = page_info(html)
     else:
         html = open(a.src).read()
         for k, v in json.loads(a.repl).items(): html = html.replace(k, v)
@@ -94,6 +177,8 @@ if __name__ == '__main__':
     # html lives next to assets in HERE (logos, base.css, common.js)
     render_frames(html, frames, dur)
     encode(frames, dur, ev, a.music, a.music_start, os.path.abspath(a.out))
+    if a.mode == 'story' and vo:
+        mix_voice(spec, vo, os.path.abspath(a.out), dur)
     shutil.rmtree(frames)
     print(json.dumps({'out': a.out, 'ig': a.out[:-4] + '_ig.mp4', 'duration': round(dur, 2),
-                      'cover_ms': 1300 if (a.mode == 'promo' and json.load(open(a.src)).get('light')) or ('"__LIGHT__": "true"' in a.repl or '"__LIGHT__":"true"' in a.repl) else 2000}))
+                      'cover_ms': 1300 if (a.mode in ('promo', 'story') and json.load(open(a.src)).get('light')) or ('"__LIGHT__": "true"' in a.repl or '"__LIGHT__":"true"' in a.repl) else 2000}))
