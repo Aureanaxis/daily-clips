@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Full tables start<br><span style='color:#7C5CFF'>on the feed.</span>","sub":"Daily reels for restaurants and bars."},
+ "business":{"name":"Ember & Oak Kitchen","handle":"@emberandoak","icon":"♨","posts0":4,"followers0":"1,027","tiles":["♨","✦","☾","●","★","◆","✧","♨","❀","◉","☀","✦"]},
+ "beats":[
+  {"t":"reel","cap":"Tonight's special, <b>on every feed</b>.","title":"Fire-roasted lamb, fresh off the grill","line":"Only on Friday nights","dur":2.4},
+  {"t":"stale","cap":"A quiet page <b>looks closed</b>.","dur":2.2},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8},
+  {"t":"notifs","cap":"Locals <b>start noticing</b>.","items":["❤ liked your reel","🔖 saved your reel","↗ shared your reel"],"dur":2.4},
+  {"t":"week","cap":"Every night. <b>Done for you.</b>","title":"This week","dur":2.4},
+  {"t":"dms","cap":"Then the <b>bookings</b> roll in.","dms":[{"n":"Jess","m":"Table for 4 this Friday?"},{"n":"Omar","m":"Do you do birthday parties?"},{"n":"Lucy","m":"Is the lamb on this weekend?"}],"dur":2.6},
+  {"t":"stat","cap":"Views from <b>non-followers</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"multi","cap":"You cook. <b>We fill the feed.</b>","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

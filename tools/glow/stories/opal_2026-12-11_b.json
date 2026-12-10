@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Fenwick Build & Roof","handle":"@fenwickbuild","icon":"▣","posts0":2,"followers0":"391","tiles":["▣","⌂","▲","◆","■","✦","⌂","●","▣","★","◇","▲"]},
+ "beats":[
+  {"t":"stale","cap":"Great work. <b>Nobody saw it.</b>","dur":2.4},
+  {"t":"fill","cap":"Now every job <b>gets posted</b>.","dur":2.8},
+  {"t":"reel","cap":"Before and after <b>people watch</b>.","title":"Kitchen extension, start to finish","line":"Six weeks in 30 seconds","dur":2.4},
+  {"t":"week","cap":"Every day. <b>Done for you.</b>","title":"This week","dur":2.4},
+  {"t":"notifs","cap":"Neighbours <b>notice</b>.","items":["❤ liked your reel","↗ shared your reel","➕ started following you"],"dur":2.4},
+  {"t":"dms","cap":"Then the <b>quote requests</b> land.","dms":[{"n":"Gemma","m":"Do you cover Didsbury?"},{"n":"Steve","m":"Could you quote a loft conversion?"},{"n":"Hannah","m":"Saw the patio reel. Free next month?"}],"dur":2.6},
+  {"t":"chart","cap":"Reels reach <b>new people</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.4},
+  {"t":"multi","cap":"You build. <b>We fill the feed.</b>","dur":2.4}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
