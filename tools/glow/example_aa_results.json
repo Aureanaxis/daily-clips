@@ -1,0 +1,12 @@
+{"palette":"gold","logo":"logo_gold.png","logoW":300,"kicker":"WHAT OUR MEMBERS SAY",
+ "light":{"title":"Real messages.<br><span style='color:#A97B2C'>Real members.</span>","sub":"Straight from the Aurean Axis chat."},
+ "scenes":[
+  {"cap":"From the <b>members' chat</b>…","obj":"chat"},
+  {"cap":"<b>“Back indeed!”</b>","obj":"shot","img":"file:///ABS/PATH/shots/cr_2026-11-06_199E8A87.png","iw":1206,"ih":2622,"crop":[0,1440,1206,950],"blur":[[20,2250,140,130]],"dur":3.4},
+  {"cap":"Learning to <b>manage the day</b>.","obj":"shot","img":"file:///ABS/PATH/shots/cr_2026-11-04_6DC48CC6.png","iw":1206,"ih":2622,"crop":[0,800,1206,1600],"blur":[[0,800,1206,120]],"dur":3.4},
+  {"cap":"Wins shared <b>together</b>.","obj":"shot","img":"file:///ABS/PATH/shots/cr_2026-11-04_608C2FD8.png","iw":1206,"ih":2622,"crop":[0,1620,1206,560],"blur":[[780,1780,240,90],[0,1610,150,130]],"dur":3.2},
+  {"cap":"Live sessions. <b>Every day.</b>","obj":"laptop"},
+  {"cap":"Learn the <b>process</b> with us.","obj":"users"}
+ ],
+ "end":{"icon":"chat","l1":"Comment","l2":"“GOLD”"},
+ "risk":"Members' own results. Trading is high risk. Only risk what you can afford to lose. Past results are not a guarantee of future results. Not financial advice."}
