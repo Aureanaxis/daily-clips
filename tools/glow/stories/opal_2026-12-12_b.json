@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Seen at the gym.<br><span style='color:#7C5CFF'>Seen on the feed.</span>","sub":"Daily reels for supplement brands."},
+ "business":{"name":"Ridgeline Fuel","handle":"@ridgelinefuel","icon":"⚡","posts0":4,"followers0":"936","tiles":["⚡","▲","●","★","◆","⚡","✦","■","◉","▲","✧","☀"]},
+ "beats":[
+  {"t":"stale","cap":"Great formula. <b>Quiet page.</b>","dur":2.2},
+  {"t":"fill","cap":"We post <b>every single day</b>.","dur":2.8},
+  {"t":"reel","cap":"Reels lifters <b>actually watch</b>.","title":"Post-workout shake in 15 seconds","line":"Salted caramel is back","dur":2.4},
+  {"t":"dms","cap":"Then the <b>DMs</b> start.","dms":[{"n":"Kieran","m":"Is salted caramel back in?"},{"n":"Laura","m":"Does it mix well with oat milk?"},{"n":"Dan","m":"Do you stock gyms near Leeds?"}],"dur":2.6},
+  {"t":"chart","cap":"Reels reach <b>new people</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.4},
+  {"t":"stat","cap":"4.36M views in <b>60 days</b>.","p":"4.36M","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"week","cap":"Every day. <b>Done for you.</b>","title":"This week","dur":2.4},
+  {"t":"multi","cap":"You train. <b>We fill the feed.</b>","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Loopnote","handle":"@loopnote.app","icon":"◎","posts0":3,"followers0":"684","tiles":["◎","✓","◆","✦","●","◎","★","✧","◇","✓","☀","◉"]},
+ "beats":[
+  {"t":"stale","cap":"Great app. <b>Empty feed.</b>","dur":2.4},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8},
+  {"t":"reel","cap":"Reels that <b>show what it does</b>.","title":"Plan your whole week in one tap","line":"New: shared lists","dur":2.4},
+  {"t":"notifs","cap":"New users <b>notice</b>.","items":["❤ liked your reel","↗ shared your reel","➕ started following you"],"dur":2.4},
+  {"t":"multi","cap":"On <b>every platform</b>.","dur":2.2},
+  {"t":"dms","cap":"Then the <b>questions</b> come in.","dms":[{"n":"Callum","m":"Does it sync with my watch?"},{"n":"Aisha","m":"Is dark mode coming?"},{"n":"Ben","m":"Can my team share one list?"}],"dur":2.6},
+  {"t":"stat","cap":"Views from <b>non-followers</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"week","cap":"You ship updates. <b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
