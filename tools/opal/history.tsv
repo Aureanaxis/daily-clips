@@ -68,3 +68,6 @@ date	time	slug	theme	kind	template	headline / hook	post text start
 2026-12-11	09:00	o_2026-12-11_a	light	reel	trading & finance (academy)	Your traders scroll before they trade. (reel>stale>fill>chart 97%>stat 4.36M>notifs>dms>multi)	Your traders scroll before they trade.
 2026-12-11	13:00	o_2026-12-11_b	dark	reel	local trades & construction	Great work. Nobody saw it. (stale>fill>reel before/after>week>notifs>dms quotes>chart>multi)	Great work. Nobody saw it.
 2026-12-11	19:00	o_2026-12-11_c	light	reel	restaurants & bars	Full tables start on the feed. (reel special>stale looks closed>fill>notifs>week>dms bookings>stat 97%>multi)	Full tables start on the feed.
+2026-12-12	09:00	o_2026-12-12_a	dark	reel	apps & software	Great app. Empty feed. (stale>fill>reel feature>notifs>multi>dms user questions>stat 97%>week)	Great app. Empty feed.
+2026-12-12	13:00	o_2026-12-12_b	light	reel	gyms/PTs & supplements (supplement brand)	Seen at the gym. Seen on the feed. (stale>fill>reel shake>dms>chart>stat 4.36M>week>multi)	Seen at the gym. Seen on the feed.
+2026-12-12	19:00	o_2026-12-12_c	dark	reel	general – any business (florist example)	Want DMs like these? (dms>stale>fill>reel>week>notifs>chart>multi)	Want DMs like these?
