@@ -13,3 +13,5 @@ Rules
 - Opal: palette "opal", logo "opal_logo.png", logoLight "opal_logo_light.png", logoW 300. End box "DM" / "“OPAL”".
   NEVER mention prices or packages (Jakub, 7 Dec 2026).
 - No profits, returns, win rates or income claims anywhere.
+
+- CTA (Jakub, 11 Dec 2026): every Aurean Axis Instagram/Facebook reel ends on a COMMENT call to action – end box "Comment" / "“GOLD”" (lessons, join, founder, everything else) or "Comment" / "“IB”" (IB/partner posts), and the caption says Comment "GOLD"/"IB" below 👇. Never DM. TikTok copies keep "Follow for daily lessons" / "@aureanaxis" (TikTok rules ban comment-a-word asks).
