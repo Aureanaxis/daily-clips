@@ -1,0 +1,98 @@
+{
+ "palette": "gold",
+ "logo": "logo_gold.png",
+ "logoW": 300,
+ "kicker": "THE AUREAN AXIS APP",
+ "scenes": [
+  {
+   "cap": "Your whole trading day, <b>one app</b>.",
+   "obj": "phone"
+  },
+  {
+   "cap": "A course, <b>step by step</b>.",
+   "obj": "shot",
+   "img": "APP/app_learn_top.jpg",
+   "iw": 1080,
+   "ih": 2337,
+   "crop": [
+    0,
+    0,
+    1080,
+    1750
+   ],
+   "scroll": 500,
+   "dur": 3.0
+  },
+  {
+   "cap": "Ask the <b>AI coach</b> anything.",
+   "obj": "shot",
+   "img": "APP/app_coach_answer.jpg",
+   "iw": 1080,
+   "ih": 2337,
+   "crop": [
+    0,
+    300,
+    1080,
+    1650
+   ],
+   "scroll": 250,
+   "dur": 3.0
+  },
+  {
+   "cap": "Rules that <b>tick themselves</b>.",
+   "obj": "shot",
+   "img": "APP/app_discipline_rules.jpg",
+   "iw": 1080,
+   "ih": 2337,
+   "crop": [
+    0,
+    150,
+    1080,
+    1700
+   ],
+   "scroll": 350,
+   "dur": 3.0
+  },
+  {
+   "cap": "<b>Lock me out</b> on bad days.",
+   "obj": "shot",
+   "img": "APP/app_discipline_lock.jpg",
+   "iw": 1080,
+   "ih": 2337,
+   "crop": [
+    0,
+    0,
+    1080,
+    1500
+   ],
+   "scroll": 250,
+   "dur": 2.6
+  },
+  {
+   "cap": "Chat with the <b>community</b>.",
+   "obj": "shot",
+   "img": "APP/app_community.jpg",
+   "iw": 1080,
+   "ih": 2337,
+   "crop": [
+    0,
+    150,
+    1080,
+    1600
+   ],
+   "scroll": 150,
+   "dur": 2.6
+  },
+  {
+   "cap": "Try it <b>free for 24 hours</b>.",
+   "obj": "coin",
+   "p": "24h"
+  }
+ ],
+ "end": {
+  "icon": "chat",
+  "l1": "Comment",
+  "l2": "\u201cGOLD\u201d"
+ },
+ "risk": "Educational app. Trading is high risk. Only risk what you can afford to lose. Not financial advice."
+}

@@ -1,0 +1,80 @@
+{
+ "palette": "gold",
+ "logo": "logo_gold.png",
+ "logoW": 300,
+ "kicker": "AUREAN AXIS PARTNERS",
+ "light": {
+  "title": "Bring traders?<br><span style='color:#A97B2C'>Get a real team.</span>",
+  "sub": "The Aurean Axis IB partner programme."
+ },
+ "scenes": [
+  {
+   "cap": "Introducing traders to a <b>broker</b>?",
+   "obj": "users"
+  },
+  {
+   "cap": "Most IBs get a link. <b>That's it.</b>",
+   "obj": "orb"
+  },
+  {
+   "cap": "Partner with <b>Aurean Axis</b>.",
+   "obj": "shield"
+  },
+  {
+   "cap": "Up to <b>$34 per lot</b>.",
+   "obj": "coin",
+   "p": "$34",
+   "sub": "With a 2 pip markup \u00b7 depends on your results"
+  },
+  {
+   "cap": "UK-based PAs <b>onboard your clients</b>.",
+   "obj": "phone"
+  },
+  {
+   "cap": "Nurturing and 1-1s that <b>keep them</b>.",
+   "obj": "chat"
+  },
+  {
+   "cap": "Clipping pages that <b>bring you leads</b>.",
+   "obj": "grid"
+  },
+  {
+   "cap": "Automated posting on <b>your profile</b>.",
+   "obj": "calendar"
+  },
+  {
+   "cap": "Your clients get <b>our app</b>.",
+   "obj": "shot",
+   "img": "app/app_coach_answer.jpg",
+   "iw": 1080,
+   "ih": 2337,
+   "crop": [
+    0,
+    300,
+    1080,
+    1650
+   ],
+   "scroll": 200,
+   "dur": 2.8
+  },
+  {
+   "cap": "Client <b>analytics</b> you can act on.",
+   "obj": "chart"
+  },
+  {
+   "cap": "1-1 coaching <b>for you</b>.",
+   "obj": "target"
+  },
+  {
+   "cap": "Partners first. <b>Always.</b>",
+   "obj": "coin",
+   "p": "IB"
+  }
+ ],
+ "end": {
+  "icon": "chat",
+  "l1": "Comment",
+  "l2": "\u201cIB\u201d"
+ },
+ "risk": "Trading forex and CFDs is high risk. Partner earnings depend on client trading activity and are not guaranteed. Not financial advice."
+}
