@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#030303;color:#F0EEE8}
+#light{position:absolute;inset:0;background:#F3EEE4}
+#lightgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(169,123,44,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(169,123,44,.10) 1.5px,transparent 1.5px);background-size:120px 120px}
+.cap{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:500;font-size:58px;letter-spacing:-.5px;color:#F2EFE8}
+.cap b{font-weight:700;color:#F1CF7A}
+#floor{position:absolute;left:-200px;right:-200px;top:1250px;height:900px;background:radial-gradient(ellipse at 50% 0%,rgba(214,170,80,.35),rgba(214,170,80,0) 55%)}
+#beam{position:absolute;left:290px;width:500px;top:0;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(240,200,110,.10),rgba(0,0,0,0) 60%)}
+#cam{position:absolute;inset:0;transform-origin:540px 960px}
+svg{position:absolute;left:0;top:0}
+.glow{filter:drop-shadow(0 0 10px rgba(246,210,120,.9)) drop-shadow(0 0 30px rgba(214,170,80,.6))}
+#dust{position:absolute;inset:0}
+.endbox{position:absolute;left:50%;top:1080px;transform:translateX(-50%);min-width:300px;padding:0 44px;white-space:nowrap;height:300px;border-radius:30px;border:2px solid rgba(241,207,122,.8);box-shadow:0 0 50px rgba(241,207,122,.45),inset 0 0 40px rgba(241,207,122,.25);background:rgba(20,15,6,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.endbox .ic{width:70px;height:56px;border:4px solid #F2EFE8;border-radius:12px;position:relative}
+.endbox .l1{font-size:34px;font-weight:500} .endbox .l2{font-size:46px;font-weight:800;color:#F1CF7A}
+#risk{position:absolute;left:120px;right:120px;top:1560px;text-align:center;font-size:24px;line-height:1.45;color:#6d675d}
+</style></head><body>
+<div id="beam"></div><div id="floor"></div>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div id="cam"><svg id="sv" width="1080" height="1920"></svg></div>
+<div id="cap" class="cap"></div>
+<img id="logo" src="logo_gold.png" style="position:absolute;width:300px;left:390px;top:560px;opacity:0">
+<div id="lessonk" style="position:absolute;left:0;right:0;top:930px;text-align:center;font-weight:700;font-size:32px;letter-spacing:6px;color:#D6B260;opacity:0">__KICK__</div>
+<div id="endbox" class="endbox" style="opacity:0"><div class="ic" id="eic"></div><div class="l1">__E1__</div><div class="l2">__E2__</div></div>
+<div id="risk" style="opacity:0">Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.</div>
+<div id="light"><div id="lightgrid"></div>
+ <img src="logo_gold.png" style="position:absolute;width:250px;left:415px;top:420px">
+ <div style="position:absolute;left:0;right:0;top:730px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#A97B2C">__KICK__</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;text-align:center;font-weight:800;font-size:100px;line-height:1.05;color:#16130E;letter-spacing:-2px">What is a<br><span style="color:#A97B2C">partial close?</span></div>
+ <div style="position:absolute;left:0;right:0;top:1060px;text-align:center;font-weight:600;font-size:40px;color:#7A6F5E">Bank some. Let the rest run.</div>
+</div>
+<script src="common.js"></script><script>
+const LIGHT=__LIGHT__;
+const C=[[112,116,111,115.5],[115.5,119,115,118.5],[118.5,123,118,122],[122,122.5,118.5,119.5],[119.5,120.5,117.5,120],[120,123.5,119.6,123],[123,125,122.2,124.6],[124.6,126.8,124,126.3],[126.3,127,124.8,125.4],[125.4,128.5,125,128.2],[128.2,130.5,127.6,130],[130,132.6,129.6,132.2]];
+const X=i=>170+i*64, Y=p=>1380-(p-108)*24;
+const EN=120,SL=114,T1=126,T2=132;
+const CAPS=[[1.5,3.4,"You're in a <b>trade</b>."],[3.4,5.3,'Price moves your <b>way</b>.'],[5.3,7.1,'Take it all, or <b>hold</b>?'],[7.1,9.2,'Mark <b>two targets</b>.'],[9.2,11.4,'<b>TP1</b> gets hit…'],[11.4,13.6,'Close <b>half</b> there.'],[13.6,15.8,'Let the rest <b>run</b>.'],[15.8,18.0,'<b>TP2</b> – or it comes back.'],[18.0,20.0,'Plan it <b>before</b> you enter.'],[20.0,21.9,'Risk <b>1%</b>. Every time.'],[21.9,23.8,'A plan. <b>Not a promise.</b>']];
+const rnd=(()=>{let s=3;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
+const P=[...Array(70)].map(()=>[rnd()*1080,rnd()*1920,0.6+rnd()*2.4,rnd()*6.28,0.2+rnd()*0.6]);
+function dust(t){const c=$('dust').getContext('2d');c.clearRect(0,0,1080,1920);P.forEach(p=>{const y=(p[1]-t*30*p[4])%1920;const yy=y<0?y+1920:y;const a=.25+.25*Math.sin(t*2+p[3]);c.fillStyle=`rgba(241,207,122,${a})`;c.beginPath();c.arc(p[0]+Math.sin(t*.5+p[3])*12,yy,p[2],0,7);c.fill();});}
+function hline(p,x0,k,col,w,dash,lab,labcol,below){const y=Y(p);return `<line x1="${x0}" x2="${x0+k*(1000-x0)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="12 8"':''}/><text x="1000" y="${below?y+38:y-12}" text-anchor="end" font-family="Inter" font-weight="800" font-size="27" letter-spacing="2" fill="${labcol}" opacity="${k}">${lab}</text>`;}
+function render(t){
+ dust(t);
+ const lo=LIGHT?1-eio(prog(t,1.35,.35)):0;$('light').style.opacity=lo;$('light').style.transform=`scale(${1+prog(t,1.35,.35)*.08})`;
+ const cp=CAPS.find(c=>t>=c[0]&&t<c[1]);const cap=$('cap');if(cp){cap.innerHTML=cp[2];const k=eo(prog(t,cp[0],.35)),o=prog(t,cp[1]-.2,.2);cap.style.opacity=k*(1-o);cap.style.transform=`translateY(${(1-k)*20}px)`;}else cap.style.opacity=0;
+ let sc=1,tx=0,ty=0;const keys=[[0,1,0,0],[7.1,1,0,0],[9.2,1.12,-40,30],[11.4,1.12,-40,30],[13.6,1,0,0],[15.8,1.06,-60,60],[18.0,1.06,-60,60],[19.0,1,0,0]];
+ for(let i=0;i<keys.length-1;i++){const [a,s1,x1,y1]=keys[i],[b,s2,x2,y2]=keys[i+1];if(t>=a){const k=eio(clamp((t-a)/(b-a)));sc=s1+(s2-s1)*k;tx=x1+(x2-x1)*k;ty=y1+(y2-y1)*k;}}
+ const chartOn=clamp(prog(t,1.4,.4))*(1-clamp(prog(t,19.6,.5)));
+ $('cam').style.transform=`translate(${tx}px,${ty}px) scale(${sc+Math.sin(t*.7)*.008})`;$('cam').style.opacity=chartOn;
+ let s='';
+ s+=`<g opacity=".35">${[...Array(8)].map((_,i)=>`<line x1="80" x2="1000" y1="${720+i*90}" y2="${720+i*90}" stroke="rgba(241,207,122,.12)"/>`).join('')}</g>`;
+ // levels
+ if(t>=2.9){const k=eo(prog(t,2.9,.6));s+=hline(EN,X(4),k,'#F2EFE8',3,false,'ENTRY','#F2EFE8',true);}
+ if(t>=3.2){const k=eo(prog(t,3.2,.6));s+=hline(SL,X(4),k,'#C75B47',3,true,'STOP','#E07A64',true);}
+ if(t>=7.2){const k=eo(prog(t,7.2,.7));const hit=t>=10.2;s+=`<g ${hit?'class="glow"':''}>`+hline(T1,X(4),k,'#F1CF7A',hit?4:3,!hit,'TP1 · 1R','#F1CF7A',false)+'</g>';}
+ if(t>=7.9){const k=eo(prog(t,7.9,.7));const hit=t>=16.9;s+=`<g ${hit?'class="glow"':''}>`+hline(T2,X(4),k,'#F1CF7A',hit?4:3,!hit,'TP2 · 2R','#F1CF7A',false)+'</g>';}
+ // candles
+ let shown;if(t<3.4)shown=Math.floor(clamp((t-1.5)/1.6)*5.99);else if(t<5.3)shown=5+Math.floor(clamp((t-3.4)/1.2)*2.99);else if(t<9.2)shown=7;else if(t<13.6)shown=8;else if(t<15.8)shown=8+Math.floor(clamp((t-13.6)/1.6)*3.99);else shown=12;
+ shown=Math.min(shown,12);
+ C.slice(0,shown).forEach((c,i)=>{const live=(i===7&&t>=9.2&&t<11.4)||(i===11&&t>=15.8&&t<18.0);let cl=c[3],hi=c[1],lw=c[2];
+  if(live){const k=i===7?clamp((t-9.3)/1.3):clamp((t-15.9)/1.3);cl=c[0]+(c[3]-c[0])*eo(k);hi=Math.max(c[0],c[0]+(c[1]-c[0])*eo(k));lw=Math.min(c[0],c[0]+(c[2]-c[0])*Math.min(1,k*3));}
+  const u=cl>=c[0];const col=u?'#F1CF7A':'#6f685c';const top=Y(Math.max(c[0],cl)),bot=Y(Math.min(c[0],cl));
+  s+=`<g ${u?'class="glow"':''}><line x1="${X(i)}" x2="${X(i)}" y1="${Y(hi)}" y2="${Y(lw)}" stroke="${col}" stroke-width="4"/><rect x="${X(i)-18}" y="${top}" width="36" height="${Math.max(4,bot-top)}" rx="5" fill="${col}"/></g>`;});
+ // entry dot
+ if(t>=2.9){s+=`<circle cx="${X(4)}" cy="${Y(EN)}" r="11" fill="#F6E2A8" class="glow"/>`;}
+ // sparks
+ if(t>=10.2&&t<11.4){const k=prog(t,10.2,.9);s+=`<circle cx="${X(7)}" cy="${Y(T1)}" r="${10+k*80}" fill="none" stroke="rgba(246,226,168,${1-k})" stroke-width="5"/>`;}
+ if(t>=16.9&&t<18.0){const k=prog(t,16.9,.9);s+=`<circle cx="${X(11)}" cy="${Y(T2)}" r="${10+k*80}" fill="none" stroke="rgba(246,226,168,${1-k})" stroke-width="5"/>`;}
+ // half closed pill
+ if(t>=11.5&&t<19.6){const k=back(clamp(prog(t,11.5,.5)));const cx=280,x=cx-150,y=Y(T1)-110;s+=`<g transform="translate(${cx} ${y+40}) scale(${k}) translate(${-cx} ${-(y+40)})"><rect x="${x}" y="${y}" width="300" height="80" rx="40" fill="rgba(20,15,6,.9)" stroke="#F1CF7A" stroke-width="3" class="glow"/><text x="${cx}" y="${y+52}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="32" letter-spacing="3" fill="#F1CF7A">50% CLOSED</text></g>`;}
+ // runner pill
+ if(t>=13.8&&t<19.6){const k=eo(prog(t,13.8,.5));const y=Y(SL)+70;s+=`<g opacity="${k}"><rect x="${X(5)}" y="${y}" width="420" height="70" rx="35" fill="rgba(20,15,6,.85)" stroke="rgba(241,207,122,.6)" stroke-width="2"/><text x="${X(5)+210}" y="${y+46}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" letter-spacing="2" fill="#F2EFE8">50% STILL RUNNING</text></g>`;}
+ $('sv').innerHTML=s;
+ let o='';
+ if(t>=20.0&&t<22.0){const k=back(clamp(prog(t,20.0,.6)));const f=1-clamp(prog(t,21.6,.35));o+=`<g opacity="${clamp(prog(t,20.0,.3))*f}" transform="translate(540 1000) scale(${k})"><circle r="210" fill="url(#cg2)" class="glow"/><circle r="210" fill="none" stroke="#F6E2A8" stroke-width="5"/><circle r="170" fill="none" stroke="rgba(120,85,25,.6)" stroke-width="3"/><text y="42" text-anchor="middle" font-family="Inter" font-weight="900" font-size="150" fill="#2a1d06">1%</text></g>`;}
+ if(t>=21.9&&t<23.8){const k=eo(prog(t,22.0,.6));const f=1-clamp(prog(t,23.5,.3));o+=`<g opacity="${k*f}"><rect x="230" y="${1060-60*k}" width="620" height="80" rx="40" fill="rgba(241,207,122,.18)" class="glow"/><rect x="230" y="${1060-60*k}" width="620" height="80" rx="40" fill="none" stroke="#F1CF7A" stroke-width="3"/><text x="540" y="${1113-60*k}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" letter-spacing="4" fill="#F1CF7A">PLAN YOUR EXITS</text></g>`;}
+ const ov=document.getElementById('ov')||(()=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='ov';e.setAttribute('width',1080);e.setAttribute('height',1920);e.style.position='absolute';e.style.left=0;e.style.top=0;document.body.insertBefore(e,$('cap'));return e})();
+ ov.innerHTML=o?`<defs><radialGradient id="cg2" cx=".35" cy=".3"><stop offset="0" stop-color="#FFF3CF"/><stop offset=".45" stop-color="#E9C46C"/><stop offset="1" stop-color="#8E6420"/></radialGradient></defs>`+o:'';
+ const e=t>=23.8;const ke=eo(prog(t,23.8,.6));$('logo').style.opacity=e?ke:0;$('logo').style.transform=`translateY(${(1-ke)*30}px)`;$('lessonk').style.opacity=e?eo(prog(t,24.0,.5)):0;
+ const kb=back(clamp(prog(t,24.4,.6)));$('endbox').style.opacity=e?clamp(prog(t,24.4,.3)):0;$('endbox').style.transform=`translateX(-50%) scale(${.6+.4*kb})`;$('risk').style.opacity=e?clamp(prog(t,24.7,.5)):0;
+ $('floor').style.opacity=.7+.3*Math.sin(t*1.3);
+}
+render(0);
+</script></body></html>
