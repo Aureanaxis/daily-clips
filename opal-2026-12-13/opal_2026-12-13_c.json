@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Great coaching.<br><span style='color:#7C5CFF'>Who sees it?</span>","sub":"Daily reels for coaches."},
+ "business":{"name":"Northwind Coaching","handle":"@northwindcoaching","icon":"◎","posts0":4,"followers0":"1,084","tiles":["◎","✦","▲","★","◆","●","◎","☀","✧","■","▲","◉"]},
+ "beats":[
+  {"t":"chart","cap":"Who's <b>seeing</b> your coaching?","title":"Accounts reached","note":"Reels reach non-followers","dur":2.4},
+  {"t":"stale","cap":"Posting when you <b>remember</b>?","dur":2.2},
+  {"t":"fill","cap":"We post <b>every day</b> for you.","dur":2.8},
+  {"t":"reel","cap":"Your method, <b>in one reel</b>.","title":"My morning reset method","line":"Save this for tomorrow","dur":2.4},
+  {"t":"week","cap":"Mon to Sun. <b>Done for you.</b>","title":"This week","dur":2.4},
+  {"t":"dms","cap":"Then <b>clients</b> message you.","dms":[{"n":"Megan","m":"Is your next group open?"},{"n":"Ollie","m":"Tried the morning reset. Wow."},{"n":"Jas","m":"Do you do one-to-one calls?"}],"dur":2.6},
+  {"t":"stat","cap":"97% of views from <b>non-followers</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"multi","cap":"You coach. <b>We fill the feed.</b>","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

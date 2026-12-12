@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Harbour & Hale Homes","handle":"@harbourhalehomes","icon":"⌂","posts0":3,"followers0":"648","tiles":["⌂","◆","☀","▲","■","✦","⌂","●","★","◉","▲","✧"]},
+ "beats":[
+  {"t":"stale","cap":"Listed Monday. <b>Forgotten Friday.</b>","dur":2.4},
+  {"t":"fill","cap":"We post <b>every single day</b>.","dur":2.8},
+  {"t":"reel","cap":"Every listing <b>gets a tour</b>.","title":"Inside a three-bed terrace","line":"Garden, light, new kitchen","dur":2.4},
+  {"t":"notifs","cap":"Buyers <b>stop scrolling</b>.","items":["❤ liked your reel","↗ shared your reel","➕ started following you"],"dur":2.3},
+  {"t":"dms","cap":"Views turn into <b>viewings</b>.","dms":[{"n":"Tom","m":"Is the terrace still available?"},{"n":"Priya","m":"Can we view on Saturday?"},{"n":"Chris","m":"Thinking of selling. Can we talk?"}],"dur":2.6},
+  {"t":"multi","cap":"On <b>every platform</b>.","dur":2.2},
+  {"t":"stat","cap":"4.36M views in <b>60 days</b>.","p":"4.36M","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"week","cap":"You sell homes. <b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

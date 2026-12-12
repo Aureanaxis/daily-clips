@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Your results.<br><span style='color:#7C5CFF'>Their feed.</span>","sub":"Daily reels for clinics."},
+ "business":{"name":"Lumen Skin Studio","handle":"@lumenskinstudio","icon":"✧","posts0":2,"followers0":"387","tiles":["✧","◆","♥","✿","●","☀","✦","◉","✧","♥","▲","❁"]},
+ "beats":[
+  {"t":"reel","cap":"Your results <b>deserve views</b>.","title":"Six weeks of skin prep","line":"Glow, step by step","dur":2.4},
+  {"t":"stale","cap":"But your page <b>went quiet</b>.","dur":2.2},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8},
+  {"t":"notifs","cap":"New faces <b>notice</b>.","items":["❤ liked your reel","➕ started following you","🔖 saved your reel"],"dur":2.3},
+  {"t":"dms","cap":"Views turn into <b>bookings</b>.","dms":[{"n":"Amira","m":"Do you have anything next week?"},{"n":"Grace","m":"Is the consultation in person?"},{"n":"Holly","m":"Loved your skin prep reel!"}],"dur":2.6},
+  {"t":"stat","cap":"97% of views from <b>non-followers</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"multi","cap":"On <b>every platform</b>.","dur":2.2},
+  {"t":"week","cap":"You run the clinic. <b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
