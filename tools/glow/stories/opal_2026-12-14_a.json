@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Fernlight Ceramics","handle":"@fernlightceramics","icon":"◐","posts0":3,"followers0":"936","tiles":["◐","✿","◆","☾","●","✦","◐","❀","■","✧","☀","◉"]},
+ "beats":[
+  {"t":"stale","cap":"Restocked. <b>Nobody noticed.</b>","dur":2.4},
+  {"t":"fill","cap":"We post <b>every single day</b>.","dur":2.8},
+  {"t":"reel","cap":"Your products, <b>in motion</b>.","title":"Packing today's orders","line":"Glazed by hand, one by one","dur":2.4},
+  {"t":"notifs","cap":"Shoppers <b>stop scrolling</b>.","items":["❤ liked your reel","🔖 saved your reel","➕ started following you"],"dur":2.3},
+  {"t":"chart","cap":"Reels reach <b>new buyers</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.5},
+  {"t":"dms","cap":"Then the <b>orders</b> come.","dms":[{"n":"Hannah","m":"Is the green mug back in stock?"},{"n":"Leo","m":"Do you gift wrap?"},{"n":"Sana","m":"Arrive before Christmas?"}],"dur":2.6},
+  {"t":"multi","cap":"Instagram. TikTok. <b>Facebook.</b>","dur":2.2},
+  {"t":"week","cap":"You make it. <b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
