@@ -102,9 +102,12 @@ def scene(sc, brand, dark, tmp, k, out):
         inputs = ['-f', 'lavfi', '-i', f'color=c=0x0a0a0a:s={W}x{H}:r=30:d={dur}',
                   '-ss', str(sc['start']), '-t', str(dur + 0.5), '-i', sc['clip'],
                   '-loop', '1', '-t', str(dur), '-i', fp]
-        fc = [f"[1:v]setpts=PTS-STARTPTS,fps=30,scale={ww}:{wh}:force_original_aspect_ratio=increase,crop={ww}:{wh},"
-              f"zoompan=z='min(1+0.004*on,1.10)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={ww}x{wh}:fps=30,"
-              "eq=contrast=1.06:saturation=0.9:brightness=-0.02[clip]",
+        # QUALITY (Jakub, 13 Dec 2026: footage looked "extremely bad low quality"): zoom on a 2x oversampled
+        # frame with lanczos, then scale down + light sharpen – never zoompan at output size (soft + jittery)
+        fc = [f"[1:v]setpts=PTS-STARTPTS,fps=30,scale={ww*2}:{wh*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={ww*2}:{wh*2},"
+              f"zoompan=z='min(1+0.0025*on,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={ww*2}x{wh*2}:fps=30,"
+              f"scale={ww}:{wh}:flags=lanczos,unsharp=5:5:0.5:5:5:0,"
+              "eq=contrast=1.05:saturation=0.95:brightness=-0.01[clip]",
               f'[0:v][clip]overlay={win[0]}:{win[1]}:shortest=1[b0]', '[b0][2:v]overlay=0:0[v1]']
         first = 3
     else:
@@ -118,9 +121,10 @@ def scene(sc, brand, dark, tmp, k, out):
             gd.line([(0, y), (W, y)], fill=(8, 8, 8, a))
         gp = os.path.join(tmp, f's{k}_grad.png'); g.save(gp)
         inputs = ['-ss', str(sc['start']), '-t', str(dur + 0.5), '-i', sc['clip'], '-loop', '1', '-t', str(dur), '-i', gp]
-        fc = ["[0:v]setpts=PTS-STARTPTS,fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
-              "zoompan=z='min(1+0.004*on,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,"
-              "eq=contrast=1.06:saturation=0.92:brightness=-0.03[v0]", '[v0][1:v]overlay=0:0[v1]']
+        fc = ["[0:v]setpts=PTS-STARTPTS,fps=30,scale=2160:3840:force_original_aspect_ratio=increase:flags=lanczos,crop=2160:3840,"
+              "zoompan=z='min(1+0.0025*on,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=2160x3840:fps=30,"
+              "scale=1080:1920:flags=lanczos,unsharp=5:5:0.5:5:5:0,"
+              "eq=contrast=1.05:saturation=0.95:brightness=-0.02[v0]", '[v0][1:v]overlay=0:0[v1]']
         first = 2
     cur = 'v1'
     for j, (p, st, fd_) in enumerate(layers):
@@ -130,7 +134,7 @@ def scene(sc, brand, dark, tmp, k, out):
         cur = f'o{j}'
     fc.append(f"[{cur}]trim=duration={dur},setpts=PTS-STARTPTS,format=yuv420p[vout]")
     run(['ffmpeg', '-y', '-v', 'error'] + inputs + ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-an',
-         '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', out])
+         '-r', '30', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', out])
 
 
 def end_card(e, brand, tmp, out):
@@ -179,7 +183,7 @@ def end_card(e, brand, tmp, out):
         cur = f'o{j}'
     fc.append(f"[{cur}]fps=30,format=yuv420p[vout]")
     run(['ffmpeg', '-y', '-v', 'error'] + inputs + ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-t', str(dur),
-         '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', out])
+         '-r', '30', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', out])
     return dur
 
 
@@ -213,7 +217,7 @@ def main(spec_path, out):
                   f"afade=t=out:st={total - 1.2:.3f}:d=1.2[aout]")
         amap = ['-map', '[aout]', '-c:a', 'aac', '-b:a', '192k']
     run(['ffmpeg', '-y', '-v', 'error'] + inputs + ['-filter_complex', ';'.join(fc), '-map', '[vout]'] + amap +
-        ['-t', f'{total:.3f}', '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',
+        ['-t', f'{total:.3f}', '-r', '30', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-maxrate', '20M', '-bufsize', '40M', '-pix_fmt', 'yuv420p',
          '-movflags', '+faststart', out])
     print(f'{out}: {total:.1f}s, {len(segs)} segments')
 
