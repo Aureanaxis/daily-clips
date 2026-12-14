@@ -21,10 +21,9 @@
    "obj": "shield"
   },
   {
-   "cap": "Up to <b>$34 per lot</b>.",
+   "cap": "A <b>competitive</b> rate per lot.",
    "obj": "coin",
-   "p": "$34",
-   "sub": "With a 2 pip markup \u00b7 depends on your results"
+   "p": "$"
   },
   {
    "cap": "UK-based PAs <b>onboard your clients</b>.",
@@ -74,7 +73,7 @@
  "end": {
   "icon": "chat",
   "l1": "Comment",
-  "l2": "\u201cIB\u201d"
+  "l2": "“IB”"
  },
  "risk": "Trading forex and CFDs is high risk. Partner earnings depend on client trading activity and are not guaranteed. Not financial advice."
 }
