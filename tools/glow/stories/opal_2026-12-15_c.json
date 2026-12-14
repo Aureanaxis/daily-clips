@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Open every day.<br><span style='color:#7C5CFF'>Posted never?</span>","sub":"Daily reels for any business."},
+ "business":{"name":"Hollin Lane Bakery","handle":"@hollinlanebakery","icon":"☀","posts0":4,"followers0":"356","tiles":["☀","♥","●","✦","◆","☀","★","◇","♥","✧","◉","●"]},
+ "beats":[
+  {"t":"reel","cap":"This could be <b>your reel</b>.","title":"Fresh out at 7am","line":"Cinnamon buns, still warm","dur":2.4},
+  {"t":"stale","cap":"Instead the page <b>went quiet</b>.","dur":2.3},
+  {"t":"fill","cap":"We post <b>every single day</b>.","dur":2.8},
+  {"t":"chart","cap":"Reach starts <b>growing</b>.","title":"Accounts reached","big":"97%","bigsub":"non-followers","dur":2.4},
+  {"t":"notifs","cap":"New people <b>find you</b>.","items":["➕ started following you","❤ liked your reel","↗ shared your reel"],"dur":2.3},
+  {"t":"dms","cap":"Then they <b>message you</b>.","dms":[{"n":"Holly","m":"Can I order a birthday cake?"},{"n":"Sam","m":"Are you open Sunday morning?"},{"n":"Nadia","m":"Do you do gluten-free?"}],"dur":2.6},
+  {"t":"week","cap":"Every day. <b>Done for you.</b>","title":"This week","dur":2.4},
+  {"t":"multi","cap":"You run it. <b>We fill the feed.</b>","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
