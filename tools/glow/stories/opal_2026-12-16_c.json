@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Marrowby Dental Studio","handle":"@marrowbydental","icon":"✚","posts0":2,"followers0":"342","tiles":["✚","✧","♥","◆","☀","✦","●","✿","★","✚","◉","✧"]},
+ "beats":[
+  {"t":"reel","cap":"Nervous patients <b>watch first</b>.","title":"Your first check-up","line":"Meet the team, see the room","dur":2.6},
+  {"t":"stale","cap":"But your page <b>says nothing</b>.","dur":2.2},
+  {"t":"fill","cap":"We post <b>every day</b>.","dur":2.8},
+  {"t":"stat","cap":"Views from <b>non-followers</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"notifs","cap":"Familiar faces <b>build trust</b>.","items":["➕ started following you","❤ liked your reel","↗ shared your reel"],"dur":2.3},
+  {"t":"multi","cap":"On <b>every platform</b>.","dur":2.2},
+  {"t":"dms","cap":"So they <b>say hello</b>.","dms":[{"n":"Rosie","m":"Taking new patients?"},{"n":"Daniel","m":"I get nervous, is that ok?"},{"n":"Imani","m":"Any slots after work?"}],"dur":2.6},
+  {"t":"week","cap":"You fix smiles. <b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

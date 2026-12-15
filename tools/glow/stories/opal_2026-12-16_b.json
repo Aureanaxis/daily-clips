@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Would you list<br><span style='color:#7C5CFF'>with this page?</span>","sub":"Sellers check before they call."},
+ "business":{"name":"Wexcombe & Rye Homes","handle":"@wexcombeandrye","icon":"⌂","posts0":3,"followers0":"596","tiles":["⌂","◆","✦","▲","☀","⌂","●","✧","★","❀","⚑","◉"]},
+ "beats":[
+  {"t":"stale","cap":"Sellers look you up <b>first</b>.","dur":2.4,"vo":"Before sellers call, they look at your page."},
+  {"t":"stale","cap":"And it's <b>gone quiet</b>.","dur":2.0,"vo":"And yours has gone quiet."},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8,"vo":"So we post for you, every single day."},
+  {"t":"reel","cap":"Every listing, <b>a reel</b>.","title":"Inside 4 Orchard Row","line":"Step inside with us","dur":2.4,"vo":"Every listing becomes a reel."},
+  {"t":"chart","cap":"Seen by <b>new people</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.6,"vo":"Reels reach people who don't follow you yet."},
+  {"t":"notifs","cap":"Locals <b>notice</b>.","items":["❤ liked your reel","↗ shared your reel","➕ started following you"],"dur":2.2,"vo":"Local people start to notice."},
+  {"t":"dms","cap":"Then sellers <b>message you</b>.","dms":[{"n":"Helen","m":"Could you sell our house?"},{"n":"Marcus","m":"Is Orchard Row sold yet?"},{"n":"Nadia","m":"Can we view Saturday?"}],"dur":2.6,"vo":"Then the messages start coming in."},
+  {"t":"multi","cap":"Instagram. TikTok. <b>Facebook.</b>","dur":2.4,"vo":"Instagram, TikTok and Facebook."},
+  {"t":"week","cap":"You sell homes. <b>We fill the feed.</b>","title":"This week","dur":2.6,"vo":"You sell the homes. We fill the feed."}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
