@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Tansy & Thread","handle":"@tansyandthread","icon":"❀","posts0":4,"followers0":"872","tiles":["❀","◆","✦","●","♥","■","✧","❀","☀","◇","★","◉"]},
+ "beats":[
+  {"t":"dms","cap":"“Are you <b>still open</b>?”","dms":[{"n":"Grace","m":"Are you still open?"},{"n":"Josh","m":"Is this page still active?"},{"n":"Amina","m":"Still taking orders?"}],"dur":2.7},
+  {"t":"stale","cap":"Your page <b>looks closed</b>.","dur":2.2},
+  {"t":"fill","cap":"We post <b>every single day</b>.","dur":2.8},
+  {"t":"reel","cap":"Products people <b>stop for</b>.","title":"One scarf, three looks","line":"Which one would you wear?","dur":2.4},
+  {"t":"chart","cap":"Reels reach <b>new shoppers</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.5},
+  {"t":"notifs","cap":"They save it <b>for later</b>.","items":["🔖 saved your reel","❤ liked your reel","➕ started following you"],"dur":2.3},
+  {"t":"dms","cap":"Now they <b>ask this</b>.","dms":[{"n":"Freya","m":"Do you have it in navy?"},{"n":"Sam","m":"Can you gift wrap two?"},{"n":"Keisha","m":"Is the wool one back?"}],"dur":2.6},
+  {"t":"week","cap":"Mon to Sun. <b>Done for you.</b>","title":"This week","dur":2.3},
+  {"t":"multi","cap":"You sell. <b>We fill the feed.</b>","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

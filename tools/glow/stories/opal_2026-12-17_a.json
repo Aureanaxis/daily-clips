@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Launch day.<br><span style='color:#7C5CFF'>Empty room.</span>","sub":"Daily reels for course creators."},
+ "business":{"name":"Juniper Watercolour School","handle":"@juniperwatercolour","icon":"✿","posts0":3,"followers0":"1,146","tiles":["✿","●","☀","◆","✦","❀","☾","♥","◐","✧","★","✿"]},
+ "beats":[
+  {"t":"stale","cap":"Great course. <b>Silent page.</b>","dur":2.3},
+  {"t":"reel","cap":"One lesson <b>stops the scroll</b>.","title":"Paint a sky in 3 washes","line":"Wet paper first, then colour","dur":2.5},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8},
+  {"t":"notifs","cap":"Future students <b>find you</b>.","items":["🔖 saved your reel","➕ started following you","↗ shared your reel"],"dur":2.3},
+  {"t":"stat","cap":"Views from <b>non-followers</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"dms","cap":"Then they <b>ask to join</b>.","dms":[{"n":"Beth","m":"When do doors open?"},{"n":"Callum","m":"Is it ok for beginners?"},{"n":"Nadia","m":"Are lessons recorded?"}],"dur":2.6},
+  {"t":"multi","cap":"On <b>every platform</b>.","dur":2.2},
+  {"t":"week","cap":"You teach. <b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
