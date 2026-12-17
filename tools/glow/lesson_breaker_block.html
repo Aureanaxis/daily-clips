@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#030303;color:#F0EEE8}
+#light{position:absolute;inset:0;background:#F3EEE4}
+#lightgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(169,123,44,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(169,123,44,.10) 1.5px,transparent 1.5px);background-size:120px 120px}
+.cap{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:500;font-size:58px;letter-spacing:-.5px;color:#F2EFE8}
+.cap b{font-weight:700;color:#F1CF7A}
+#floor{position:absolute;left:-200px;right:-200px;top:1250px;height:900px;background:radial-gradient(ellipse at 50% 0%,rgba(214,170,80,.35),rgba(214,170,80,0) 55%)}
+#beam{position:absolute;left:290px;width:500px;top:0;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(240,200,110,.10),rgba(0,0,0,0) 60%)}
+#cam{position:absolute;inset:0;transform-origin:540px 960px}
+svg{position:absolute;left:0;top:0}
+.glow{filter:drop-shadow(0 0 10px rgba(246,210,120,.9)) drop-shadow(0 0 30px rgba(214,170,80,.6))}
+#dust{position:absolute;inset:0}
+.endbox{position:absolute;left:50%;top:1080px;transform:translateX(-50%);min-width:300px;padding:0 44px;white-space:nowrap;height:300px;border-radius:30px;border:2px solid rgba(241,207,122,.8);box-shadow:0 0 50px rgba(241,207,122,.45),inset 0 0 40px rgba(241,207,122,.25);background:rgba(20,15,6,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.endbox .ic{width:70px;height:56px;border:4px solid #F2EFE8;border-radius:12px;position:relative}
+.endbox .l1{font-size:34px;font-weight:500} .endbox .l2{font-size:46px;font-weight:800;color:#F1CF7A}
+#risk{position:absolute;left:120px;right:120px;top:1560px;text-align:center;font-size:24px;line-height:1.45;color:#6d675d}
+</style></head><body>
+<div id="beam"></div><div id="floor"></div>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div id="cam"><svg id="sv" width="1080" height="1920"></svg></div>
+<div id="cap" class="cap"></div>
+<img id="logo" src="logo_gold.png" style="position:absolute;width:300px;left:390px;top:560px;opacity:0">
+<div id="lessonk" style="position:absolute;left:0;right:0;top:930px;text-align:center;font-weight:700;font-size:32px;letter-spacing:6px;color:#D6B260;opacity:0">__KICK__</div>
+<div id="endbox" class="endbox" style="opacity:0"><div class="ic" id="eic"></div><div class="l1">__E1__</div><div class="l2">__E2__</div></div>
+<div id="risk" style="opacity:0">Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.</div>
+<div id="dark" style="position:absolute;inset:0;opacity:0">
+ <div style="position:absolute;left:0;right:0;top:725px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#D6B260">__KICK__</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;line-height:1.08;text-align:center;font-weight:800;font-size:112px;letter-spacing:-2px;color:#F2EFE8">What is a<br><span style="color:#F1CF7A;text-shadow:0 0 40px rgba(246,210,120,.6)">breaker block?</span></div></div>
+<div id="light"><div id="lightgrid"></div>
+ <img src="logo_gold.png" style="position:absolute;width:250px;left:415px;top:420px">
+ <div style="position:absolute;left:0;right:0;top:730px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#A97B2C">__KICK__</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;text-align:center;font-weight:800;font-size:104px;line-height:1.05;color:#16130E;letter-spacing:-2px">What is a<br><span style="color:#A97B2C">breaker block?</span></div>
+ <div style="position:absolute;left:0;right:0;top:1060px;text-align:center;font-weight:600;font-size:40px;color:#7A6F5E">When an order block fails and flips.</div>
+</div>
+<script src="common.js"></script><script>
+const LIGHT=__LIGHT__;
+const C=[[127,128,122.4,123],[123,124,118.4,119.4],[119.4,120.6,115,116],[116,120.6,115.4,120],[120,124.8,119.4,124.2],[124.2,124.6,117,117.8],[117.8,118.6,111.6,112.4],[112.4,113.4,106.4,107.4],[107.4,110.2,105,109.6],[109.6,116.6,109,116],[116,120,115,119.2],[119.2,128.6,118.8,127.8],[127.8,133.6,127,132.8],[132.8,133.4,127.4,128],[128,128.5,121.8,123.4],[123.4,129.8,123,129.2],[129.2,135.4,128.6,134.6]];
+const OB=4, ZH=124.8, ZL=120, ENTRY=129.2, STOP=118.6;   // order block = last up candle before the drop
+const X=i=>140+i*50, Y=p=>1330-(p-104)*19;
+const CAPS=[[1.5,3.5,'One last push <b>up</b>.'],[3.5,5.3,'Then sellers <b>took over</b>.'],[5.3,7.4,'That candle = <b>order block</b>.'],[7.4,9.3,'Sellers should <b>defend it</b>.'],[9.3,11.5,'But price <b>closed above</b>.'],[11.5,13.8,'Now it&#39;s a <b>breaker block</b>.'],[13.8,15.9,'Price comes <b>back to it</b>.'],[15.9,18.2,'Wait for the <b>close</b>.'],[18.2,20.4,'Stop <b>below the zone</b>.'],[20.4,22.4,'Old ceiling. <b>New floor.</b>'],[22.4,24.4,'A zone. <b>Not a promise.</b>']];
+const rnd=(()=>{let s=3;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
+const P=[...Array(70)].map(()=>[rnd()*1080,rnd()*1920,0.6+rnd()*2.4,rnd()*6.28,0.2+rnd()*0.6]);
+function dust(t){const c=$('dust').getContext('2d');c.clearRect(0,0,1080,1920);P.forEach(p=>{const y=(p[1]-t*30*p[4])%1920;const yy=y<0?y+1920:y;const a=.25+.25*Math.sin(t*2+p[3]);c.fillStyle=`rgba(241,207,122,${a})`;c.beginPath();c.arc(p[0]+Math.sin(t*.5+p[3])*12,yy,p[2],0,7);c.fill();});}
+const T=(x,y,txt,k,sz=26,fill='#F1CF7A',an='middle',ls=3)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-family="Inter" font-weight="800" font-size="${sz}" letter-spacing="${ls}" fill="${fill}" opacity="${k}">${txt}</text>`;
+const lerp=(a,b,k)=>a+(b-a)*k;
+function render(t){
+ dust(t);
+ const lo=LIGHT?1-eio(prog(t,1.35,.35)):0;$('light').style.opacity=lo;$('light').style.transform=`scale(${1+prog(t,1.35,.35)*.08})`;
+ $('dark').style.opacity=LIGHT?0:(1-eio(prog(t,1.15,.3)))*eo(clamp(.35+t/.3));
+ const cp=CAPS.find(c=>t>=c[0]&&t<c[1]);const cap=$('cap');if(cp){cap.innerHTML=cp[2];const k=eo(prog(t,cp[0],.35)),o=prog(t,cp[1]-.2,.2);cap.style.opacity=k*(1-o);cap.style.transform=`translateY(${(1-k)*20}px)`;}else cap.style.opacity=0;
+ let sc=1,tx=0,ty=0;const keys=[[0,1,0,0],[5.2,1,0,0],[6.2,1.3,160,40],[7.2,1.3,160,40],[8.2,1,0,0],[9.4,1,0,0],[10.6,1.2,-60,40],[13.2,1.08,-30,20],[14.6,1.3,-230,60],[17.8,1.3,-230,60],[18.9,1.12,-110,0],[25,1.12,-110,0]];
+ for(let i=0;i<keys.length-1;i++){const [a,s1,x1,y1]=keys[i],[b,s2,x2,y2]=keys[i+1];if(t>=a){const k=eio(clamp((t-a)/(b-a)));sc=lerp(s1,s2,k);tx=lerp(x1,x2,k);ty=lerp(y1,y2,k);}}
+ const chartOn=clamp(prog(t,1.3,.3))*(1-clamp(prog(t,20.2,.4)));
+ $('cam').style.transform=`translate(${tx}px,${ty}px) scale(${sc+Math.sin(t*.7)*.006})`;$('cam').style.opacity=chartOn;
+ let s=`<g opacity=".35">${[...Array(8)].map((_,i)=>`<line x1="80" x2="1000" y1="${700+i*90}" y2="${700+i*90}" stroke="rgba(241,207,122,.12)"/>`).join('')}</g>`;
+ // zone: order block (red-ish) -> breaker (gold)
+ const flip=eio(prog(t,11.5,.7));
+ if(t>=5.5){const k=eo(prog(t,5.7,.9)),x0=X(OB)-22,x1=lerp(x0,X(16)+40,k),pulse=.5+.5*Math.sin(t*4);
+  const rz=(fill,st,o)=>`<rect x="${x0}" y="${Y(ZH)}" width="${x1-x0}" height="${Y(ZL)-Y(ZH)}" rx="8" fill="${fill}" stroke="${st}" stroke-width="3" opacity="${o}" ${flip>.5?'class="glow"':''}/>`;
+  if(flip<1)s+=rz('rgba(199,91,71,.20)','#E07A64',1-flip);
+  if(flip>0)s+=rz(`rgba(241,207,122,${.16+.10*pulse})`,'#F1CF7A',flip);}
+ // candles: [index, start, length]
+ const ST=i=>i<5?1.3+i*.17:i<9?3.5+(i-5)*.42:[0,0,0,0,0,0,0,0,0,7.5,8.3,9.4,11.9,13.9,14.5,16.2,18.4][i], LN=i=>i<9?.36:[.7,.8,1.4,.9,.6,1.2,1.5,1.0][i-9];
+ C.forEach((c,i)=>{const t0=ST(i);if(t<t0)return;const k=clamp((t-t0)/LN(i));const [o,H,L,c1]=c,up1=c1>=o;
+  // path: first the wick against, then the body, then settle
+  const far=up1?L:H, ext=up1?H:L;let cl,h,l;
+  const p=k<.3?lerp(o,far,eo(k/.3)):k<.85?lerp(far,ext,eio((k-.3)/.55)):lerp(ext,c1,eo((k-.85)/.15));cl=p;
+  h=Math.max(o,p,k>=.3&&!up1?H:-1e9,k>=.85&&up1?H:-1e9);l=Math.min(o,p,k>=.3&&up1?L:1e9,k>=.85&&!up1?L:1e9);
+  const u=cl>=o,col=u?'#F1CF7A':'#8a8274',op=(t>=5.5&&t<7.3&&i!==OB)?lerp(1,.3,eo(prog(t,5.5,.4))*(1-prog(t,6.9,.4))):1;
+  s+=`<g opacity="${op}" ${u?'class="glow"':''}><line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="4"/><rect x="${X(i)-15}" y="${Y(Math.max(o,cl))}" width="30" height="${Math.max(4,Math.abs(Y(cl)-Y(o)))}" rx="5" fill="${col}"/></g>`;});
+ // order-block ring + label
+ if(t>=5.6&&t<9.3){const k=eo(prog(t,5.6,.5))*(1-prog(t,9.0,.3));
+  s+=`<rect x="${X(OB)-28}" y="${Y(ZH)-14}" width="56" height="${Y(119.4)-Y(ZH)+28}" rx="14" fill="none" stroke="#FFF3CF" stroke-width="4" opacity="${k*(1-prog(t,7.0,.4))}" class="glow"/>`+T(X(OB)+44,Y(ZH)-20,'ORDER BLOCK',k,28,'#E07A64','start');}
+ // close above: spark + FAILED label
+ if(t>=10.75&&t<11.8){const q=prog(t,10.75,.9);s+=`<circle cx="${X(11)}" cy="${Y(ZH)}" r="${10+q*80}" fill="none" stroke="rgba(246,226,168,${1-q})" stroke-width="5"/>`;}
+ if(t>=10.7&&t<11.6){const k=eo(prog(t,10.7,.3))*(1-prog(t,11.35,.2));s+=T(X(OB)+44,Y(ZH)-20,'FAILED',k,28,'#E07A64','start');}
+ if(t>=11.7){const k=eo(prog(t,11.8,.5));s+=T(X(16)+38,Y(ZL)+40,'BREAKER BLOCK',k*(1-prog(t,18.2,.3)),26,'#F1CF7A','end',2);}
+ // retest spark
+ if(t>=15.3&&t<16.4){const q=prog(t,15.3,.9);s+=`<circle cx="${X(14)}" cy="${Y(121.8)}" r="${10+q*70}" fill="none" stroke="rgba(246,226,168,${1-q})" stroke-width="5"/>`;}
+ // close clock
+ if(t>=15.9&&t<18.3){const k=clamp((t-16.2)/1.5),r=56,cx=X(15),cy=Y(137.2),Lc=2*Math.PI*r,f=eo(prog(t,15.95,.3))*(1-prog(t,18,.3));s+=`<g opacity="${f}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(10,8,4,.7)" stroke="rgba(241,207,122,.2)" stroke-width="8"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#F1CF7A" stroke-width="8" stroke-linecap="round" stroke-dasharray="${Lc}" stroke-dashoffset="${Lc*(1-k)}" transform="rotate(-90 ${cx} ${cy})" class="glow"/>`+T(cx,cy+12,k>=1?'✓':'M15',1,32,'#F2EFE8','middle',0)+`</g>`;}
+ // stop
+ if(t>=18.2){const k=eo(prog(t,18.5,.6)),x0=X(11),y=Y(STOP);s+=`<line x1="${x0}" x2="${lerp(x0,X(16)+40,k)}" y1="${y}" y2="${y}" stroke="#E07A64" stroke-width="5" stroke-dasharray="12 8"/>`+T(x0,y+42,'STOP',k,28,'#E07A64','start');}
+ $('sv').innerHTML=s;
+ let o='';
+ // old ceiling -> new floor
+ if(t>=20.4&&t<22.5){const f=eo(prog(t,20.5,.4))*(1-clamp(prog(t,22.15,.3))),y=lerp(820,1180,eio(prog(t,21.1,.7))),m=eio(prog(t,21.1,.7));
+  const by=m<1?y+90+Math.abs(Math.sin((t-20.5)*5))*60:y-50-Math.abs(Math.sin((t-21.8)*5))*130;
+  o+=`<g opacity="${f}"><rect x="240" y="${y-26}" width="600" height="52" rx="26" fill="rgba(241,207,122,.25)" stroke="#F1CF7A" stroke-width="4" class="glow"/>`+T(540,y+(m<.5?-56:86),m<.5?'RESISTANCE':'SUPPORT',Math.abs(m-.5)*2,40)+`<circle cx="540" cy="${by}" r="34" fill="#F6E2A8" class="glow"/></g>`;}
+ if(t>=22.4&&t<24.4){const k=eo(prog(t,22.5,.6)),f=1-clamp(prog(t,24.1,.3));o+=`<g opacity="${k*f}"><rect x="270" y="${980-40*k}" width="540" height="96" rx="48" fill="rgba(241,207,122,.18)" stroke="#F1CF7A" stroke-width="4" class="glow"/>`+T(540,1042-40*k,'ZONE TO WATCH',1,38,'#F1CF7A','middle',4)+`</g>`;}
+ const ov=document.getElementById('ov')||(()=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='ov';e.setAttribute('width',1080);e.setAttribute('height',1920);document.body.insertBefore(e,$('cap'));return e})();ov.innerHTML=o;
+ const e=t>=24.4;const ke=eo(prog(t,24.4,.6));$('logo').style.opacity=e?ke:0;$('logo').style.transform=`translateY(${(1-ke)*30}px)`;$('lessonk').style.opacity=e?eo(prog(t,24.6,.5)):0;
+ const kb=back(clamp(prog(t,25.0,.6)));$('endbox').style.opacity=e?clamp(prog(t,25.0,.3)):0;$('endbox').style.transform=`translateX(-50%) scale(${.6+.4*kb})`;$('risk').style.opacity=e?clamp(prog(t,25.3,.5)):0;
+ $('floor').style.opacity=.7+.3*Math.sin(t*1.3);
+}
+render(0);
+</script></body></html>
