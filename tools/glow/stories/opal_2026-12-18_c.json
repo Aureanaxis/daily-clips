@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"The Velvet Wren","handle":"@thevelvetwren","icon":"♫","posts0":4,"followers0":"958","tiles":["♫","★","●","♥","☾","✦","◆","♪","◉","★","♫","☾"]},
+ "beats":[
+  {"t":"dms","cap":"“Who's on <b>this Saturday</b>?”","dms":[{"n":"Jess","m":"Who's on this Saturday?"},{"n":"Kofi","m":"Any live music tonight?"},{"n":"Megan","m":"Open New Year's Eve?"}],"dur":2.7},
+  {"t":"stale","cap":"Your page <b>doesn't say</b>.","dur":2.2},
+  {"t":"reel","cap":"So we show <b>the night</b>.","title":"Saturday at the Wren","line":"Live band, full dance floor","dur":2.5},
+  {"t":"fill","cap":"A new post <b>every day</b>.","dur":2.8},
+  {"t":"notifs","cap":"Friends <b>tag friends</b>.","items":["↗ shared your reel","💬 tagged a friend","➕ started following you"],"dur":2.3},
+  {"t":"chart","cap":"New faces <b>find you</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.4},
+  {"t":"dms","cap":"Now they're <b>booking in</b>.","dms":[{"n":"Priya","m":"Table for six on Friday?"},{"n":"Alex","m":"Can we book the booth?"},{"n":"Chloe","m":"Do you host birthdays?"}],"dur":2.6},
+  {"t":"week","cap":"Every day. <b>Done for you.</b>","title":"This week","dur":2.3},
+  {"t":"multi","cap":"You host. <b>We fill the feed.</b>","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
