@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Empty flat.<br><span style='color:#7C5CFF'>Empty feed.</span>","sub":"Daily reels for letting agents."},
+ "business":{"name":"Thornby Vale Lettings","handle":"@thornbyvalelets","icon":"⌂","posts0":3,"followers0":"473","tiles":["⌂","★","◆","☀","▲","⌂","●","✦","■","◉","✿","◇"]},
+ "beats":[
+  {"t":"reel","cap":"A flat <b>worth seeing</b>.","title":"Step inside No. 12","line":"Two beds, big windows, park view","dur":2.5},
+  {"t":"stale","cap":"Posted once. <b>Then nothing.</b>","dur":2.2},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8},
+  {"t":"multi","cap":"Wherever <b>renters scroll</b>.","dur":2.2},
+  {"t":"notifs","cap":"They send it <b>to flatmates</b>.","items":["↗ shared your reel","🔖 saved your reel","➕ started following you"],"dur":2.3},
+  {"t":"dms","cap":"Viewings <b>start here</b>.","dms":[{"n":"Holly","m":"Can I view it Saturday?"},{"n":"Imran","m":"Are pets allowed?"},{"n":"Beth","m":"Could you let my flat?"}],"dur":2.7},
+  {"t":"stat","cap":"Views from <b>non-followers</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"week","cap":"You do viewings. <b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
