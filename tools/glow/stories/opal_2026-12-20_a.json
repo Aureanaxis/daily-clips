@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Quillbrook Coffee","handle":"@quillbrookcoffee","icon":"☀","posts0":4,"followers0":"736","tiles":["☀","●","✦","◆","♨","★","◉","✿","☾","✧","▲","♥"]},
+ "beats":[
+  {"t":"reel","cap":"Christmas ends.<br><b>Your feed shouldn't.</b>","title":"Slow mornings start here","line":"Roasted today, packed by hand","dur":2.7},
+  {"t":"stale","cap":"Go quiet and <b>shoppers drift</b>.","dur":2.2},
+  {"t":"fill","cap":"We post <b>right through it</b>.","dur":2.8},
+  {"t":"chart","cap":"So new people <b>find you</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.3},
+  {"t":"notifs","cap":"They <b>save it for later</b>.","items":["🔖 saved your reel","❤ liked your reel","↗ shared your reel"],"dur":2.3},
+  {"t":"multi","cap":"Wherever <b>they shop and scroll</b>.","dur":2.2},
+  {"t":"dms","cap":"Then they <b>ask</b>.","dms":[{"n":"Rosie","m":"Is the dark roast back?"},{"n":"Callum","m":"Can you grind it for me?"},{"n":"Anita","m":"Do you do a decaf?"}],"dur":2.7},
+  {"t":"stat","cap":"New people <b>hit follow</b>.","p":"+1,130","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"week","cap":"You roast. <b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
