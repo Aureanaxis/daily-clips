@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Lovely class.<br><span style='color:#7C5CFF'>Well-kept secret.</span>","sub":"Daily reels for studios & gyms."},
+ "business":{"name":"Fernwhistle Pilates","handle":"@fernwhistlepilates","icon":"✿","posts0":4,"followers0":"527","tiles":["✿","☀","●","✦","♥","◆","☾","✧","★","❀","◉","▲"]},
+ "beats":[
+  {"t":"stale","cap":"Your page <b>keeps it quiet</b>.","dur":2.3},
+  {"t":"fill","cap":"We post <b>every day</b>.","dur":2.8},
+  {"t":"dms","cap":"And people <b>ask to join</b>.","dms":[{"n":"Hannah","m":"Is there a beginner class?"},{"n":"Ravi","m":"Do I need my own mat?"},{"n":"Bethan","m":"Any space on Monday?"}],"dur":2.7},
+  {"t":"reel","cap":"They've <b>seen you teach</b>.","title":"Stiff from sitting?","line":"One slow stretch, two minutes","dur":2.5},
+  {"t":"notifs","cap":"They save it. <b>They share it.</b>","items":["🔖 saved your reel","↗ shared your reel","➕ started following you"],"dur":2.3},
+  {"t":"stat","cap":"Views from <b>brand-new eyes</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.5},
+  {"t":"multi","cap":"One reel, <b>three platforms</b>.","dur":2.3},
+  {"t":"week","cap":"You teach. <b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Finished the job.<br><span style='color:#7C5CFF'>Forgot the photo.</span>","sub":"Daily reels for trades & builders."},
+ "business":{"name":"Thrumwell Kitchens","handle":"@thrumwellkitchens","icon":"■","posts0":3,"followers0":"348","tiles":["■","◆","✦","▲","●","★","◉","✓","◇","☀","■","✧"]},
+ "beats":[
+  {"t":"reel","cap":"This job <b>deserves a reel</b>.","title":"New kitchen, day one","line":"From bare walls to first brew","dur":2.5},
+  {"t":"stale","cap":"Your page <b>never got it</b>.","dur":2.2},
+  {"t":"fill","cap":"We turn jobs into <b>daily posts</b>.","dur":2.8},
+  {"t":"week","cap":"Even on <b>your busiest week</b>.","title":"This week","dur":2.4},
+  {"t":"chart","cap":"More locals <b>see your work</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.3},
+  {"t":"dms","cap":"Then they <b>want theirs done</b>.","dms":[{"n":"Alison","m":"Do you fit worktops too?"},{"n":"Tariq","m":"Could you visit in Jan?"},{"n":"Claire","m":"Love the green units!"}],"dur":2.7},
+  {"t":"notifs","cap":"And they <b>tell the neighbours</b>.","items":["↗ shared your reel","💬 tagged a friend","❤ liked your reel"],"dur":2.3},
+  {"t":"stat","cap":"New followers <b>on board</b>.","p":"+1,130","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"multi","cap":"You build. <b>We fill the feed.</b>","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

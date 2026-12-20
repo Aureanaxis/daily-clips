@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Larkmoor Markets","handle":"@larkmoormarkets","icon":"▲","posts0":3,"followers0":"1,086","tiles":["▲","◆","◉","★","■","●","✦","◇","✓","▲","●","◆"]},
+ "beats":[
+  {"t":"chart","cap":"Charts <b>never stop</b>.","title":"Gold","note":"1-hour chart","dur":2.5},
+  {"t":"stale","cap":"Your page <b>did</b>.","dur":2.2},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8},
+  {"t":"notifs","cap":"Traders <b>start to notice</b>.","items":["➕ started following you","💬 commented on your reel","🔖 saved your reel"],"dur":2.3},
+  {"t":"reel","cap":"Explain it <b>in one reel</b>.","title":"What is a spread?","line":"Explained in twenty seconds","dur":2.5},
+  {"t":"multi","cap":"Seen <b>wherever they scroll</b>.","dur":2.3},
+  {"t":"dms","cap":"Now they <b>come to you</b>.","dms":[{"n":"Marcus","m":"Do you offer a demo?"},{"n":"Leila","m":"Is gold on there?"},{"n":"Ewan","m":"Who can I speak to?"}],"dur":2.7},
+  {"t":"stat","cap":"Views in just <b>60 days</b>.","p":"4.36M","sub":"Trading pages we run · Instagram Insights","dur":2.5},
+  {"t":"week","cap":"You run the desk.<br><b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
