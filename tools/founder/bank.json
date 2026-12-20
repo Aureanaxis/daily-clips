@@ -673,6 +673,81 @@
    }
   },
   {
+   "id": "aa09",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "city",
+     "kicker": "MEET THE FOUNDER",
+     "lines": [
+      [
+       "THEY CALL ME",
+       0
+      ],
+      [
+       "THE WIZARD.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "weld",
+     "kicker": "BEFORE THAT",
+     "lines": [
+      [
+       "I WAS JUST",
+       0
+      ],
+      [
+       "A WELDER.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "weld",
+     "kicker": "BETWEEN NIGHT SHIFTS",
+     "lines": [
+      [
+       "4 YEARS",
+       0
+      ],
+      [
+       "LEARNING GOLD.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "community",
+     "kicker": "MY ONLY TRICK?",
+     "lines": [
+      [
+       "WAIT FOR THE",
+       0
+      ],
+      [
+       "CANDLE CLOSE.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "NO MAGIC.",
+      0
+     ],
+     [
+      "JUST THE WORK.",
+      1
+     ]
+    ],
+    "pill": "COMMENT \"GOLD\""
+   }
+  },
+  {
    "id": "jx01",
    "brand": "jx",
    "scenes": [
