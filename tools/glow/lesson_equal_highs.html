@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#030303;color:#F0EEE8}
+#light{position:absolute;inset:0;background:#F3EEE4}
+#lightgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(169,123,44,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(169,123,44,.10) 1.5px,transparent 1.5px);background-size:120px 120px}
+.cap{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:500;font-size:58px;letter-spacing:-.5px;color:#F2EFE8}
+.cap b{font-weight:700;color:#F1CF7A}
+#floor{position:absolute;left:-200px;right:-200px;top:1250px;height:900px;background:radial-gradient(ellipse at 50% 0%,rgba(214,170,80,.35),rgba(214,170,80,0) 55%)}
+#beam{position:absolute;left:290px;width:500px;top:0;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(240,200,110,.10),rgba(0,0,0,0) 60%)}
+#cam{position:absolute;inset:0;transform-origin:540px 960px}
+svg{position:absolute;left:0;top:0}
+.glow{filter:drop-shadow(0 0 10px rgba(246,210,120,.9)) drop-shadow(0 0 30px rgba(214,170,80,.6))}
+#dust{position:absolute;inset:0}
+.endbox{position:absolute;left:50%;top:1080px;transform:translateX(-50%);min-width:300px;padding:0 44px;white-space:nowrap;height:300px;border-radius:30px;border:2px solid rgba(241,207,122,.8);box-shadow:0 0 50px rgba(241,207,122,.45),inset 0 0 40px rgba(241,207,122,.25);background:rgba(20,15,6,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.endbox .ic{width:70px;height:56px;border:4px solid #F2EFE8;border-radius:12px;position:relative}
+.endbox .l1{font-size:34px;font-weight:500} .endbox .l2{font-size:46px;font-weight:800;color:#F1CF7A}
+#risk{position:absolute;left:120px;right:120px;top:1560px;text-align:center;font-size:24px;line-height:1.45;color:#6d675d}
+</style></head><body>
+<div id="beam"></div><div id="floor"></div>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div id="cam"><svg id="sv" width="1080" height="1920"></svg></div>
+<div id="cap" class="cap"></div>
+<img id="logo" src="logo_gold.png" style="position:absolute;width:300px;left:390px;top:560px;opacity:0">
+<div id="lessonk" style="position:absolute;left:0;right:0;top:930px;text-align:center;font-weight:700;font-size:32px;letter-spacing:6px;color:#D6B260;opacity:0">__KICK__</div>
+<div id="endbox" class="endbox" style="opacity:0"><div class="ic" id="eic"></div><div class="l1">__E1__</div><div class="l2">__E2__</div></div>
+<div id="risk" style="opacity:0">Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.</div>
+<div id="dark" style="position:absolute;inset:0;opacity:0">
+ <div style="position:absolute;left:0;right:0;top:725px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#D6B260">__KICK__</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;line-height:1.08;text-align:center;font-weight:800;font-size:112px;letter-spacing:-2px;color:#F2EFE8">What are<br><span style="color:#F1CF7A;text-shadow:0 0 40px rgba(246,210,120,.6)">equal highs?</span></div></div>
+<div id="light"><div id="lightgrid"></div>
+ <img src="logo_gold.png" style="position:absolute;width:250px;left:415px;top:420px">
+ <div style="position:absolute;left:0;right:0;top:730px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#A97B2C">__KICK__</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;text-align:center;font-weight:800;font-size:104px;line-height:1.05;color:#16130E;letter-spacing:-2px">What are<br><span style="color:#A97B2C">equal highs?</span></div>
+ <div style="position:absolute;left:0;right:0;top:1060px;text-align:center;font-weight:600;font-size:40px;color:#7A6F5E">Two tops at the same price.</div>
+</div>
+<script src="common.js"></script><script>
+const LIGHT=__LIGHT__;
+const C=[[112,116,111.4,115.4],[115.4,120,115,119.4],[119.4,125.4,119,124.8],[124.8,130,124.2,127],[127,127.6,121.6,122.4],[122.4,123,117.6,118.4],[118.4,120.6,117,120],[120,125,119.4,124.4],[124.4,130,123.8,126.6],[126.6,127.2,121,121.8],[121.8,122.6,118.6,119.4],[119.4,124,118.8,123.4],[123.4,128,122.8,127.4],[127.4,134.2,125.6,126.2],[126.2,126.8,120.4,121.2],[121.2,122.4,117.4,118.2]];
+const EQ=130, SW=13;   // equal highs at 130 (candles 3 and 8); candle 13 wicks above and closes back below
+const X=i=>140+i*50, Y=p=>1330-(p-104)*19;
+const CAPS=[[1.5,3.5,'Price <b>stops here</b>.'],[3.5,5.5,'Then it <b>stops again</b>.'],[5.5,7.6,'Same price = <b>equal highs</b>.'],[7.6,9.6,'It looks like a <b>ceiling</b>.'],[9.6,11.7,'But orders sit <b>just above</b>.'],[11.7,13.9,'Price can <b>reach for them</b>.'],[13.9,15.9,'Don&#39;t <b>chase the wick</b>.'],[15.9,18.2,'Wait for the <b>close</b>.'],[18.2,20.4,'Closed back below = <b>sweep</b>.'],[20.4,22.8,'Above or below? <b>Let it close.</b>'],[22.8,24.8,'A clue. <b>Not a promise.</b>']];
+const rnd=(()=>{let s=3;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
+const P=[...Array(70)].map(()=>[rnd()*1080,rnd()*1920,0.6+rnd()*2.4,rnd()*6.28,0.2+rnd()*0.6]);
+function dust(t){const c=$('dust').getContext('2d');c.clearRect(0,0,1080,1920);P.forEach(p=>{const y=(p[1]-t*30*p[4])%1920;const yy=y<0?y+1920:y;const a=.25+.25*Math.sin(t*2+p[3]);c.fillStyle=`rgba(241,207,122,${a})`;c.beginPath();c.arc(p[0]+Math.sin(t*.5+p[3])*12,yy,p[2],0,7);c.fill();});}
+const T=(x,y,txt,k,sz=26,fill='#F1CF7A',an='middle',ls=3)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-family="Inter" font-weight="800" font-size="${sz}" letter-spacing="${ls}" fill="${fill}" opacity="${k}">${txt}</text>`;
+const lerp=(a,b,k)=>a+(b-a)*k;
+// the sweep candle's live price (keyframes), plus its running high/low
+const SWK=[[11.9,127.4],[12.4,126.9],[13.5,133.4],[13.9,134.2],[14.5,132.6],[15.1,133.8],[15.9,132.4],[16.6,130.8],[17.2,127],[17.6,125.6],[18,126.2]];
+function sweep(t){if(t<=SWK[0][0])return SWK[0][1];for(let i=0;i<SWK.length-1;i++){const [a,p]=SWK[i],[b,q]=SWK[i+1];if(t<b)return lerp(p,q,eio((t-a)/(b-a)));}return 126.2;}
+const HS=[];{let h=-1e9,l=1e9;for(let i=0;i<=700;i++){const p=sweep(11.9+i*.01);h=Math.max(h,p);l=Math.min(l,p);HS.push([h,l]);}}
+const hi_=t=>HS[Math.max(0,Math.min(700,Math.round((t-11.9)*100)))],hiS=t=>hi_(t)[0],loS=t=>hi_(t)[1],tHit=p=>11.9+HS.findIndex(v=>v[0]>=p)*.01;
+function render(t){
+ dust(t);
+ const lo=LIGHT?1-eio(prog(t,1.35,.35)):0;$('light').style.opacity=lo;$('light').style.transform=`scale(${1+prog(t,1.35,.35)*.08})`;
+ $('dark').style.opacity=LIGHT?0:(1-eio(prog(t,1.15,.3)))*eo(clamp(.35+t/.3));
+ const cp=CAPS.find(c=>t>=c[0]&&t<c[1]);const cap=$('cap');if(cp){cap.innerHTML=cp[2];const k=eo(prog(t,cp[0],.35)),o=prog(t,cp[1]-.2,.2);cap.style.opacity=k*(1-o);cap.style.transform=`translateY(${(1-k)*20}px)`;}else cap.style.opacity=0;
+ let sc=1,tx=0,ty=0;const keys=[[0,1,0,0],[5.4,1,0,0],[6.4,1.3,140,60],[7.5,1.3,140,60],[8.5,1,0,0],[9.7,1,0,0],[10.6,1.12,0,40],[11.8,1.12,-20,40],[13.2,1.3,-230,90],[17.9,1.3,-230,90],[19,1.1,-90,20],[25,1.1,-90,20]];
+ for(let i=0;i<keys.length-1;i++){const [a,s1,x1,y1]=keys[i],[b,s2,x2,y2]=keys[i+1];if(t>=a){const k=eio(clamp((t-a)/(b-a)));sc=lerp(s1,s2,k);tx=lerp(x1,x2,k);ty=lerp(y1,y2,k);}}
+ const chartOn=clamp(prog(t,1.3,.3))*(1-clamp(prog(t,20.2,.4)));
+ $('cam').style.transform=`translate(${tx}px,${ty}px) scale(${sc+Math.sin(t*.7)*.006})`;$('cam').style.opacity=chartOn;
+ let s=`<g opacity=".35">${[...Array(8)].map((_,i)=>`<line x1="80" x2="1000" y1="${700+i*90}" y2="${700+i*90}" stroke="rgba(241,207,122,.12)"/>`).join('')}</g>`;
+ // equal-highs line
+ if(t>=5.6){const k=eo(prog(t,5.7,.8)),x0=X(3)-30,x1=lerp(x0,X(15)+40,k);
+  s+=`<line x1="${x0}" x2="${x1}" y1="${Y(EQ)}" y2="${Y(EQ)}" stroke="#F6E2A8" stroke-width="5" class="glow"/>`+T((X(3)+X(8))/2,Y(EQ)+32,'EQUAL HIGHS',eo(prog(t,6.2,.4))*(1-prog(t,9.4,.3)),22,'#F1CF7A','middle',2);}
+ // resting orders above the line; the sweep takes them one by one
+ const px=sweep(t);
+ if(t>=9.7){for(let i=0;i<13;i++)for(let r=0;r<3;r++){const p=131.1+r*1.15,x=X(3)+i*50,k=back(clamp(prog(t,9.7+i*.05+r*.12,.35)));
+   const gone=t>12.2&&hiS(t)>=p?clamp((t-tHit(p)-Math.abs(i-10)*.05)/.35):0;
+   if(gone<1)s+=`<circle cx="${x}" cy="${Y(p)}" r="${(7+1.5*Math.sin(t*5+i+r))*k*(1+gone*1.6)}" fill="#E07A64" opacity="${.9*(1-gone)}"/>`;}
+  s+=T(X(7),Y(134.3)-22,'STOPS + BREAKOUT ORDERS',eo(prog(t,10.2,.4))*(1-prog(t,12.6,.3)),22,'#E07A64','middle',2);}
+ // candles
+ const ST=i=>i<4?1.3+i*.45:i<9?3.5+(i-4)*.36:[7.7,8.2,8.7,9.2,11.9,18.4,19.1][i-9], LN=i=>i<4?.5:i<9?.42:[.5,.5,.5,.5,6,.7,.7][i-9];
+ C.forEach((c,i)=>{const t0=ST(i);if(t<t0)return;const k=clamp((t-t0)/LN(i));const [o,H,L,c1]=c,up1=c1>=o;let cl,h,l;
+  if(i===SW){cl=px;h=Math.max(o,hiS(t));l=Math.min(o,loS(t));}
+  else{const far=up1?L:H, ext=up1?H:L;
+  const p=k<.3?lerp(o,far,eo(k/.3)):k<.85?lerp(far,ext,eio((k-.3)/.55)):lerp(ext,c1,eo((k-.85)/.15));cl=p;
+  h=Math.max(o,p,k>=.3&&!up1?H:-1e9,k>=.85&&up1?H:-1e9);l=Math.min(o,p,k>=.3&&up1?L:1e9,k>=.85&&!up1?L:1e9);}
+  const u=cl>=o,col=u?'#F1CF7A':'#8a8274',op=(t>=5.6&&t<7.6&&i!==3&&i!==8)?lerp(1,.3,eo(prog(t,5.6,.4))*(1-prog(t,7.2,.4))):1;
+  s+=`<g opacity="${op}" ${u?'class="glow"':''}><line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="4"/><rect x="${X(i)-15}" y="${Y(Math.max(o,cl))}" width="30" height="${Math.max(4,Math.abs(Y(cl)-Y(o)))}" rx="5" fill="${col}"/></g>`;});
+ // rings on each high
+ [[3,2.85],[8,5.2]].forEach(([i,t0])=>{if(t>=t0&&t<t0+.9){const q=prog(t,t0,.9);s+=`<circle cx="${X(i)}" cy="${Y(EQ)}" r="${10+q*70}" fill="none" stroke="rgba(246,226,168,${1-q})" stroke-width="5"/>`;}});
+ if(t>=5.6&&t<7.8){const k=eo(prog(t,5.7,.4))*(1-prog(t,7.4,.3));[3,8].forEach(i=>s+=`<circle cx="${X(i)}" cy="${Y(EQ)}" r="22" fill="none" stroke="#FFF3CF" stroke-width="4" opacity="${k}" class="glow"/>`);}
+ // candle clock
+ if(t>=15.9&&t<18.3){const k=clamp((t-16)/1.8),r=50,cx=X(SW),cy=Y(138.6),Lc=2*Math.PI*r,f=eo(prog(t,15.95,.3))*(1-prog(t,18,.3));s+=`<g opacity="${f}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(10,8,4,.7)" stroke="rgba(241,207,122,.2)" stroke-width="8"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#F1CF7A" stroke-width="8" stroke-linecap="round" stroke-dasharray="${Lc}" stroke-dashoffset="${Lc*(1-k)}" transform="rotate(-90 ${cx} ${cy})" class="glow"/>`+T(cx,cy+11,k>=1?'✓':'M15',1,30,'#F2EFE8','middle',0)+`</g>`;}
+ if(t>=18.1){const k=eo(prog(t,18.2,.4));s+=T(X(SW)-30,Y(133.2),'SWEEP',k,30,'#F1CF7A','end',3);const q=prog(t,17.95,.9);if(q<1)s+=`<circle cx="${X(SW)}" cy="${Y(126.2)}" r="${10+q*80}" fill="none" stroke="rgba(246,226,168,${1-q})" stroke-width="5"/>`;}
+ $('sv').innerHTML=s;
+ let o='';
+ // two outcomes: close above / close below
+ if(t>=20.4&&t<22.9){const f=1-clamp(prog(t,22.5,.3)),Lm=990;
+  const card=(cx,t0,up,a,b)=>{const k=eo(prog(t,t0,.5)),col=up?'#F1CF7A':'#b5ac9b',top=up?Lm-150:Lm-190,bot=up?Lm+70:Lm+130,bt=up?Lm-120:Lm+40;
+   return `<g opacity="${k*f}" transform="translate(0 ${(1-k)*30})"><line x1="${cx}" x2="${cx}" y1="${top}" y2="${bot}" stroke="${col}" stroke-width="8" class="glow"/><rect x="${cx-32}" y="${bt}" width="64" height="${bot-25-bt}" rx="9" fill="${col}" class="glow"/>`+T(cx,Lm+215,a,1,30,'#F2EFE8','middle',2)+T(cx,Lm+268,b,1,36,'#F1CF7A','middle',3)+`</g>`;};
+  o+=`<line x1="140" x2="${lerp(140,940,eo(prog(t,20.5,.5)))}" y1="${Lm}" y2="${Lm}" stroke="#F6E2A8" stroke-width="5" stroke-dasharray="14 10" opacity="${f}"/>`+card(320,20.7,true,'CLOSES ABOVE','BREAKOUT')+card(760,21.2,false,'CLOSES BELOW','SWEEP');}
+ if(t>=22.8&&t<24.8){const k=eo(prog(t,22.9,.6)),f=1-clamp(prog(t,24.5,.3));o+=`<g opacity="${k*f}"><rect x="240" y="${980-40*k}" width="600" height="96" rx="48" fill="rgba(241,207,122,.18)" stroke="#F1CF7A" stroke-width="4" class="glow"/>`+T(540,1042-40*k,'LEVEL TO WATCH',1,38,'#F1CF7A','middle',4)+`</g>`;}
+ const ov=document.getElementById('ov')||(()=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='ov';e.setAttribute('width',1080);e.setAttribute('height',1920);document.body.insertBefore(e,$('cap'));return e})();ov.innerHTML=o;
+ const e=t>=24.8;const ke=eo(prog(t,24.8,.6));$('logo').style.opacity=e?ke:0;$('logo').style.transform=`translateY(${(1-ke)*30}px)`;$('lessonk').style.opacity=e?eo(prog(t,25.0,.5)):0;
+ const kb=back(clamp(prog(t,25.4,.6)));$('endbox').style.opacity=e?clamp(prog(t,25.4,.3)):0;$('endbox').style.transform=`translateX(-50%) scale(${.6+.4*kb})`;$('risk').style.opacity=e?clamp(prog(t,25.7,.5)):0;
+ $('floor').style.opacity=.7+.3*Math.sin(t*1.3);
+}
+render(0);
+</script></body></html>
