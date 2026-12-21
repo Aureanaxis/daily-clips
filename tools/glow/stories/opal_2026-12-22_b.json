@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Boards up.<br><span style='color:#7C5CFF'>Page quiet.</span>","sub":"Daily reels for estate agents."},
+ "business":{"name":"Brindlecote & Finch Homes","handle":"@brindlecotefinch","icon":"⌂","posts0":4,"followers0":"518","tiles":["⌂","◆","☀","★","▲","✿","●","⌂","✦","■","◉","◇"]},
+ "beats":[
+  {"t":"dms","cap":"Sellers <b>ask questions</b>.","dms":[{"n":"Gareth","m":"Where will buyers see it?"},{"n":"Simone","m":"Do you film the homes?"},{"n":"Nikhil","m":"Can you value our house?"}],"dur":2.7},
+  {"t":"stale","cap":"Then they <b>check your page</b>.","dur":2.2},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8},
+  {"t":"reel","cap":"Every home <b>gets its moment</b>.","title":"A garden that gets sun","line":"Three beds on Alder Rise","dur":2.5},
+  {"t":"stat","cap":"Views from <b>non-followers</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"notifs","cap":"Buyers <b>send it home</b>.","items":["↗ shared your reel","🔖 saved your reel","➕ started following you"],"dur":2.3},
+  {"t":"chart","cap":"More people <b>know your name</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.3},
+  {"t":"multi","cap":"On <b>all three platforms</b>.","dur":2.2},
+  {"t":"week","cap":"You sell homes.<br><b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
