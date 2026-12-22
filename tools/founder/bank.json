@@ -748,6 +748,89 @@
    }
   },
   {
+   "id": "aa10",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "MEET THE FOUNDER",
+     "lines": [
+      [
+       "I BUILT WEST",
+       0
+      ],
+      [
+       "YORKSHIRE'S BEST",
+       0
+      ],
+      [
+       "FAB COMPANY.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "weld",
+     "kicker": "ON MY DAYS OFF",
+     "lines": [
+      [
+       "I STUDIED",
+       0
+      ],
+      [
+       "GOLD CHARTS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "city",
+     "kicker": "4 YEARS LATER",
+     "lines": [
+      [
+       "IT FINALLY",
+       0
+      ],
+      [
+       "CLICKED.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "community",
+     "kicker": "NOW",
+     "lines": [
+      [
+       "I TEACH IT THE",
+       0
+      ],
+      [
+       "WAY I WISH I'D",
+       0
+      ],
+      [
+       "LEARNED IT.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "LEARN IT",
+      0
+     ],
+     [
+      "PROPERLY.",
+      1
+     ]
+    ],
+    "pill": "COMMENT \"GOLD\""
+   }
+  },
+  {
    "id": "jx01",
    "brand": "jx",
    "scenes": [
