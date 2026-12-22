@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Clients rave.<br><span style='color:#7C5CFF'>Quiet feed.</span>","sub":"Daily reels for coaches."},
+ "business":{"name":"Wren Career Coaching","handle":"@wrencareers","icon":"✦","posts0":4,"followers0":"529","tiles":["✦","▲","✓","◆","★","●","✧","☀","◉","➚","◇","✿"]},
+ "beats":[
+  {"t":"reel","cap":"One tip <b>a day</b>.","title":"Answer 'why are you leaving?'","line":"Say it in one honest line","dur":2.6},
+  {"t":"stale","cap":"Not one post <b>a month</b>.","dur":2.3},
+  {"t":"fill","cap":"We post <b>every day</b>.","dur":2.8},
+  {"t":"multi","cap":"Where your <b>next client</b> scrolls.","dur":2.3},
+  {"t":"notifs","cap":"Strangers <b>start following</b>.","items":["➕ started following you","🔖 saved your reel","💬 commented on your reel"],"dur":2.3},
+  {"t":"stat","cap":"New followers <b>on board</b>.","p":"+1,130","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"dms","cap":"Then they <b>reach out</b>.","dms":[{"n":"Dan","m":"Can you help me change jobs?"},{"n":"Rachel","m":"Do you do CV reviews?"},{"n":"Tomasz","m":"Got space in January?"}],"dur":2.7},
+  {"t":"week","cap":"You coach.<br><b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

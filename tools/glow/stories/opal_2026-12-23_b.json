@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Kilnhouse Pottery","handle":"@kilnhousepottery","icon":"◉","posts0":3,"followers0":"742","tiles":["◉","❄","✦","☕","◆","✿","●","★","◇","☀","✧","♥"]},
+ "beats":[
+  {"t":"stale","cap":"Lovely shop. <b>Silent feed.</b>","dur":2.4,"vo":"You make lovely things. But your feed has gone silent."},
+  {"t":"fill","cap":"We post for you <b>every day</b>.","dur":2.8,"vo":"So we post for you, every single day."},
+  {"t":"reel","cap":"Your work, <b>in motion</b>.","title":"Glazing a mug by hand","line":"Made in our little studio","dur":2.5,"vo":"Short reels that show how your pieces are made."},
+  {"t":"notifs","cap":"People <b>stop and save</b>.","items":["🔖 saved your reel","↗ shared your reel","➕ started following you"],"dur":2.3,"vo":"People stop, save it, and send it to a friend."},
+  {"t":"chart","cap":"Reach <b>beyond your followers</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.4,"vo":"Your reach grows beyond your followers."},
+  {"t":"stat","cap":"Views from <b>non-followers</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4,"vo":"On pages we run, ninety-seven percent of views came from non-followers."},
+  {"t":"dms","cap":"Then the <b>questions come in</b>.","dms":[{"n":"Hannah","m":"Do you make matching bowls?"},{"n":"Oli","m":"Could you do a custom mug?"},{"n":"Grace","m":"When's the next restock?"}],"dur":2.6,"vo":"Then the messages start coming in."},
+  {"t":"multi","cap":"Instagram. TikTok. <b>Facebook.</b>","dur":2.2,"vo":"On Instagram, TikTok and Facebook."},
+  {"t":"week","cap":"You make it.<br><b>We fill the feed.</b>","title":"This week","dur":2.4,"vo":"You make it. We fill the feed."}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

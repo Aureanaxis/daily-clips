@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Five-star app.<br><span style='color:#7C5CFF'>Zero-star reach.</span>","sub":"Daily reels for apps & software."},
+ "business":{"name":"Mossbell Plant Care","handle":"@mossbell.app","icon":"❀","posts0":3,"followers0":"386","tiles":["❀","☀","✿","◆","☂","●","✦","▲","◉","✧","❀","◇"]},
+ "beats":[
+  {"t":"stale","cap":"Great app. <b>Nobody's seen it.</b>","dur":2.4},
+  {"t":"reel","cap":"Show the problem <b>it solves</b>.","title":"Why your basil keeps dying","line":"Mossbell reminds you to water","dur":2.6},
+  {"t":"fill","cap":"We post it <b>every day</b>.","dur":2.8},
+  {"t":"dms","cap":"Users start <b>asking</b>.","dms":[{"n":"Chloe","m":"Does it work on Android?"},{"n":"Marcus","m":"Can it scan my cactus?"},{"n":"Aisha","m":"Is there a family account?"}],"dur":2.7},
+  {"t":"notifs","cap":"And <b>sharing it</b>.","items":["↗ shared your reel","🔖 saved your reel","➕ started following you"],"dur":2.3},
+  {"t":"stat","cap":"Views from <b>non-followers</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"multi","cap":"On <b>all three platforms</b>.","dur":2.2},
+  {"t":"week","cap":"You build the app.<br><b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
