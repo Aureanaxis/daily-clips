@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Great gardens.<br><span style='color:#7C5CFF'>Bare feed.</span>","sub":"Daily reels for trades & builders."},
+ "business":{"name":"Fernbrook Landscapes","handle":"@fernbrooklandscapes","icon":"✿","posts0":2,"followers0":"287","tiles":["✿","☀","◆","✦","●","▲","✧","★","◉","⚑","◇","✓"]},
+ "beats":[
+  {"t":"stale","cap":"Locals check your page <b>first</b>.","dur":2.4},
+  {"t":"reel","cap":"Every job <b>becomes a reel</b>.","title":"New patio in 3 days","line":"From mud to garden table","dur":2.5},
+  {"t":"fill","cap":"We post <b>every day</b>.","dur":2.8},
+  {"t":"notifs","cap":"Neighbours <b>notice</b>.","items":["❤ liked your reel","↗ shared your reel","➕ started following you"],"dur":2.3},
+  {"t":"stat","cap":"Followers that <b>add up</b>.","p":"+1,130","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"dms","cap":"Then come the <b>enquiries</b>.","dms":[{"n":"Gareth","m":"Do you lay patios?"},{"n":"Lucy","m":"Could you look at our garden?"},{"n":"Priya","m":"Free in the spring?"}],"dur":2.7},
+  {"t":"multi","cap":"Where your <b>next customer</b> scrolls.","dur":2.3},
+  {"t":"week","cap":"You build gardens.<br><b>We fill the feed.</b>","title":"This week","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Northgate Funded","handle":"@northgatefunded","icon":"◆","posts0":6,"followers0":"1,204","tiles":["◆","▲","➚","●","✦","◇","★","✓","◉","⚑","✧","☀"]},
+ "beats":[
+  {"t":"stale","cap":"Traders check you <b>first</b>.","dur":2.4},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8},
+  {"t":"reel","cap":"Your rules, <b>explained simply</b>.","title":"What is max drawdown?","line":"Explained in 20 seconds","dur":2.5},
+  {"t":"stat","cap":"Views <b>in 60 days</b>.","p":"4.36M","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"chart","cap":"Reach <b>beyond your followers</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.3},
+  {"t":"dms","cap":"Then they <b>message you</b>.","dms":[{"n":"Jack","m":"How does the challenge work?"},{"n":"Ola","m":"Can I trade gold on it?"},{"n":"Sam","m":"Is news trading allowed?"}],"dur":2.7},
+  {"t":"multi","cap":"On <b>every platform</b>.","dur":2.2},
+  {"t":"notifs","cap":"You run the firm.<br><b>We fill the feed.</b>","items":["➕ started following you","💬 commented on your reel","↗ shared your reel"],"dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

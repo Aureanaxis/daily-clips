@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Ironleaf PT Studio","handle":"@ironleafpt","icon":"▲","posts0":5,"followers0":"638","tiles":["▲","●","✚","◆","★","⚑","✦","☀","◉","➚","◇","✓"]},
+ "beats":[
+  {"t":"chart","cap":"January joiners <b>scroll first</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.5},
+  {"t":"stale","cap":"Your page went <b>quiet</b>.","dur":2.2},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8},
+  {"t":"reel","cap":"Reels that <b>get people moving</b>.","title":"3 moves for a stiff back","line":"No kit needed, 10 minutes","dur":2.5},
+  {"t":"dms","cap":"Then come the <b>January DMs</b>.","dms":[{"n":"Chloe","m":"Do you take beginners?"},{"n":"Marcus","m":"Can I try a session first?"},{"n":"Aisha","m":"Any spaces in January?"}],"dur":2.7},
+  {"t":"stat","cap":"Seen by <b>new people</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"week","cap":"Every day. <b>Done for you.</b>","title":"This week","dur":2.4},
+  {"t":"multi","cap":"On <b>every platform</b>.","dur":2.2},
+  {"t":"notifs","cap":"You train them.<br><b>We fill the feed.</b>","items":["➕ started following you","🔖 saved your reel","❤ liked your reel"],"dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
