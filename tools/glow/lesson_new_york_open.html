@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#030303;color:#F0EEE8}
+#light{position:absolute;inset:0;background:#F3EEE4}
+#lightgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(169,123,44,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(169,123,44,.10) 1.5px,transparent 1.5px);background-size:120px 120px}
+.cap{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:500;font-size:58px;letter-spacing:-.5px;color:#F2EFE8}
+.cap b{font-weight:700;color:#F1CF7A}
+#floor{position:absolute;left:-200px;right:-200px;top:1250px;height:900px;background:radial-gradient(ellipse at 50% 0%,rgba(214,170,80,.35),rgba(214,170,80,0) 55%)}
+#beam{position:absolute;left:290px;width:500px;top:0;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(240,200,110,.10),rgba(0,0,0,0) 60%)}
+#cam{position:absolute;inset:0;transform-origin:540px 960px}
+svg{position:absolute;left:0;top:0}
+.glow{filter:drop-shadow(0 0 10px rgba(246,210,120,.9)) drop-shadow(0 0 30px rgba(214,170,80,.6))}
+#dust{position:absolute;inset:0}
+.endbox{position:absolute;left:50%;top:1080px;transform:translateX(-50%);min-width:300px;padding:0 44px;white-space:nowrap;height:300px;border-radius:30px;border:2px solid rgba(241,207,122,.8);box-shadow:0 0 50px rgba(241,207,122,.45),inset 0 0 40px rgba(241,207,122,.25);background:rgba(20,15,6,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.endbox .ic{width:70px;height:56px;border:4px solid #F2EFE8;border-radius:12px;position:relative}
+.endbox .l1{font-size:34px;font-weight:500} .endbox .l2{font-size:46px;font-weight:800;color:#F1CF7A}
+#risk{position:absolute;left:120px;right:120px;top:1560px;text-align:center;font-size:24px;line-height:1.45;color:#6d675d}
+</style></head><body>
+<div id="beam"></div><div id="floor"></div>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div id="cam"><svg id="sv" width="1080" height="1920"></svg></div>
+<div id="cap" class="cap"></div>
+<img id="logo" src="logo_gold.png" style="position:absolute;width:300px;left:390px;top:560px;opacity:0">
+<div id="lessonk" style="position:absolute;left:0;right:0;top:930px;text-align:center;font-weight:700;font-size:32px;letter-spacing:6px;color:#D6B260;opacity:0">__KICK__</div>
+<div id="endbox" class="endbox" style="opacity:0"><div class="ic" id="eic"></div><div class="l1">__E1__</div><div class="l2">__E2__</div></div>
+<div id="risk" style="opacity:0">Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.</div>
+<div id="dark" style="position:absolute;inset:0;opacity:0">
+ <div style="position:absolute;left:0;right:0;top:725px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#D6B260">__KICK__</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;line-height:1.08;text-align:center;font-weight:800;font-size:88px;letter-spacing:-2px;color:#F2EFE8">What happens at<br><span style="color:#F1CF7A;text-shadow:0 0 40px rgba(246,210,120,.6)">the New York open?</span></div></div>
+<div id="light"><div id="lightgrid"></div>
+ <img src="logo_gold.png" style="position:absolute;width:250px;left:415px;top:420px">
+ <div style="position:absolute;left:0;right:0;top:730px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#A97B2C">__KICK__</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;text-align:center;font-weight:800;font-size:88px;line-height:1.05;color:#16130E;letter-spacing:-2px">What happens at<br><span style="color:#A97B2C">the New York open?</span></div>
+ <div style="position:absolute;left:0;right:0;top:1060px;text-align:center;font-weight:600;font-size:40px;color:#7A6F5E">Why gold gets busy at 13:30 UK.</div>
+</div>
+<script src="common.js"></script><script>
+const LIGHT=__LIGHT__;
+const C=[[99.4,100.0,99.1,99.8],[99.8,100.6,99.6,100.4],[100.4,100.7,99.9,100.1],[100.1,101.3,100.0,101.1],[101.1,101.9,100.8,101.7],[101.7,102.6,101.5,102.4],[102.4,103.2,102.1,102.7],[102.7,103.0,102.2,102.5],[102.5,103.1,102.3,102.9],[102.9,103.2,102.5,102.8],
+ [102.8,105.6,100.4,101.2],[101.2,103.4,100.9,103.1],[103.1,105.2,102.8,104.9],[104.9,107.6,104.6,107.2],[107.2,107.4,103.0,103.6],[103.6,106.9,102.9,106.5],[106.5,109.4,106.2,109.0]];
+const AH=103.4, AL=98.9;
+const X=i=>130+i*50, Y=p=>1470-(p-97)*60;
+const XL=(X(9)+X(10))/2;
+const CAPS=[[1.5,3.5,'London sets the <b>morning trend</b>.'],[3.5,5.5,'By lunch, it <b>slows down</b>.'],[5.5,7.5,'Then <b>New York</b> arrives.'],[7.5,9.6,'US news lands at <b>13:30 UK</b>.'],[9.6,11.7,'Big candles. <b>Both ways</b>.'],[11.7,13.8,'Then the <b>real move</b> starts.'],[13.8,15.8,'Don\'t trade the <b>first spike</b>.'],[15.8,17.9,'Wait for <b>your zone</b>.'],[17.9,19.9,'Wait for the <b>close</b>.'],[19.9,21.9,'Plan your <b>stop first</b>.'],[21.9,24.1,'Two opens. <b>Two moods</b>.']];
+const rnd=(()=>{let s=3;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
+const P=[...Array(70)].map(()=>[rnd()*1080,rnd()*1920,0.6+rnd()*2.4,rnd()*6.28,0.2+rnd()*0.6]);
+function dust(t){const c=$('dust').getContext('2d');c.clearRect(0,0,1080,1920);P.forEach(p=>{const y=(p[1]-t*30*p[4])%1920;const yy=y<0?y+1920:y;const a=.25+.25*Math.sin(t*2+p[3]);c.fillStyle=`rgba(241,207,122,${a})`;c.beginPath();c.arc(p[0]+Math.sin(t*.5+p[3])*12,yy,p[2],0,7);c.fill();});}
+const T=(x,y,txt,k,sz=26,fill='#F1CF7A',an='middle',ls=3)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-family="Inter" font-weight="800" font-size="${sz}" letter-spacing="${ls}" fill="${fill}" opacity="${k}">${txt}</text>`;
+const lerp=(a,b,k)=>a+(b-a)*k;
+// start time and forming length of each candle
+const ST=[1.6,1.95,2.3,2.65,3.0,3.35,3.7,4.05,4.4,4.75,7.7,9.8,11.9,12.6,15.9,18.0,20.3], LN=[.3,.3,.3,.3,.3,.3,.3,.3,.3,.3,1.6,1.6,.6,.6,1.0,1.7,.6];
+function render(t){
+ dust(t);
+ const lo=LIGHT?1-eio(prog(t,1.35,.35)):0;$('light').style.opacity=lo;$('light').style.transform=`scale(${1+prog(t,1.35,.35)*.08})`;
+ $('dark').style.opacity=LIGHT?0:(1-eio(prog(t,1.15,.3)))*eo(clamp(.35+t/.3));
+ const cp=CAPS.find(c=>t>=c[0]&&t<c[1]);const cap=$('cap');if(cp){cap.innerHTML=cp[2];const k=eo(prog(t,cp[0],.35)),o=prog(t,cp[1]-.2,.2);cap.style.opacity=k*(1-o);cap.style.transform=`translateY(${(1-k)*20}px)`;}else cap.style.opacity=0;
+ let sc=1,tx=0,ty=0;const keys=[[0,1,0,0],[3.4,1.0,0,0],[5.0,1.25,260,60],[5.6,1.25,260,60],[7.3,1.05,40,30],[13.8,1.05,40,30],[14.6,1.3,0,-40],[15.6,1.3,0,-40],[16.4,1.25,-200,120],[19.8,1.25,-200,120],[20.8,1.0,0,0],[30,1,0,0]];
+ for(let i=0;i<keys.length-1;i++){const [a,s1,x1,y1]=keys[i],[b,s2,x2,y2]=keys[i+1];if(t>=a){const k=eio(clamp((t-a)/(b-a)));sc=lerp(s1,s2,k);tx=lerp(x1,x2,k);ty=lerp(y1,y2,k);}}
+ const chartOn=clamp(prog(t,1.4,.4))*(1-clamp(prog(t,21.7,.4)));
+ $('cam').style.transform=`translate(${tx}px,${ty}px) scale(${sc+Math.sin(t*.7)*.006})`;$('cam').style.opacity=chartOn;
+ let s=`<g opacity=".35">${[...Array(8)].map((_,i)=>`<line x1="80" x2="1000" y1="${760+i*90}" y2="${760+i*90}" stroke="rgba(241,207,122,.12)"/>`).join('')}</g>`;
+ // Asia box
+ if(t>=3.5){const k=eo(prog(t,3.6,.8)),x0=X(0)-30,x1=lerp(x0,XL,k),f=t>13.8?.45:1;
+  s+=`<g opacity="${f}"><rect x="${x0}" y="${Y(AH)}" width="${x1-x0}" height="${Y(AL)-Y(AH)}" rx="10" fill="rgba(241,207,122,.08)" stroke="rgba(241,207,122,.55)" stroke-width="3" stroke-dasharray="12 8"/>`+T(x0+12,Y(AH)-18,'LONDON',eo(prog(t,3.9,.4)),26,'#D6B260','start',5)+`</g>`;}
+ // London open line
+ if(t>=5.6){const k=eo(prog(t,5.6,.7)),y0=Y(110.4),y1=Y(97.2);
+  s+=`<line x1="${XL}" x2="${XL}" y1="${y1}" y2="${lerp(y1,y0,k)}" stroke="#F6E2A8" stroke-width="5" class="glow"/>`;
+  s+=T(XL+16,y0+30,'13:30 UK',eo(prog(t,6.0,.4)),28,'#F1CF7A','start',3)+T(XL+16,y0+66,'NEW YORK',eo(prog(t,6.2,.4)),22,'#D6B260','start',4);
+  const q=prog(t,5.6,1.0);if(q<1)s+=`<circle cx="${XL}" cy="${Y(101.6)}" r="${10+q*110}" fill="none" stroke="rgba(246,226,168,${1-q})" stroke-width="5"/>`;}
+ // zone = Asia high, tested after the open
+ if(t>=15.8){const k=eo(prog(t,15.9,.6)),ya=Y(103.5),yb=Y(102.8),pulse=.55+.25*Math.sin(t*4),x0=X(11);
+  s+=`<rect x="${x0}" y="${ya}" width="${(X(16)+40-x0)*k}" height="${yb-ya}" fill="rgba(241,207,122,${.3*pulse+.12})" class="glow"/>`+T(X(16)+30,yb+36,'YOUR ZONE',eo(prog(t,16.2,.4))*(1-prog(t,19.7,.3)),24,'#F1CF7A','end',3);}
+ // candles
+ C.forEach((c,i)=>{const t0=ST[i];if(t<t0)return;const k=clamp((t-t0)/LN[i]);const [o,H,L,c1]=c,up1=c1>=o,far=up1?L:H,ext=up1?H:L;
+  const p=k<.3?lerp(o,far,eo(k/.3)):k<.85?lerp(far,ext,eio((k-.3)/.55)):lerp(ext,c1,eo((k-.85)/.15));
+  const h=Math.max(o,p,k>=.3&&!up1?H:-1e9,k>=.85&&up1?H:-1e9),l=Math.min(o,p,k>=.3&&up1?L:1e9,k>=.85&&!up1?L:1e9);
+  const u=p>=o,col=u?'#F1CF7A':'#8a8274';const top=Y(Math.max(o,p)),bot=Y(Math.min(o,p));
+  const op=(t>=13.8&&t<15.8&&i!==10)?lerp(1,.3,eo(prog(t,13.8,.4))*(1-prog(t,15.4,.4))):1;
+  s+=`<g opacity="${op}" ${u?'class="glow"':''}><line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="4"/><rect x="${X(i)-15}" y="${top}" width="30" height="${Math.max(4,bot-top)}" rx="4" fill="${col}"/></g>`;});
+ // first candle callout
+ if(t>=13.9&&t<15.8){const k=eo(prog(t,13.9,.4))*(1-prog(t,15.5,.3));s+=`<ellipse cx="${X(10)}" cy="${Y(103)}" rx="${52+4*Math.sin(t*5)}" ry="${175+4*Math.sin(t*5)}" fill="none" stroke="#E07A64" stroke-width="5" opacity="${k}"/>`+T(X(10),Y(99.6)+10,'FIRST SPIKE',k,24,'#E07A64','middle',3);}
+ // drop spark
+ if(t>=8.2&&t<9.2){const q=prog(t,8.2,1);s+=`<circle cx="${X(10)}" cy="${Y(105.6)}" r="${10+q*80}" fill="none" stroke="rgba(224,122,100,${1-q})" stroke-width="5"/>`;}
+ // candle clock on candle 15
+ if(t>=18.0&&t<19.9){const k=clamp((t-18.05)/1.7),r=46,cx=X(15),cy=Y(109.6),Lc=2*Math.PI*r,f=eo(prog(t,18.0,.3))*(1-prog(t,19.6,.3));
+  s+=`<g opacity="${f}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(10,8,4,.7)" stroke="rgba(241,207,122,.2)" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#F1CF7A" stroke-width="7" stroke-linecap="round" stroke-dasharray="${Lc}" stroke-dashoffset="${Lc*(1-k)}" transform="rotate(-90 ${cx} ${cy})" class="glow"/>${T(cx,cy+10,k>=1?'✓':'',1,30)}</g>`;}
+ if(t>=19.7&&t<21.0){const q=prog(t,19.7,1);s+=`<circle cx="${X(15)}" cy="${Y(106.5)}" r="${10+q*80}" fill="none" stroke="rgba(246,226,168,${1-q})" stroke-width="5"/>`;}
+ // stop line
+ if(t>=19.9){const k=eo(prog(t,20.0,.6)),y=Y(102.4);s+=`<line x1="${X(14)-30}" x2="${X(14)-30+k*300}" y1="${y}" y2="${y}" stroke="#C75B47" stroke-width="4" stroke-dasharray="12 8"/>`+T(X(14)-20,y+42,'STOP',k,26,'#E07A64','start',3);}
+ $('sv').innerHTML=s;
+ // end-of-lesson pill 21.9-24.1
+ let o='';
+ if(t>=22.0&&t<24.1){const k=eo(prog(t,22.1,.6)),f=1-clamp(prog(t,23.8,.3));
+  o+=`<g opacity="${k*f}"><rect x="170" y="${980-40*k}" width="740" height="96" rx="48" fill="rgba(241,207,122,.18)" stroke="#F1CF7A" stroke-width="3" class="glow"/>${T(540,1040-40*k,'CHECK THE NEWS FIRST.',1,36,'#F6E2A8','middle',3)}<text x="540" y="${1150-40*k}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="30" fill="#bdb3a0">Spreads can widen around US news.</text></g>`;}
+ const ov=document.getElementById('ov')||(()=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='ov';e.setAttribute('width',1080);e.setAttribute('height',1920);e.style.position='absolute';e.style.left=0;e.style.top=0;document.body.insertBefore(e,$('cap'));return e})();ov.innerHTML=o;
+ const e=t>=24.2;const ke=eo(prog(t,24.2,.6));$('logo').style.opacity=e?ke:0;$('logo').style.transform=`translateY(${(1-ke)*30}px)`;$('lessonk').style.opacity=e?eo(prog(t,24.4,.5)):0;
+ const kb=back(clamp(prog(t,24.8,.6)));$('endbox').style.opacity=e?clamp(prog(t,24.8,.3)):0;$('endbox').style.transform=`translateX(-50%) scale(${.6+.4*kb})`;$('risk').style.opacity=e?clamp(prog(t,25.1,.5)):0;
+ $('floor').style.opacity=.7+.3*Math.sin(t*1.3);
+}
+render(0);
+</script></body></html>
