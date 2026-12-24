@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Keys handed over.<br><span style='color:#7C5CFF'>Feed forgotten.</span>","sub":"Daily reels for letting agents."},
+ "business":{"name":"Ashby Row Lettings","handle":"@ashbyrowlettings","icon":"⌂","posts0":3,"followers0":"455","tiles":["⌂","◆","✓","☀","★","●","⌂","✦","■","◉","◇","▲"]},
+ "beats":[
+  {"t":"stale","cap":"Landlords look you up <b>first</b>.","dur":2.4},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8},
+  {"t":"dms","cap":"Landlords <b>get in touch</b>.","dms":[{"n":"Helen","m":"Can you manage my flat?"},{"n":"Dev","m":"How do you find tenants?"},{"n":"Owen","m":"Do you do the viewings for me?"}],"dur":2.7},
+  {"t":"reel","cap":"Tips tenants <b>actually save</b>.","title":"Move-in day checklist","line":"Five things tenants forget","dur":2.5},
+  {"t":"multi","cap":"On <b>all three platforms</b>.","dur":2.2},
+  {"t":"stat","cap":"Views <b>in 60 days</b>.","p":"4.36M","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"notifs","cap":"People <b>take notice</b>.","items":["🔖 saved your reel","↗ shared your reel","➕ started following you"],"dur":2.3},
+  {"t":"chart","cap":"You let the homes.<br><b>We fill the feed.</b>","title":"Accounts reached","note":"Reels reach non-followers","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

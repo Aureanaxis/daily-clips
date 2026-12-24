@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Healing hands.<br><span style='color:#7C5CFF'>Hidden page.</span>","sub":"Daily reels for physio clinics."},
+ "business":{"name":"Haywood Lane Physio","handle":"@haywoodlanephysio","icon":"✚","posts0":4,"followers0":"367","tiles":["✚","♥","●","✦","☀","◆","✓","◉","★","✧","▲","✿"]},
+ "beats":[
+  {"t":"reel","cap":"Answer what patients <b>Google</b>.","title":"Desk neck? Try this","line":"A 30-second stretch from our physio","dur":2.6},
+  {"t":"stale","cap":"But your page is <b>quiet</b>.","dur":2.2},
+  {"t":"fill","cap":"So we post <b>every day</b>.","dur":2.8},
+  {"t":"notifs","cap":"Locals <b>start noticing</b>.","items":["❤ liked your reel","🔖 saved your reel","➕ started following you"],"dur":2.3},
+  {"t":"dms","cap":"Then they <b>ask to book</b>.","dms":[{"n":"Priya","m":"Do you treat running injuries?"},{"n":"Tom","m":"Any slots after work?"},{"n":"Carys","m":"Saw your neck reel, can I come in?"}],"dur":2.7},
+  {"t":"chart","cap":"Reach keeps <b>climbing</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.3},
+  {"t":"stat","cap":"New followers <b>gained</b>.","p":"+1,130","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"multi","cap":"You treat patients.<br><b>We fill the feed.</b>","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
