@@ -33,6 +33,9 @@ STORY (Opal "interactive" reels – one glowing phone that evolves beat by beat,
              {"t":"multi","cap":"On <b>every platform</b>."},                       pulls back: Instagram + TikTok + Facebook phones
              {"t":"stat","cap":"…","p":"4.36M","sub":"Trading pages we run · Instagram Insights"} ],   big glowing number
    "end":{"l1":"DM","l2":"“OPAL”"}}
+  ElevenLabs (preferred for the Opal ads, voice "Gee Louise" NPC1Rk3VsPo28KCMJFLI): put "vo" on EVERY beat, generate the
+  joined script as ONE take with the ElevenLabs connector, download it, and add "vo_file": "<mp3>" and "vo_words": [<the
+  take's word timings>] to the spec – beat lengths then follow the voice (see eleven_voice). Otherwise:
   Any beat may carry "vo": "<one short spoken line>" – then a British female voiceover (bf_emma, always) is added, the beat
   stretches to fit the line and the music ducks under it (needs: pip install kokoro-onnx soundfile, and kokoro-v1.0.onnx +
   voices-v1.0.bin from https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/ in $KOKORO_DIR).
@@ -46,9 +49,37 @@ import sfx
 VO_VOICE = 'bf_emma'   # Jakub: Opal voiceovers are ALWAYS the British female voice
 VO_SR = 24000
 
+def eleven_voice(spec):
+    """ElevenLabs voiceover (Jakub, 24 Dec 2026: Opal ads use ElevenLabs voice "Gee Louise", voice_id NPC1Rk3VsPo28KCMJFLI).
+    The whole script (every beat's "vo" joined in order, one take so it flows naturally) is generated with the ElevenLabs
+    connector, downloaded as an mp3, and given here as spec["vo_file"] plus the take's word timings as spec["vo_words"]
+    ([{"text","start","end"}, ...] exactly as creative_get_flow_run_status returns them under media[].words).
+    Each beat then lasts from the start of its line to the start of the next one, so the picture follows the voice."""
+    import numpy as np
+    words = [w for w in spec['vo_words'] if w.get('type', 'word') == 'word']
+    beats = [b for b in spec['beats'] if b.get('vo')]
+    if len(beats) != len(spec['beats']):
+        raise SystemExit('vo_file needs a "vo" line on every beat')
+    starts, k = [], 0
+    for b in beats:
+        n = len(b['vo'].split())
+        if k >= len(words):
+            raise SystemExit('vo_words ran out at beat: ' + b['vo'])
+        starts.append(words[k]['start']); k += n
+    end = words[-1]['end']
+    for i, b in enumerate(beats):
+        nxt = starts[i + 1] if i + 1 < len(starts) else end + 0.6
+        b['dur'] = max(1.6, nxt - starts[i])
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', spec['vo_file'], '-ac', '1', '-ar', str(VO_SR), '-f', 's16le', '-'],
+                         check=True, capture_output=True).stdout
+    a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    return {'__file__': a, '__lead__': starts[0]}
+
 def voice_lines(spec):
     """Synthesize each beat's "vo" with Kokoro (model files in $KOKORO_DIR, default tools/opal/tts) and stretch beat
     durations so every line fits (+0.5 s). Returns {beat_index: samples} or {} when no beat has "vo"."""
+    if spec.get('vo_file'):
+        return eleven_voice(spec)
     idx = [i for i, b in enumerate(spec['beats']) if b.get('vo')]
     if not idx:
         return {}
@@ -70,6 +101,12 @@ def mix_voice(spec, vo, out, dur):
     import numpy as np, wave
     t = 1.55 if spec.get('light') else 0.25
     track = np.zeros(int((dur + 1) * VO_SR), np.float32)
+    if '__file__' in vo:   # one ElevenLabs take: its first word lands 0.15 s into the first beat
+        a = vo['__file__']; sh = int((t + 0.15 - vo['__lead__']) * VO_SR)
+        if sh < 0:
+            a, sh = a[-sh:], 0
+        n = min(len(a), len(track) - sh); track[sh:sh + n] += a[:n]
+        vo = {}
     for i, b in enumerate(spec['beats']):
         if i in vo:
             s0 = int((t + 0.15) * VO_SR); track[s0:s0 + len(vo[i])] += vo[i][:len(track) - s0]
