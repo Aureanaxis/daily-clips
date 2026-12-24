@@ -1447,6 +1447,85 @@
      ]
     }
    ]
+  },
+  {
+   "id": "aa11",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "MEET THE FOUNDER",
+     "lines": [
+      [
+       "NOBODY TAUGHT",
+       0
+      ],
+      [
+       "ME THIS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "city",
+     "kicker": "SO FOR 4 YEARS",
+     "lines": [
+      [
+       "I TAUGHT",
+       0
+      ],
+      [
+       "MYSELF.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "city",
+     "kicker": "THE HARD WAY",
+     "lines": [
+      [
+       "MISTAKE BY",
+       0
+      ],
+      [
+       "MISTAKE.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "community",
+     "kicker": "NOW",
+     "lines": [
+      [
+       "I TEACH IT",
+       0
+      ],
+      [
+       "LIVE, EVERY",
+       0
+      ],
+      [
+       "WEEKDAY.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "SO YOU DON'T",
+      0
+     ],
+     [
+      "LEARN IT ALONE.",
+      1
+     ]
+    ],
+    "pill": "COMMENT \"GOLD\""
+   }
   }
  ]
 }
