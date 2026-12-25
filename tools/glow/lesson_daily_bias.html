@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#030303;color:#F0EEE8}
+#light{position:absolute;inset:0;background:#F3EEE4}
+#lightgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(169,123,44,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(169,123,44,.10) 1.5px,transparent 1.5px);background-size:120px 120px}
+.cap{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:500;font-size:58px;letter-spacing:-.5px;color:#F2EFE8}
+.cap b{font-weight:700;color:#F1CF7A}
+#floor{position:absolute;left:-200px;right:-200px;top:1250px;height:900px;background:radial-gradient(ellipse at 50% 0%,rgba(214,170,80,.35),rgba(214,170,80,0) 55%)}
+#beam{position:absolute;left:290px;width:500px;top:0;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(240,200,110,.10),rgba(0,0,0,0) 60%)}
+#cam{position:absolute;inset:0;transform-origin:540px 960px}
+svg{position:absolute;left:0;top:0}
+.glow{filter:drop-shadow(0 0 10px rgba(246,210,120,.9)) drop-shadow(0 0 30px rgba(214,170,80,.6))}
+#dust{position:absolute;inset:0}
+.endbox{position:absolute;left:50%;top:1080px;transform:translateX(-50%);min-width:300px;padding:0 44px;white-space:nowrap;height:300px;border-radius:30px;border:2px solid rgba(241,207,122,.8);box-shadow:0 0 50px rgba(241,207,122,.45),inset 0 0 40px rgba(241,207,122,.25);background:rgba(20,15,6,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.endbox .ic{width:70px;height:56px;border:4px solid #F2EFE8;border-radius:12px;position:relative}
+.endbox .l1{font-size:34px;font-weight:500} .endbox .l2{font-size:46px;font-weight:800;color:#F1CF7A}
+#risk{position:absolute;left:120px;right:120px;top:1560px;text-align:center;font-size:24px;line-height:1.45;color:#6d675d}
+</style></head><body>
+<div id="beam"></div><div id="floor"></div>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div id="cam"><svg id="sv" width="1080" height="1920"></svg></div>
+<div id="cap" class="cap"></div>
+<img id="logo" src="logo_gold.png" style="position:absolute;width:300px;left:390px;top:560px;opacity:0">
+<div id="lessonk" style="position:absolute;left:0;right:0;top:930px;text-align:center;font-weight:700;font-size:32px;letter-spacing:6px;color:#D6B260;opacity:0">__KICK__</div>
+<div id="endbox" class="endbox" style="opacity:0"><div class="ic" id="eic"></div><div class="l1">__E1__</div><div class="l2">__E2__</div></div>
+<div id="risk" style="opacity:0">Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.</div>
+<div id="dark" style="position:absolute;inset:0;opacity:0">
+ <div style="position:absolute;left:0;right:0;top:725px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#D6B260">__KICK__</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;line-height:1.08;text-align:center;font-weight:800;font-size:88px;letter-spacing:-2px;color:#F2EFE8">What is<br><span style="color:#F1CF7A;text-shadow:0 0 40px rgba(246,210,120,.6)">daily bias?</span></div></div>
+<div id="light"><div id="lightgrid"></div>
+ <img src="logo_gold.png" style="position:absolute;width:250px;left:415px;top:420px">
+ <div style="position:absolute;left:0;right:0;top:730px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#A97B2C">__KICK__</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;text-align:center;font-weight:800;font-size:88px;line-height:1.05;color:#16130E;letter-spacing:-2px">What is<br><span style="color:#A97B2C">daily bias?</span></div>
+ <div style="position:absolute;left:0;right:0;top:1060px;text-align:center;font-weight:600;font-size:40px;color:#7A6F5E">Which way is today leaning?</div>
+</div>
+<script src="common.js"></script><script>
+const LIGHT=__LIGHT__;
+const C=[[100.0,100.4,99.4,100.2],[100.2,101.0,100.0,100.8],[100.8,101.1,100.3,100.5],[100.5,101.6,100.4,101.4],[101.4,102.3,101.2,102.1],[102.1,102.4,101.6,101.8],[101.8,103.0,101.7,102.8],[102.8,103.7,102.6,103.5],[103.5,104.6,103.3,104.0],[104.0,104.5,103.8,104.3],
+ [104.3,104.5,103.4,103.6],[103.6,103.8,102.9,103.1],[103.1,103.3,102.5,102.7],[102.7,103.6,102.4,103.4],[103.4,104.2,103.2,104.0],[104.0,105.0,103.8,104.8],[104.8,105.7,104.6,105.4]];
+const PDH=104.6, PDL=99.4;
+const X=i=>130+i*50, Y=p=>1470-(p-97)*60;
+const XL=(X(9)+X(10))/2;
+const CAPS=[[1.5,3.5,'Before you trade, ask <b>one question</b>.'],[3.5,5.5,'Which way is <b>today leaning</b>?'],[5.5,7.5,'Start with <b>yesterday</b>.'],[7.5,9.6,'Mark its <b>high</b> and <b>low</b>.'],[9.6,11.7,'It closed near <b>the high</b>.'],[11.7,13.8,'Buyers were <b>in control</b>.'],[13.8,15.8,'Today, price <b>pulls back</b>.'],[15.8,17.9,'Wait for <b>your zone</b>.'],[17.9,19.9,'Wait for the <b>close</b>.'],[19.9,21.9,'Plan your <b>stop first</b>.'],[21.9,24.1,'A bias is a <b>guide</b>.']];
+const rnd=(()=>{let s=5;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
+const P=[...Array(70)].map(()=>[rnd()*1080,rnd()*1920,0.6+rnd()*2.4,rnd()*6.28,0.2+rnd()*0.6]);
+function dust(t){const c=$('dust').getContext('2d');c.clearRect(0,0,1080,1920);P.forEach(p=>{const y=(p[1]-t*30*p[4])%1920;const yy=y<0?y+1920:y;const a=.25+.25*Math.sin(t*2+p[3]);c.fillStyle=`rgba(241,207,122,${a})`;c.beginPath();c.arc(p[0]+Math.sin(t*.5+p[3])*12,yy,p[2],0,7);c.fill();});}
+const T=(x,y,txt,k,sz=26,fill='#F1CF7A',an='middle',ls=3)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-family="Inter" font-weight="800" font-size="${sz}" letter-spacing="${ls}" fill="${fill}" opacity="${k}">${txt}</text>`;
+const lerp=(a,b,k)=>a+(b-a)*k;
+const ST=[1.6,1.95,2.3,2.65,3.0,3.35,3.7,4.05,4.4,4.75,13.9,14.5,15.1,17.95,20.2,20.6,21.0], LN=[.3,.3,.3,.3,.3,.3,.3,.3,.3,.3,.5,.5,.6,1.7,.35,.35,.35];
+function render(t){
+ dust(t);
+ const lo=LIGHT?1-eio(prog(t,1.35,.35)):0;$('light').style.opacity=lo;$('light').style.transform=`scale(${1+prog(t,1.35,.35)*.08})`;
+ $('dark').style.opacity=LIGHT?0:(1-eio(prog(t,1.15,.3)))*eo(clamp(.35+t/.3));
+ const cp=CAPS.find(c=>t>=c[0]&&t<c[1]);const cap=$('cap');if(cp){cap.innerHTML=cp[2];const k=eo(prog(t,cp[0],.35)),o=prog(t,cp[1]-.2,.2);cap.style.opacity=k*(1-o);cap.style.transform=`translateY(${(1-k)*20}px)`;}else cap.style.opacity=0;
+ let sc=1,tx=0,ty=0;const keys=[[0,1,0,0],[9.4,1,0,0],[10.2,1.12,0,-30],[13.4,1.12,0,-30],[14.2,1.0,0,0],[15.6,1.0,0,0],[16.4,1.2,-200,-150],[19.6,1.2,-200,-150],[20.6,1.0,0,0],[30,1,0,0]];
+ for(let i=0;i<keys.length-1;i++){const [a,s1,x1,y1]=keys[i],[b,s2,x2,y2]=keys[i+1];if(t>=a){const k=eio(clamp((t-a)/(b-a)));sc=lerp(s1,s2,k);tx=lerp(x1,x2,k);ty=lerp(y1,y2,k);}}
+ const chartOn=clamp(prog(t,1.4,.4))*(1-clamp(prog(t,21.7,.4)));
+ $('cam').style.transform=`translate(${tx}px,${ty}px) scale(${sc+Math.sin(t*.7)*.006})`;$('cam').style.opacity=chartOn;
+ let s=`<g opacity=".35">${[...Array(8)].map((_,i)=>`<line x1="80" x2="1000" y1="${760+i*90}" y2="${760+i*90}" stroke="rgba(241,207,122,.12)"/>`).join('')}</g>`;
+ // yesterday box
+ if(t>=5.5){const k=eo(prog(t,5.6,.8)),x0=X(0)-30,x1=lerp(x0,XL,k),f=t>13.8?.45:1;
+  s+=`<g opacity="${f}"><rect x="${x0}" y="${Y(PDH)-10}" width="${x1-x0}" height="${Y(PDL)-Y(PDH)+20}" rx="10" fill="rgba(241,207,122,.06)" stroke="rgba(241,207,122,.5)" stroke-width="3" stroke-dasharray="12 8"/>`+T(x0+12,Y(PDH)-30,'YESTERDAY',eo(prog(t,5.9,.4)),26,'#D6B260','start',5)+`</g>`;
+  const q=prog(t,5.9,.7);s+=`<line x1="${XL}" x2="${XL}" y1="${Y(97.4)}" y2="${lerp(Y(97.4),Y(106.6),eo(q))}" stroke="rgba(246,226,168,.55)" stroke-width="3" stroke-dasharray="8 8"/>`+T(XL+14,Y(106.2),'TODAY',eo(prog(t,6.3,.4)),24,'#D6B260','start',4);}
+ // PDH / PDL lines
+ if(t>=7.5){[[PDH,'HIGH',7.6],[PDL,'LOW',8.1]].forEach(([p,l,t0])=>{const k=eo(prog(t,t0,.7)),y=Y(p),x0=X(0)-30;
+  s+=`<line x1="${x0}" x2="${lerp(x0,X(16)+40,k)}" y1="${y}" y2="${y}" stroke="#F6E2A8" stroke-width="4" class="glow" opacity="${t>13.8?.6:1}"/>`+T(X(16)+40,y+(p===PDH?-16:40),l,eo(prog(t,t0+.4,.4)),24,'#F1CF7A','end',4);});}
+ // close near high highlight
+ if(t>=9.6&&t<13.8){const k=eo(prog(t,9.7,.4))*(1-prog(t,13.5,.3)),cx=X(9),cy=Y(104.3);
+  s+=`<circle cx="${cx}" cy="${cy}" r="${30+4*Math.sin(t*5)}" fill="none" stroke="#F6E2A8" stroke-width="5" opacity="${k}" class="glow"/>`+T(cx,cy-56,'CLOSE',k,24,'#F1CF7A','middle',3);}
+ // bias label
+ if(t>=11.7){const k=eo(prog(t,11.8,.5))*(1-prog(t,13.6,.4)*.6);
+  s+=`<g opacity="${k}"><rect x="${X(1)}" y="${Y(103.6)-40}" width="250" height="64" rx="32" fill="rgba(241,207,122,.16)" stroke="#F1CF7A" stroke-width="3" class="glow"/>${T(X(1)+125,Y(103.6)+4,'BIAS: UP ↑',1,28,'#F6E2A8','middle',3)}</g>`;}
+ // zone = yesterday's middle, tested today
+ if(t>=15.8){const k=eo(prog(t,15.9,.6)),ya=Y(103.0),yb=Y(102.4),pulse=.55+.25*Math.sin(t*4),x0=X(11);
+  s+=`<rect x="${x0}" y="${ya}" width="${(X(16)+40-x0)*k}" height="${yb-ya}" fill="rgba(241,207,122,${.3*pulse+.12})" class="glow"/>`+T(X(16)+30,yb+36,'YOUR ZONE',eo(prog(t,16.2,.4))*(1-prog(t,19.7,.3)),24,'#F1CF7A','end',3);}
+ // candles
+ C.forEach((c,i)=>{const t0=ST[i];if(t<t0)return;const k=clamp((t-t0)/LN[i]);const [o,H,L,c1]=c,up1=c1>=o,far=up1?L:H,ext=up1?H:L;
+  const p=k<.3?lerp(o,far,eo(k/.3)):k<.85?lerp(far,ext,eio((k-.3)/.55)):lerp(ext,c1,eo((k-.85)/.15));
+  const h=Math.max(o,p,k>=.3&&!up1?H:-1e9,k>=.85&&up1?H:-1e9),l=Math.min(o,p,k>=.3&&up1?L:1e9,k>=.85&&!up1?L:1e9);
+  const u=p>=o,col=u?'#F1CF7A':'#8a8274';const top=Y(Math.max(o,p)),bot=Y(Math.min(o,p));
+  const op=(i<10&&t>=13.8)?.55:1;
+  s+=`<g opacity="${op}" ${u?'class="glow"':''}><line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="4"/><rect x="${X(i)-15}" y="${top}" width="30" height="${Math.max(4,bot-top)}" rx="4" fill="${col}"/></g>`;});
+ // pullback arrow
+ if(t>=14.0&&t<15.8){const k=eo(prog(t,14.0,.8))*(1-prog(t,15.5,.3));s+=`<path d="M ${X(10)} ${Y(105.1)} Q ${X(11)+20} ${Y(104.6)} ${lerp(X(10),X(12)+10,k)} ${lerp(Y(105.1),Y(103.6),k)}" fill="none" stroke="#bdb3a0" stroke-width="4" stroke-dasharray="10 8" opacity="${k}"/>`;}
+ // candle clock on candle 13
+ if(t>=17.95&&t<19.9){const k=clamp((t-18.0)/1.7),r=46,cx=X(13),cy=Y(104.9),Lc=2*Math.PI*r,f=eo(prog(t,17.95,.3))*(1-prog(t,19.6,.3));
+  s+=`<g opacity="${f}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(10,8,4,.7)" stroke="rgba(241,207,122,.2)" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#F1CF7A" stroke-width="7" stroke-linecap="round" stroke-dasharray="${Lc}" stroke-dashoffset="${Lc*(1-k)}" transform="rotate(-90 ${cx} ${cy})" class="glow"/>${T(cx,cy+10,k>=1?'✓':'',1,30)}</g>`;}
+ if(t>=19.65&&t<20.8){const q=prog(t,19.65,1);s+=`<circle cx="${X(13)}" cy="${Y(103.4)}" r="${10+q*80}" fill="none" stroke="rgba(246,226,168,${1-q})" stroke-width="5"/>`;}
+ // stop line
+ if(t>=19.9){const k=eo(prog(t,20.0,.6)),y=Y(102.1);s+=`<line x1="${X(12)-30}" x2="${X(12)-30+k*260}" y1="${y}" y2="${y}" stroke="#C75B47" stroke-width="4" stroke-dasharray="12 8"/>`+T(X(12)-20,y+42,'STOP',k,26,'#E07A64','start',3);}
+ $('sv').innerHTML=s;
+ let o='';
+ if(t>=22.0&&t<24.1){const k=eo(prog(t,22.1,.6)),f=1-clamp(prog(t,23.8,.3));
+  o+=`<g opacity="${k*f}"><rect x="170" y="${980-40*k}" width="740" height="96" rx="48" fill="rgba(241,207,122,.18)" stroke="#F1CF7A" stroke-width="3" class="glow"/>${T(540,1040-40*k,'NOT A PROMISE.',1,36,'#F6E2A8','middle',3)}<text x="540" y="${1150-40*k}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="30" fill="#bdb3a0">A close below yesterday's low changes it.</text></g>`;}
+ const ov=document.getElementById('ov')||(()=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='ov';e.setAttribute('width',1080);e.setAttribute('height',1920);e.style.position='absolute';e.style.left=0;e.style.top=0;document.body.insertBefore(e,$('cap'));return e})();ov.innerHTML=o;
+ const e=t>=24.2;const ke=eo(prog(t,24.2,.6));$('logo').style.opacity=e?ke:0;$('logo').style.transform=`translateY(${(1-ke)*30}px)`;$('lessonk').style.opacity=e?eo(prog(t,24.4,.5)):0;
+ const kb=back(clamp(prog(t,24.8,.6)));$('endbox').style.opacity=e?clamp(prog(t,24.8,.3)):0;$('endbox').style.transform=`translateX(-50%) scale(${.6+.4*kb})`;$('risk').style.opacity=e?clamp(prog(t,25.1,.5)):0;
+ $('floor').style.opacity=.7+.3*Math.sin(t*1.3);
+}
+render(0);
+</script></body></html>

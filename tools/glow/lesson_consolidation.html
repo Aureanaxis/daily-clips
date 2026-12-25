@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#030303;color:#F0EEE8}
+#light{position:absolute;inset:0;background:#F3EEE4}
+#lightgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(169,123,44,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(169,123,44,.10) 1.5px,transparent 1.5px);background-size:120px 120px}
+.cap{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:500;font-size:58px;letter-spacing:-.5px;color:#F2EFE8}
+.cap b{font-weight:700;color:#F1CF7A}
+#floor{position:absolute;left:-200px;right:-200px;top:1250px;height:900px;background:radial-gradient(ellipse at 50% 0%,rgba(214,170,80,.35),rgba(214,170,80,0) 55%)}
+#beam{position:absolute;left:290px;width:500px;top:0;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(240,200,110,.10),rgba(0,0,0,0) 60%)}
+#cam{position:absolute;inset:0;transform-origin:540px 960px}
+svg{position:absolute;left:0;top:0}
+.glow{filter:drop-shadow(0 0 10px rgba(246,210,120,.9)) drop-shadow(0 0 30px rgba(214,170,80,.6))}
+#dust{position:absolute;inset:0}
+.endbox{position:absolute;left:50%;top:1080px;transform:translateX(-50%);min-width:300px;padding:0 44px;white-space:nowrap;height:300px;border-radius:30px;border:2px solid rgba(241,207,122,.8);box-shadow:0 0 50px rgba(241,207,122,.45),inset 0 0 40px rgba(241,207,122,.25);background:rgba(20,15,6,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.endbox .ic{width:70px;height:56px;border:4px solid #F2EFE8;border-radius:12px;position:relative}
+.endbox .l1{font-size:34px;font-weight:500} .endbox .l2{font-size:46px;font-weight:800;color:#F1CF7A}
+#risk{position:absolute;left:120px;right:120px;top:1560px;text-align:center;font-size:24px;line-height:1.45;color:#6d675d}
+</style></head><body>
+<div id="beam"></div><div id="floor"></div>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div id="cam"><svg id="sv" width="1080" height="1920"></svg></div>
+<div id="cap" class="cap"></div>
+<img id="logo" src="logo_gold.png" style="position:absolute;width:300px;left:390px;top:560px;opacity:0">
+<div id="lessonk" style="position:absolute;left:0;right:0;top:930px;text-align:center;font-weight:700;font-size:32px;letter-spacing:6px;color:#D6B260;opacity:0">__KICK__</div>
+<div id="endbox" class="endbox" style="opacity:0"><div class="ic" id="eic"></div><div class="l1">__E1__</div><div class="l2">__E2__</div></div>
+<div id="risk" style="opacity:0">Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.</div>
+<div id="dark" style="position:absolute;inset:0;opacity:0">
+ <div style="position:absolute;left:0;right:0;top:725px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#D6B260">__KICK__</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;line-height:1.08;text-align:center;font-weight:800;font-size:88px;letter-spacing:-2px;color:#F2EFE8">What is<br><span style="color:#F1CF7A;text-shadow:0 0 40px rgba(246,210,120,.6)">consolidation?</span></div></div>
+<div id="light"><div id="lightgrid"></div>
+ <img src="logo_gold.png" style="position:absolute;width:250px;left:415px;top:420px">
+ <div style="position:absolute;left:0;right:0;top:730px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#A97B2C">__KICK__</div>
+ <div style="position:absolute;left:60px;right:60px;top:800px;text-align:center;font-weight:800;font-size:88px;line-height:1.05;color:#16130E;letter-spacing:-2px">What is<br><span style="color:#A97B2C">consolidation?</span></div>
+ <div style="position:absolute;left:0;right:0;top:1060px;text-align:center;font-weight:600;font-size:40px;color:#7A6F5E">Why gold goes quiet before it moves.</div>
+</div>
+<script src="common.js"></script><script>
+const LIGHT=__LIGHT__;
+const C=[[99.0,99.6,98.8,99.5],[99.5,100.4,99.3,100.2],[100.2,100.5,99.8,100.0],[100.0,101.0,99.9,100.8],[100.8,101.7,100.6,101.5],
+ [101.5,101.9,101.0,101.1],[101.1,101.8,101.0,101.7],[101.7,101.85,101.2,101.3],[101.3,101.7,101.15,101.6],[101.6,101.75,101.35,101.4],[101.4,101.65,101.35,101.55],[101.55,101.62,101.45,101.5],
+ [101.5,103.0,101.4,102.8],[102.8,102.95,101.95,102.15],[102.15,102.9,102.0,102.7],[102.7,103.8,102.5,103.6],[103.6,104.5,103.4,104.3]];
+const BH=101.9, BL=101.0;
+const X=i=>130+i*50, Y=p=>1500-(p-98)*90;
+const CAPS=[[1.5,3.5,'Price is <b>trending</b>.'],[3.5,5.5,'Then it goes <b>quiet</b>.'],[5.5,7.5,'Candles get <b>smaller</b>.'],[7.5,9.6,'That\'s <b>consolidation</b>.'],[9.6,11.7,'Pressure is <b>building</b>.'],[11.7,13.8,'Don\'t guess the <b>direction</b>.'],[13.8,15.8,'Wait for a <b>close outside</b>.'],[15.8,17.9,'Then watch the <b>retest</b>.'],[17.9,19.9,'The box edge is <b>your zone</b>.'],[19.9,21.9,'Plan your <b>stop first</b>.'],[21.9,24.1,'Quiet first. <b>Then the move.</b>']];
+const rnd=(()=>{let s=11;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
+const P=[...Array(70)].map(()=>[rnd()*1080,rnd()*1920,0.6+rnd()*2.4,rnd()*6.28,0.2+rnd()*0.6]);
+function dust(t){const c=$('dust').getContext('2d');c.clearRect(0,0,1080,1920);P.forEach(p=>{const y=(p[1]-t*30*p[4])%1920;const yy=y<0?y+1920:y;const a=.25+.25*Math.sin(t*2+p[3]);c.fillStyle=`rgba(241,207,122,${a})`;c.beginPath();c.arc(p[0]+Math.sin(t*.5+p[3])*12,yy,p[2],0,7);c.fill();});}
+const T=(x,y,txt,k,sz=26,fill='#F1CF7A',an='middle',ls=3)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-family="Inter" font-weight="800" font-size="${sz}" letter-spacing="${ls}" fill="${fill}" opacity="${k}">${txt}</text>`;
+const lerp=(a,b,k)=>a+(b-a)*k;
+const ST=[1.6,1.95,2.3,2.65,3.0,3.6,4.05,4.5,4.95,5.4,5.85,6.3,13.9,15.9,20.1,20.5,20.9], LN=[.3,.3,.3,.3,.3,.35,.35,.35,.35,.35,.35,.35,1.7,1.2,.35,.35,.35];
+function render(t){
+ dust(t);
+ const lo=LIGHT?1-eio(prog(t,1.35,.35)):0;$('light').style.opacity=lo;$('light').style.transform=`scale(${1+prog(t,1.35,.35)*.08})`;
+ $('dark').style.opacity=LIGHT?0:(1-eio(prog(t,1.15,.3)))*eo(clamp(.35+t/.3));
+ const cp=CAPS.find(c=>t>=c[0]&&t<c[1]);const cap=$('cap');if(cp){cap.innerHTML=cp[2];const k=eo(prog(t,cp[0],.35)),o=prog(t,cp[1]-.2,.2);cap.style.opacity=k*(1-o);cap.style.transform=`translateY(${(1-k)*20}px)`;}else cap.style.opacity=0;
+ let sc=1,tx=0,ty=0;const keys=[[0,1,0,0],[5.0,1,0,0],[6.0,1.6,16,-327],[11.4,1.6,16,-327],[12.4,1.0,0,0],[15.6,1.0,0,0],[16.4,1.2,-288,-130],[19.6,1.2,-288,-130],[20.6,1.0,0,0],[30,1,0,0]];
+ for(let i=0;i<keys.length-1;i++){const [a,s1,x1,y1]=keys[i],[b,s2,x2,y2]=keys[i+1];if(t>=a){const k=eio(clamp((t-a)/(b-a)));sc=lerp(s1,s2,k);tx=lerp(x1,x2,k);ty=lerp(y1,y2,k);}}
+ const chartOn=clamp(prog(t,1.4,.4))*(1-clamp(prog(t,21.7,.4)));
+ $('cam').style.transform=`translate(${tx}px,${ty}px) scale(${sc+Math.sin(t*.7)*.006})`;$('cam').style.opacity=chartOn;
+ let s=`<g opacity=".35">${[...Array(8)].map((_,i)=>`<line x1="80" x2="1000" y1="${760+i*90}" y2="${760+i*90}" stroke="rgba(241,207,122,.12)"/>`).join('')}</g>`;
+ // consolidation box
+ if(t>=3.6){const k=eo(prog(t,3.6,3.0)),x0=X(5)-30,x1=lerp(x0,X(11)+30,k),pulse=(t>=9.6&&t<11.7)?.5+.5*Math.sin((t-9.6)*6):0,f=t>13.8?.7:1;
+  s+=`<g opacity="${f}"><rect x="${x0}" y="${Y(BH)}" width="${x1-x0}" height="${Y(BL)-Y(BH)}" rx="10" fill="rgba(241,207,122,${.07+.12*pulse})" stroke="rgba(241,207,122,${.55+.4*pulse})" stroke-width="${3+3*pulse}" stroke-dasharray="12 8" ${pulse>0?'class="glow"':''}/>`;
+  if(t>=7.5)s+=T((x0+X(11)+30)/2,Y(BH)-22,'CONSOLIDATION',eo(prog(t,7.6,.4)),24,'#D6B260','middle',4);
+  s+=`</g>`;}
+ // shrinking brackets 5.5-7.5
+ if(t>=5.5&&t<7.6){const k=eo(prog(t,5.6,.4))*(1-prog(t,7.3,.3));[[5,1.9],[8,1.2],[11,.5]].forEach(([i,w],j)=>{const kk=k*eo(prog(t,5.6+j*.35,.3));const xx=X(i)+34,ya=Y(C[i][1]),yb=Y(C[i][2]);s+=`<g opacity="${kk}"><line x1="${xx}" x2="${xx}" y1="${ya}" y2="${yb}" stroke="#F6E2A8" stroke-width="3"/><line x1="${xx-6}" x2="${xx+6}" y1="${ya}" y2="${ya}" stroke="#F6E2A8" stroke-width="3"/><line x1="${xx-6}" x2="${xx+6}" y1="${yb}" y2="${yb}" stroke="#F6E2A8" stroke-width="3"/></g>`;});}
+ // up / down question 11.7-13.8
+ if(t>=11.7&&t<13.8){const k=eo(prog(t,11.8,.4))*(1-prog(t,13.5,.3)),x=X(13),ym=Y(101.45);
+  s+=`<g opacity="${k}"><path d="M ${x} ${ym-50} l 0 -110 m -22 26 l 22 -26 l 22 26" fill="none" stroke="#F1CF7A" stroke-width="5" class="glow"/><path d="M ${x} ${ym+50} l 0 110 m -22 -26 l 22 26 l 22 -26" fill="none" stroke="#8a8274" stroke-width="5"/>${T(x,ym+12,'?',1,44,'#F6E2A8')}</g>`;}
+ // zone = box top
+ if(t>=17.9){const k=eo(prog(t,18.0,.6)),ya=Y(102.05),yb=Y(101.8),pulse=.55+.25*Math.sin(t*4),x0=X(11)+30;
+  s+=`<rect x="${x0}" y="${ya}" width="${(X(16)+40-x0)*k}" height="${yb-ya}" fill="rgba(241,207,122,${.3*pulse+.12})" class="glow"/>`+T(X(16)+30,yb+36,'YOUR ZONE',eo(prog(t,18.3,.4))*(1-prog(t,19.7,.3)),24,'#F1CF7A','end',3);}
+ // candles
+ C.forEach((c,i)=>{const t0=ST[i];if(t<t0)return;const k=clamp((t-t0)/LN[i]);const [o,H,L,c1]=c,up1=c1>=o,far=up1?L:H,ext=up1?H:L;
+  const p=k<.3?lerp(o,far,eo(k/.3)):k<.85?lerp(far,ext,eio((k-.3)/.55)):lerp(ext,c1,eo((k-.85)/.15));
+  const h=Math.max(o,p,k>=.3&&!up1?H:-1e9,k>=.85&&up1?H:-1e9),l=Math.min(o,p,k>=.3&&up1?L:1e9,k>=.85&&!up1?L:1e9);
+  const u=p>=o,col=u?'#F1CF7A':'#8a8274';const top=Y(Math.max(o,p)),bot=Y(Math.min(o,p));
+  const op=(i<5&&t>=5.5&&t<13.8)?.45:1;
+  s+=`<g opacity="${op}" ${u?'class="glow"':''}><line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="4"/><rect x="${X(i)-15}" y="${top}" width="30" height="${Math.max(4,bot-top)}" rx="4" fill="${col}"/></g>`;});
+ // candle clock on breakout candle 12
+ if(t>=13.9&&t<15.8){const k=clamp((t-13.95)/1.7),r=46,cx=X(12),cy=Y(103.8),Lc=2*Math.PI*r,f=eo(prog(t,13.9,.3))*(1-prog(t,15.5,.3));
+  s+=`<g opacity="${f}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(10,8,4,.7)" stroke="rgba(241,207,122,.2)" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#F1CF7A" stroke-width="7" stroke-linecap="round" stroke-dasharray="${Lc}" stroke-dashoffset="${Lc*(1-k)}" transform="rotate(-90 ${cx} ${cy})" class="glow"/>${T(cx,cy+10,k>=1?'✓':'',1,30)}</g>`;}
+ if(t>=15.6&&t<16.6){const q=prog(t,15.6,1);s+=`<circle cx="${X(12)}" cy="${Y(102.8)}" r="${10+q*80}" fill="none" stroke="rgba(246,226,168,${1-q})" stroke-width="5"/>`;}
+ // retest ring
+ if(t>=17.0&&t<18.2){const q=prog(t,17.0,1.2);s+=`<circle cx="${X(13)}" cy="${Y(101.95)}" r="${10+q*80}" fill="none" stroke="rgba(246,226,168,${1-q})" stroke-width="5"/>`+T(X(13),Y(101.95)+70,'RETEST',1-q,24,'#F1CF7A');}
+ // stop line
+ if(t>=19.9){const k=eo(prog(t,20.0,.6)),y=Y(101.4);s+=`<line x1="${X(12)-30}" x2="${X(12)-30+k*260}" y1="${y}" y2="${y}" stroke="#C75B47" stroke-width="4" stroke-dasharray="12 8"/>`+T(X(12)-20,y+42,'STOP',k,26,'#E07A64','start',3);}
+ $('sv').innerHTML=s;
+ let o='';
+ if(t>=22.0&&t<24.1){const k=eo(prog(t,22.1,.6)),f=1-clamp(prog(t,23.8,.3));
+  o+=`<g opacity="${k*f}"><rect x="170" y="${980-40*k}" width="740" height="96" rx="48" fill="rgba(241,207,122,.18)" stroke="#F1CF7A" stroke-width="3" class="glow"/>${T(540,1040-40*k,'WAIT FOR THE CLOSE.',1,36,'#F6E2A8','middle',3)}<text x="540" y="${1150-40*k}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="30" fill="#bdb3a0">Breakouts can fake out. The close is your clue.</text></g>`;}
+ const ov=document.getElementById('ov')||(()=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='ov';e.setAttribute('width',1080);e.setAttribute('height',1920);e.style.position='absolute';e.style.left=0;e.style.top=0;document.body.insertBefore(e,$('cap'));return e})();ov.innerHTML=o;
+ const e=t>=24.2;const ke=eo(prog(t,24.2,.6));$('logo').style.opacity=e?ke:0;$('logo').style.transform=`translateY(${(1-ke)*30}px)`;$('lessonk').style.opacity=e?eo(prog(t,24.4,.5)):0;
+ const kb=back(clamp(prog(t,24.8,.6)));$('endbox').style.opacity=e?clamp(prog(t,24.8,.3)):0;$('endbox').style.transform=`translateX(-50%) scale(${.6+.4*kb})`;$('risk').style.opacity=e?clamp(prog(t,25.1,.5)):0;
+ $('floor').style.opacity=.7+.3*Math.sin(t*1.3);
+}
+render(0);
+</script></body></html>
