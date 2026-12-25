@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Muddy Paws Grooming","handle":"@muddypawsgrooming","icon":"✿","posts0":2,"followers0":"294","tiles":["✿","♥","●","★","✦","◆","☀","✧","◉","▲","☾","◇"]},
+ "beats":[
+  {"t":"stale","cap":"Open every day.<br><b>Posted never.</b>","dur":2.3},
+  {"t":"fill","cap":"We post <b>every day</b>.","dur":2.8},
+  {"t":"reel","cap":"Your work, <b>in reels</b>.","title":"Before and after: Biscuit","line":"Full groom in under an hour","dur":2.5},
+  {"t":"chart","cap":"Reach <b>keeps climbing</b>.","title":"Accounts reached","note":"Reels reach non-followers","dur":2.4},
+  {"t":"notifs","cap":"Locals <b>take notice</b>.","items":["❤ liked your reel","➕ started following you","↗ shared your reel"],"dur":2.3},
+  {"t":"dms","cap":"Then they <b>book in</b>.","dms":[{"n":"Amy","m":"Any space for a cockapoo Saturday?"},{"n":"Dan","m":"Do you do nail trims only?"},{"n":"Sian","m":"Biscuit looks amazing!"}],"dur":2.7},
+  {"t":"stat","cap":"New followers <b>gained</b>.","p":"+1,130","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"week","cap":"Any business.<br><b>Seen every day.</b>","title":"This week","dur":2.5},
+  {"t":"multi","cap":"You run it.<br><b>We fill the feed.</b>","dur":2.5}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
