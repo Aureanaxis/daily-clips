@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#030303;color:#F0EEE8}
+#light{position:absolute;inset:0;background:#F3EEE4}
+#lightgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(169,123,44,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(169,123,44,.10) 1.5px,transparent 1.5px);background-size:120px 120px}
+.cap{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:500;font-size:58px;letter-spacing:-.5px;color:#F2EFE8}
+.cap b{font-weight:700;color:#F1CF7A}
+#floor{position:absolute;left:-200px;right:-200px;top:1250px;height:900px;background:radial-gradient(ellipse at 50% 0%,rgba(214,170,80,.35),rgba(214,170,80,0) 55%)}
+#beam{position:absolute;left:290px;width:500px;top:0;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(240,200,110,.10),rgba(0,0,0,0) 60%)}
+#cam{position:absolute;inset:0;transform-origin:540px 960px}
+svg{position:absolute;left:0;top:0}
+.glow{filter:drop-shadow(0 0 10px rgba(246,210,120,.9)) drop-shadow(0 0 30px rgba(214,170,80,.6))}
+#dust{position:absolute;inset:0}
+.endbox{position:absolute;left:50%;top:1080px;transform:translateX(-50%);min-width:300px;padding:0 44px;white-space:nowrap;height:300px;border-radius:30px;border:2px solid rgba(241,207,122,.8);box-shadow:0 0 50px rgba(241,207,122,.45),inset 0 0 40px rgba(241,207,122,.25);background:rgba(20,15,6,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.endbox .ic{width:70px;height:56px;border:4px solid #F2EFE8;border-radius:12px;position:relative}
+.endbox .l1{font-size:34px;font-weight:500} .endbox .l2{font-size:46px;font-weight:800;color:#F1CF7A}
+#risk{position:absolute;left:120px;right:120px;top:1560px;text-align:center;font-size:24px;line-height:1.45;color:#6d675d}
+</style></head><body>
+<div id="beam"></div><div id="floor"></div>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div id="cam"><svg id="sv" width="1080" height="1920"></svg></div>
+<div id="cap" class="cap"></div>
+<img id="logo" src="logo_gold.png" style="position:absolute;width:300px;left:390px;top:560px;opacity:0">
+<div id="lessonk" style="position:absolute;left:0;right:0;top:930px;text-align:center;font-weight:700;font-size:32px;letter-spacing:6px;color:#D6B260;opacity:0">__KICK__</div>
+<div id="endbox" class="endbox" style="opacity:0"><div class="ic" id="eic"></div><div class="l1">__E1__</div><div class="l2">__E2__</div></div>
+<div id="risk" style="opacity:0">Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.</div>
+<div id="light"><div id="lightgrid"></div>
+ <img src="logo_gold.png" style="position:absolute;width:250px;left:415px;top:360px">
+ <div style="position:absolute;left:0;right:0;top:660px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#A97B2C">__KICK__</div>
+ <div style="position:absolute;left:60px;right:60px;top:730px;text-align:center;font-weight:800;font-size:104px;line-height:1.05;color:#16130E;letter-spacing:-2px">Why do<br><span style="color:#A97B2C">round numbers</span><br>matter?</div>
+ <div style="position:absolute;left:0;right:0;top:1110px;text-align:center;font-weight:600;font-size:40px;color:#7A6F5E">Big levels where orders pile up.</div>
+</div>
+<script src="common.js"></script><script>
+const LIGHT=__LIGHT__;
+const C=[[100,104,99,103.5],[103.5,108,103,107],[107,111,106,110.5],[110.5,115,110,114],[114,119,113.5,118.5],[118.5,123,118,122],[122,126.5,121,126],[126,129.2,125,128.5],[128.5,131.5,127,128],[128,130.8,126.5,127.2],[127.2,132.5,126.8,128.8],[128.8,129.4,124.5,125.2]];
+const X=i=>170+i*62, Y=p=>1420-(p-98)*18; const RN=130;
+const CAPS=[[1.5,3.2,'Price climbs <b>up</b>.'],[3.2,4.9,'Then it <b>stalls</b>.'],[4.9,6.6,'Right at a <b>round number</b>.'],[6.6,8.3,'Orders <b>pile up</b> here.'],[8.3,10.0,'Watch for a <b>rejection</b>.'],[10.0,11.7,'Wait for the <b>close</b>.'],[11.7,13.4,'Stop <b>above the wick</b>.'],[13.4,15.0,'A level. <b>Not a promise.</b>']];
+const rnd=(()=>{let s=5;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
+const P=[...Array(70)].map(()=>[rnd()*1080,rnd()*1920,0.6+rnd()*2.4,rnd()*6.28,0.2+rnd()*0.6]);
+function dust(t){const c=$('dust').getContext('2d');c.clearRect(0,0,1080,1920);P.forEach(p=>{const y=(p[1]-t*30*p[4])%1920;const yy=y<0?y+1920:y;const a=.25+.25*Math.sin(t*2+p[3]);c.fillStyle=`rgba(241,207,122,${a})`;c.beginPath();c.arc(p[0]+Math.sin(t*.5+p[3])*12,yy,p[2],0,7);c.fill();});}
+function pill(x,y,w,txt,k,col){return `<g opacity="${k}" transform="translate(${x} ${y}) scale(${.7+.3*k})"><rect x="${-w/2}" y="-26" width="${w}" height="52" rx="26" fill="rgba(20,15,6,.85)" stroke="${col}" stroke-width="2.5" class="glow"/><text y="9" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" letter-spacing="2" fill="${col}">${txt}</text></g>`;}
+function render(t){
+ dust(t);
+ const lo=LIGHT?1-eio(prog(t,1.35,.35)):0;$('light').style.opacity=lo;$('light').style.transform=`scale(${1+prog(t,1.35,.35)*.08})`;
+ const cp=CAPS.find(c=>t>=c[0]&&t<c[1]);const cap=$('cap');if(cp){cap.innerHTML=cp[2];const k=eo(prog(t,cp[0],.3)),o=prog(t,cp[1]-.18,.18);cap.style.opacity=k*(1-o);cap.style.transform=`translateY(${(1-k)*20}px)`;}else cap.style.opacity=0;
+ let sc=1,tx=0,ty=0;const keys=[[0,1,0,0],[3.2,1.06,0,0],[4.9,1.0,0,0],[8.3,1.0,0,0],[9.0,1.22,-150,-40],[11.7,1.22,-150,-40],[12.4,1.05,-40,0],[13.4,1,0,0]];
+ for(let i=0;i<keys.length-1;i++){const [a,s1,x1,y1]=keys[i],[b,s2,x2,y2]=keys[i+1];if(t>=a){const k=eio(clamp((t-a)/(b-a)));sc=s1+(s2-s1)*k;tx=x1+(x2-x1)*k;ty=y1+(y2-y1)*k;}}
+ const chartOn=clamp(prog(t,1.4,.4))*(1-clamp(prog(t,13.3,.4)));
+ $('cam').style.transform=`translate(${tx}px,${ty}px) scale(${sc+Math.sin(t*.7)*.008})`;$('cam').style.opacity=chartOn;
+ let s='';
+ s+=`<g opacity=".35">${[...Array(8)].map((_,i)=>`<line x1="80" x2="1000" y1="${720+i*90}" y2="${720+i*90}" stroke="rgba(241,207,122,.12)"/>`).join('')}</g>`;
+ // round number line
+ if(t>=4.9){const k=eio(prog(t,5.0,.8));const y=Y(RN);const pulse=.6+.4*Math.sin(t*4);
+  s+=`<rect x="80" y="${y-14}" width="${920*k}" height="28" fill="rgba(241,207,122,${.12+.1*pulse})"/>`;
+  s+=`<line x1="80" x2="${80+920*k}" y1="${y}" y2="${y}" stroke="#F1CF7A" stroke-width="4" class="glow"/>`;
+  const kl=eo(prog(t,5.6,.5));s+=`<text x="260" y="${y-28}" font-family="Inter" font-weight="800" font-size="28" letter-spacing="5" fill="#F1CF7A" opacity="${kl}">ROUND NUMBER · .00</text>`;}
+ // orders piling up
+ if(t>=6.7&&t<13.4){const f=1-clamp(prog(t,8.1,.3));const y=Y(RN);
+  [['SELL ORDERS',y-74,6.75,240],['TAKE PROFITS',y,7.15,250],['STOPS',y+74,7.55,150]].forEach(([tx2,yy,st,w])=>{const k=back(clamp(prog(t,st,.4)));if(t>=st)s+=pill(900,yy,w,tx2,clamp(k)*f,'#F1CF7A');});}
+ // candles
+ const shown=t<3.2?Math.floor(clamp((t-1.5)/1.6)*7.99)+1:(t<4.9?8+Math.floor(clamp((t-3.2)/1.4)*1.99)+1:(t<8.3?10:(t<10?11:12)));
+ C.slice(0,Math.min(shown,12)).forEach((c,i)=>{const live=(i===10&&t>=8.3&&t<10)||(i===11&&t>=10&&t<11.7);let cl=c[3],hi=c[1],lw=c[2];
+  if(live){if(i===10){const k=clamp((t-8.3)/1.4);cl=c[0]+(k<.55?(c[1]-c[0])*k/.55:(c[1]-c[0])+(c[3]-c[1])*(k-.55)/.45);hi=Math.max(c[0],c[0]+(c[1]-c[0])*Math.min(1,k/.55));lw=Math.min(c[0],cl,k>.9?c[2]:c[0]);}
+   else{const k=eo(clamp((t-10)/1.4));cl=c[0]+(c[3]-c[0])*k;lw=Math.min(c[0],c[0]+(c[2]-c[0])*k);hi=Math.max(c[0],c[1]);}}
+  const u=cl>=c[0];const col=u?'#F1CF7A':'#6f685c';const top=Y(Math.max(c[0],cl)),bot=Y(Math.min(c[0],cl));
+  s+=`<g ${u?'class="glow"':''}><line x1="${X(i)}" x2="${X(i)}" y1="${Y(hi)}" y2="${Y(lw)}" stroke="${col}" stroke-width="4"/><rect x="${X(i)-17}" y="${top}" width="34" height="${Math.max(4,bot-top)}" rx="5" fill="${col}"/></g>`;});
+ // rejection spark at the wick top
+ if(t>=9.1&&t<10.2){const k=prog(t,9.1,.9);s+=`<circle cx="${X(10)}" cy="${Y(132.5)}" r="${10+k*70}" fill="none" stroke="rgba(246,226,168,${1-k})" stroke-width="4"/>`;}
+ if(t>=9.3&&t<11.7){const k=eo(prog(t,9.3,.4))*(1-clamp(prog(t,11.4,.3)));s+=`<text x="${X(10)}" y="${Y(132.5)-30}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" letter-spacing="3" fill="#F1CF7A" opacity="${k}">REJECTED</text>`;}
+ // clock ring for the close
+ if(t>=10&&t<11.7){const k=clamp((t-10.1)/1.3);const r=58,cx=X(11)+130,cy=Y(121);const L=2*Math.PI*r;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(10,8,4,.7)" stroke="rgba(241,207,122,.2)" stroke-width="8"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#F1CF7A" stroke-width="8" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-k)}" transform="rotate(-90 ${cx} ${cy})" class="glow"/><text x="${cx}" y="${cy+12}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#F2EFE8">${k>=1?'✓':'M15'}</text>`;}
+ // stop line above the wick
+ if(t>=11.7){const k=eo(prog(t,11.8,.6));const y=Y(133.6);s+=`<line x1="${X(9)}" x2="${X(9)+k*330}" y1="${y}" y2="${y}" stroke="#C75B47" stroke-width="4" stroke-dasharray="12 8"/><text x="${X(9)+10}" y="${y-18}" font-family="Inter" font-weight="800" font-size="28" fill="#E07A64" opacity="${k}">STOP</text>`;}
+ $('sv').innerHTML=s;
+ let o='';
+ if(t>=13.4&&t<15.0){const k=eo(prog(t,13.5,.5));const f=1-clamp(prog(t,14.7,.3));o+=`<g opacity="${k*f}"><rect x="270" y="${1060-60*k}" width="540" height="80" rx="40" fill="rgba(241,207,122,.18)" class="glow"/><rect x="270" y="${1060-60*k}" width="540" height="80" rx="40" fill="none" stroke="#F1CF7A" stroke-width="3"/><text x="540" y="${1113-60*k}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" letter-spacing="4" fill="#F1CF7A">LEVEL TO WATCH</text></g>`;}
+ const ov=document.getElementById('ov')||(()=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='ov';e.setAttribute('width',1080);e.setAttribute('height',1920);e.style.position='absolute';e.style.left=0;e.style.top=0;document.body.insertBefore(e,$('cap'));return e})();ov.innerHTML=o;
+ const e=t>=15.0;const ke=eo(prog(t,15.0,.6));$('logo').style.opacity=e?ke:0;$('logo').style.transform=`translateY(${(1-ke)*30}px)`;$('lessonk').style.opacity=e?eo(prog(t,15.2,.5)):0;
+ const kb=back(clamp(prog(t,15.5,.6)));$('endbox').style.opacity=e?clamp(prog(t,15.5,.3)):0;$('endbox').style.transform=`translateX(-50%) scale(${.6+.4*kb})`;$('risk').style.opacity=e?clamp(prog(t,15.8,.5)):0;
+ $('floor').style.opacity=.7+.3*Math.sin(t*1.3);
+}
+render(0);
+</script></body></html>
