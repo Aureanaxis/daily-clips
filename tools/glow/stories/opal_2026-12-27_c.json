@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Clean formula.<br><span style='color:#7C5CFF'>Quiet feed.</span>","sub":"Daily reels for supplement brands."},
+ "business":{"name":"Fieldstone Nutrition","handle":"@fieldstonenutrition","icon":"◉","posts0":4,"followers0":"507","tiles":["◉","✦","●","★","◆","☀","✓","♥","▲","✧","⚑","◇"]},
+ "beats":[
+  {"t":"reel","cap":"One reel. <b>Then nothing.</b>","title":"New flavour drop","line":"Posted once. Never again.","dur":2.3},
+  {"t":"stale","cap":"Then the page <b>went quiet</b>.","dur":2.2},
+  {"t":"fill","cap":"Now we post <b>every day</b>.","dur":2.8},
+  {"t":"reel","cap":"Reels that <b>teach</b>.","title":"Creatine: myths vs facts","line":"What it actually does for training","dur":2.6},
+  {"t":"multi","cap":"On <b>every platform</b>.","dur":2.2},
+  {"t":"notifs","cap":"Gym-goers <b>follow</b>.","items":["➕ started following you","🔖 saved your reel","💬 commented on your reel"],"dur":2.3},
+  {"t":"stat","cap":"4.36M views in <b>60 days</b>.","p":"4.36M","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"dms","cap":"Then they <b>ask you</b>.","dms":[{"n":"Callum","m":"Is it third-party tested?"},{"n":"Mia","m":"Which one for after training?"},{"n":"Josh","m":"Loved the myths reel!"}],"dur":2.7},
+  {"t":"week","cap":"You make it.<br><b>We fill the feed.</b>","title":"This week","dur":2.5}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

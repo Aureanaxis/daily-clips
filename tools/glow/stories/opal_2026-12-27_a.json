@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING","light":{"title": "Built the app.<br><span style='color:#7C5CFF'>Nobody knows.</span>", "sub": "Daily reels for apps & software."},
+ "business":{"name": "Stride Run Club App", "handle": "@striderunapp", "icon": "➚", "posts0": 5, "followers0": "618", "tiles": ["➚", "★", "●", "✦", "◆", "☀", "✓", "◉", "▲", "♥", "✧", "⚑"]},
+ "beats":[
+  {"t": "stale", "cap": "Great app.<br><b>Empty feed.</b>", "dur": 2.3},
+  {"t": "stale", "cap": "Last post: <b>19 days ago</b>.", "dur": 2.0},
+  {"t": "fill", "cap": "So we post <b>every day</b>.", "dur": 2.8},
+  {"t": "reel", "cap": "One feature. <b>One reel.</b>", "title": "Your first 5K in 8 weeks", "line": "The plan that adjusts when you miss a run", "dur": 2.6},
+  {"t": "chart", "cap": "Reach <b>climbs</b>.", "title": "Accounts reached", "note": "Reels reach non-followers", "dur": 2.5},
+  {"t": "stat", "cap": "Views from <b>new people</b>.", "p": "97%", "sub": "Trading pages we run · Instagram Insights", "dur": 2.3},
+  {"t": "dms", "cap": "Runners <b>message you</b>.", "dms": [{"n": "Priya", "m": "Does it work with my watch?"}, {"n": "Tom", "m": "Just did my first 5K with it!"}, {"n": "Ellie", "m": "Is there a beginner plan?"}], "dur": 2.7},
+  {"t": "multi", "cap": "On <b>every platform</b>.", "dur": 2.2},
+  {"t": "week", "cap": "You build the app.<br><b>We fill the feed.</b>", "title": "This week", "dur": 2.5}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
