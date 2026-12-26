@@ -117,11 +117,42 @@ function chart(t,b){ // reach dashboard
  if(b.big){s+=`<text x="${PW/2}" y="880" text-anchor="middle" font-family="Inter" font-weight="900" font-size="88" fill="${A}" opacity="${clamp(prog(t,b.s+.9,.4))}" style="filter:drop-shadow(0 0 14px rgba(233,166,242,.8))">${esc(b.big)}</text>`;
   if(b.bigsub)s+=`<text x="${PW/2}" y="920" text-anchor="middle" font-family="Inter" font-weight="600" font-size="22" fill="${MUT}" opacity="${clamp(prog(t,b.s+1.1,.4))}">${esc(b.bigsub)}</text>`;}
  return s;}
+function site(t,b){ // a website being built: browser bar, hero, glowing button, sections sliding up as it scrolls
+ const k=prog(t,b.s,b.dur);const build=eo(clamp(k/0.45));const scroll=eio(clamp((k-.5)/.45))*260;
+ let s=`<rect x="0" y="0" width="${PW}" height="${PH}" fill="#f6f3fb"/>
+ <g transform="translate(0 ${-scroll})">`;
+ s+=`<rect x="0" y="96" width="${PW}" height="420" fill="${NAVY}" opacity="${build}"/>
+ <circle cx="${PW-80}" cy="200" r="${90*build}" fill="rgba(233,166,242,.35)"/><circle cx="90" cy="420" r="${70*build}" fill="rgba(124,92,255,.4)"/>`;
+ const words=String(b.title||BIZ.name).split(' ');const ls=[];let cur='';words.forEach(w=>{if((cur+' '+w).trim().length>13){ls.push(cur.trim());cur=w;}else cur+=' '+w;});ls.push(cur.trim());
+ ls.forEach((ln,i)=>{const a=eo(clamp((k-.05-i*.06)/.2));s+=`<text x="34" y="${210+i*54}" font-family="Inter" font-weight="900" font-size="46" fill="#fff" opacity="${a}">${esc(ln)}</text>`;});
+ const ba=eo(clamp((k-.25)/.2)),gl=.55+.45*Math.sin(t*5);
+ const bw=Math.max(170,String(b.button||'Book now').length*13+50);
+ s+=`<rect x="34" y="${230+ls.length*54}" width="${bw}" height="62" rx="31" fill="${A}" opacity="${ba}" style="filter:drop-shadow(0 0 ${8+10*gl}px rgba(233,166,242,.95))"/><text x="${34+bw/2}" y="${270+ls.length*54}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="${INK}" opacity="${ba}">${esc(b.button||'Book now')}</text>`;
+ for(let i=0;i<4;i++){const a=eo(clamp((k-.32-i*.07)/.2));const y=540+i*170;
+  s+=`<g opacity="${a}" transform="translate(0 ${(1-a)*40})"><rect x="24" y="${y}" width="${PW-48}" height="150" rx="22" fill="#fff" stroke="#e2dcef"/><rect x="44" y="${y+20}" width="110" height="110" rx="16" fill="${i%2?NAVY:'#e9e2f7'}"/>
+  <text x="99" y="${y+90}" text-anchor="middle" font-family="Inter" font-size="44" fill="${i%2?A:V}">${BIZ.tiles[i%BIZ.tiles.length]}</text><rect x="176" y="${y+38}" width="200" height="18" rx="9" fill="#cfc7e2"/><rect x="176" y="${y+72}" width="150" height="14" rx="7" fill="#e2dcef"/><rect x="176" y="${y+98}" width="170" height="14" rx="7" fill="#e2dcef"/></g>`;}
+ s+='</g>'+`<rect x="0" y="0" width="${PW}" height="96" fill="#ece6f6"/>
+ <rect x="24" y="50" width="${PW-48}" height="36" rx="18" fill="#fff" stroke="#d8d0ea"/><text x="${PW/2}" y="74" font-weight="600" text-anchor="middle" font-family="Inter" font-size="17" fill="#6b6f86">${esc(b.url||BIZ.handle.replace('@','')+'.com')}</text>`;
+ if(k>.82){const a=eo(clamp((k-.82)/.12));s+=`<g opacity="${a}"><rect x="60" y="${PH-150}" width="${PW-120}" height="76" rx="38" fill="rgba(15,20,48,.95)" stroke="#50dca0" stroke-width="2"/><text x="${PW/2}" y="${PH-103}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="22" fill="#50dca0">✓ ${esc(b.toast||'New enquiry received')}</text></g>`;}
+ return s;}
+function app(t,b){ // an app: header, cards popping in, tab bar, a glowing action and a toast
+ const k=prog(t,b.s,b.dur);let s=`<rect x="0" y="0" width="${PW}" height="${PH}" fill="#0d0b16"/>
+ <text x="30" y="110" font-family="Inter" font-weight="800" font-size="32" fill="#fff">${esc(b.title||'Hi, Sophie 👋')}</text><text x="30" y="148" font-family="Inter" font-size="21" fill="${MUT}">${esc(b.sub2||BIZ.name)}</text>`;
+ const cards=b.cards||['Your next session','Progress this week','Rewards'];
+ cards.forEach((c,i)=>{const a=back(clamp((k-.08-i*.12)/.3));if(a<=0)return;const y=190+i*170;
+  s+=`<g opacity="${clamp(a)}" transform="translate(${PW/2} ${y+70}) scale(${.85+.15*a}) translate(${-PW/2} ${-(y+70)})"><rect x="24" y="${y}" width="${PW-48}" height="148" rx="26" fill="${i===0?'url(#rim)':'#1a1726'}" opacity="${i===0?.9:1}"/>
+  <text x="50" y="${y+52}" font-family="Inter" font-weight="800" font-size="25" fill="${i===0?INK:'#fff'}">${esc(c)}</text>`;
+  if(i===1){for(let j=0;j<7;j++){const h=20+((j*37)%60)*clamp((k-.3)/.4);s+=`<rect x="${52+j*50}" y="${y+130-h}" width="30" height="${h}" rx="6" fill="${A}"/>`;}}
+  else s+=`<rect x="50" y="${y+80}" width="${(PW-148)*(i===0?.8:.5)}" height="16" rx="8" fill="${i===0?'rgba(15,20,48,.35)':'#2c2840'}"/>`;
+  s+='</g>';});
+ s+=`<rect x="0" y="${PH-96}" width="${PW}" height="96" fill="#14111f"/>`;['⌂','◎','✚','♥','☺'].forEach((ic,i)=>{s+=`<text x="${46+i*92}" y="${PH-38}" text-anchor="middle" font-family="Inter" font-size="34" fill="${i===2?A:'#8f8a9c'}" ${i===2?`style="filter:drop-shadow(0 0 ${6+8*Math.sin(t*5)}px ${A})"`:''}>${ic}</text>`;});
+ if(k>.7){const a=eo(clamp((k-.7)/.15));s+=`<g opacity="${a}" transform="translate(0 ${(1-a)*40})"><rect x="30" y="${PH-190}" width="${PW-60}" height="74" rx="24" fill="rgba(30,26,44,.97)" stroke="#50dca0" stroke-width="2"/><text x="${PW/2}" y="${PH-144}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="22" fill="#fff">${esc(b.toast||'✓ Booking confirmed')}</text></g>`;}
+ return s;}
 function screenFor(t){const b=beatAt(t)||BEATS[BEATS.length-1];
  // the most recent "screen" beat decides what the phone shows
- let cur=null;for(const x of BEATS){if(x.s<=t&&['stale','fill','reel','dms','week','chart'].includes(x.t))cur=x;}
+ let cur=null;for(const x of BEATS){if(x.s<=t&&['stale','fill','reel','dms','week','chart','site','app'].includes(x.t))cur=x;}
  if(!cur)cur=BEATS[0];
- let s='';if(cur.t==='reel')s=reel(t,cur);else if(cur.t==='dms')s=inbox(t,cur);else if(cur.t==='week')s=week(t,cur);else if(cur.t==='chart')s=chart(t,cur);else s=profile(t);
+ let s='';if(cur.t==='site')s=site(t,cur);else if(cur.t==='app')s=app(t,cur);else if(cur.t==='reel')s=reel(t,cur);else if(cur.t==='dms')s=inbox(t,cur);else if(cur.t==='week')s=week(t,cur);else if(cur.t==='chart')s=chart(t,cur);else s=profile(t);
  if(b&&b.t==='notifs')s+=notifs(t,b);
  return s;}
 function render(t){

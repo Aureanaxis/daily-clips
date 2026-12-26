@@ -31,6 +31,8 @@ STORY (Opal "interactive" reels – one glowing phone that evolves beat by beat,
              {"t":"week","cap":"Every day. <b>Done for you.</b>","title":"This week"},  Mon–Sun calendar ticks
              {"t":"chart","cap":"Reach <b>grows</b>.","title":"Accounts reached","big":"97%","bigsub":"non-followers"},  line chart draws up
              {"t":"multi","cap":"On <b>every platform</b>."},                       pulls back: Instagram + TikTok + Facebook phones
+             {"t":"site","cap":"A website that <b>sells</b>.","title":"…","button":"Book now","url":"…","toast":"New enquiry received"},  website builds up + scrolls, glowing button
+             {"t":"app","cap":"Your own <b>app</b>.","title":"Hi, Sophie 👋","cards":["…","…","…"],"toast":"✓ Booking confirmed"},  app screen: cards pop in, chart, tab bar, toast
              {"t":"stat","cap":"…","p":"4.36M","sub":"Trading pages we run · Instagram Insights"} ],   big glowing number
    "end":{"l1":"DM","l2":"“OPAL”"}}
   ElevenLabs (preferred for the Opal ads, voice "Gee Louise" NPC1Rk3VsPo28KCMJFLI): put "vo" on EVERY beat, generate the

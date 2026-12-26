@@ -1,0 +1,11 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Iron & Oak Fitness","handle":"@ironoakfit","icon":"⚡","posts0":3,"followers0":"1,540","tiles":["⚡","♥","★","◆","●","✦","▲","☀","✧","◉","✚","⚑"]},
+ "beats":[
+  {"t":"stale","cap":"Your page went <b>quiet</b>.","dur":2.1},
+  {"t":"site","cap":"And your website looks <b>dated</b>?","title":"Train harder. Feel better.","button":"Book a free session","url":"ironoakfit.co.uk","toast":"New booking request","dur":3.4},
+  {"t":"app","cap":"We build <b>apps</b> too.","title":"Hi, Sophie 👋","sub2":"Iron & Oak Fitness","cards":["Your next class · 6pm","This week","Rewards: 3 visits left"],"toast":"✓ Class booked","dur":3.2},
+  {"t":"fill","cap":"Then we post <b>every day</b>.","dur":2.6},
+  {"t":"dms","cap":"Views turn into <b>members</b>.","dms":[{"n":"Amy","m":"Is the 6pm class full?"},{"n":"Ben","m":"Do you do PT sessions?"},{"n":"Zara","m":"Booked on your app!"}],"dur":2.5},
+  {"t":"multi","cap":"Web. App. <b>Every platform.</b>","dur":2.2},
+  {"t":"stale","cap":"You train them. <b>We build the rest.</b>","dur":2.2}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
