@@ -21,3 +21,9 @@ Opal now offers: social media management (daily reels, clipping pages, story seq
   "Need a website that actually brings in customers? We build those too.").
 - Captions name it plainly: "We build websites and apps too" / "Website, app and socials, all done for you". No prices.
 - Hashtags for these: #webdesign #appdesign #websitedesign #smallbusiness + one audience tag.
+
+### Web & app design – applies to EVERY Opal task (daily reels, trial reels, weekly ad) – Jakub, 26 Dec 2026
+- Daily reels: at least 1 of the 3 each day is about website or app design (alternate web / app day by day), using the "site" and "app" beats (see tools/glow/stories/example_story_webapp.json, opal_2026-12-27_b.json). The other reels can still drop a "We build websites and apps too" beat in.
+- Trial reels: 1 of each day's trial reels is about websites or apps for that audience (e.g. "Great food. No website.", "Your booking page is losing customers", "Why your business needs an app"). Promo scenes are fine – the headline/caption must be about web or app design.
+- Weekly ad: one beat mentions websites and apps.
+- Captions include "We build websites and apps too" (or similar) on these reels and #webdesign / #appdesign. Never prices, packages or timelines. Never invent client results or say we built a real named company's site.

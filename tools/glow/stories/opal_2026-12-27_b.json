@@ -1,12 +1,98 @@
-{"kicker":"OPAL MARKETING",
- "business":{"name":"Hartley Roofing","handle":"@hartleyroofing","icon":"⌂","posts0":3,"followers0":"352","tiles":["⌂","▲","●","★","◆","☀","✓","◉","✦","☂","◇","⚒"]},
- "beats":[
-  {"t":"stale","cap":"Solid roofs.<br><b>Stale page.</b>","dur":2.3},
-  {"t":"fill","cap":"We post <b>every day</b>.","dur":2.8},
-  {"t":"notifs","cap":"Neighbours <b>notice</b>.","items":["❤ liked your reel","➕ started following you","↗ shared your reel"],"dur":2.3},
-  {"t":"reel","cap":"Every job, <b>a reel</b>.","title":"Storm damage: fixed in a day","line":"What we check after high winds","dur":2.6},
-  {"t":"week","cap":"Every day. <b>Done for you.</b>","title":"This week","dur":2.4},
-  {"t":"dms","cap":"Homeowners <b>get in touch</b>.","dms":[{"n":"Karen","m":"Can you look at a leak this week?"},{"n":"Rob","m":"Do you do flat roofs too?"},{"n":"Jas","m":"Saw your storm reel, we're local!"}],"dur":2.7},
-  {"t":"stat","cap":"New followers <b>gained</b>.","p":"+1,130","sub":"Trading pages we run · Instagram Insights","dur":2.4},
-  {"t":"multi","cap":"You fix roofs.<br><b>We fill the feed.</b>","dur":2.5}
- ],"end":{"l1":"DM","l2":"“OPAL”"}}
+{
+ "kicker": "OPAL MARKETING",
+ "business": {
+  "name": "Hartley Roofing",
+  "handle": "@hartleyroofing",
+  "icon": "⌂",
+  "posts0": 3,
+  "followers0": "352",
+  "tiles": [
+   "⌂",
+   "▲",
+   "●",
+   "★",
+   "◆",
+   "☀",
+   "✓",
+   "◉",
+   "✦",
+   "☂",
+   "◇",
+   "⚒"
+  ]
+ },
+ "beats": [
+  {
+   "t": "stale",
+   "cap": "Solid roofs.<br><b>No website.</b>",
+   "dur": 2.3
+  },
+  {
+   "t": "site",
+   "cap": "We build your <b>website</b>.",
+   "title": "Roof repairs you can trust",
+   "button": "Get a free quote",
+   "url": "hartleyroofing.co.uk",
+   "toast": "New quote request",
+   "dur": 3.6
+  },
+  {
+   "t": "fill",
+   "cap": "Then we post <b>every day</b>.",
+   "dur": 2.6
+  },
+  {
+   "t": "reel",
+   "cap": "Every job, <b>a reel</b>.",
+   "title": "Storm damage: fixed in a day",
+   "line": "What we check after high winds",
+   "dur": 2.5
+  },
+  {
+   "t": "multi",
+   "cap": "Seen on <b>every platform</b>.",
+   "dur": 2.3
+  },
+  {
+   "t": "dms",
+   "cap": "Homeowners <b>get in touch</b>.",
+   "dms": [
+    {
+     "n": "Karen",
+     "m": "Filled in your quote form!"
+    },
+    {
+     "n": "Rob",
+     "m": "Do you do flat roofs too?"
+    },
+    {
+     "n": "Jas",
+     "m": "Found your site, we're local"
+    }
+   ],
+   "dur": 2.7
+  },
+  {
+   "t": "app",
+   "cap": "Want an <b>app</b>? We build those too.",
+   "title": "Hi, Karen 👋",
+   "sub2": "Hartley Roofing",
+   "cards": [
+    "Your quote · ready",
+    "Job booked · Tue 9am",
+    "Photos from your roof"
+   ],
+   "toast": "✓ Job booked",
+   "dur": 3.3
+  },
+  {
+   "t": "stale",
+   "cap": "You fix roofs.<br><b>We build the rest.</b>",
+   "dur": 2.4
+  }
+ ],
+ "end": {
+  "l1": "DM",
+  "l2": "“OPAL”"
+ }
+}
