@@ -1,0 +1,14 @@
+{"palette":"gold","logo":"logo_gold.png","logoW":300,"kicker":"AUREAN AXIS",
+ "scenes":[
+  {"cap":"New strategy <b>every week</b>?","obj":"orb"},
+  {"cap":"One bad trade. <b>Switch again.</b>","obj":"chat"},
+  {"cap":"Ten strategies. <b>Zero mastery.</b>","obj":"grid"},
+  {"cap":"Every plan has <b>losing trades</b>.","obj":"chart"},
+  {"cap":"Pick <b>one setup</b>.","obj":"target"},
+  {"cap":"Test it on <b>demo</b>.","obj":"laptop"},
+  {"cap":"Journal <b>every trade</b>.","obj":"calendar"},
+  {"cap":"Give it <b>time</b>.","obj":"clock"},
+  {"cap":"Master <b>one thing</b>.","obj":"coin","p":"1"}
+ ],
+ "end":{"icon":"chat","l1":"Comment","l2":"“GOLD”"},
+ "risk":"Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice."}
