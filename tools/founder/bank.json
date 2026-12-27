@@ -1526,6 +1526,89 @@
     ],
     "pill": "COMMENT \"GOLD\""
    }
+  },
+  {
+   "id": "aa12",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "MEET THE FOUNDER",
+     "lines": [
+      [
+       "NIGHT SHIFTS",
+       0
+      ],
+      [
+       "TAUGHT ME",
+       0
+      ],
+      [
+       "DISCIPLINE.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "weld",
+     "kicker": "THE SAME HABITS",
+     "lines": [
+      [
+       "I TOOK TO",
+       0
+      ],
+      [
+       "THE CHARTS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "city",
+     "kicker": "4 YEARS IN",
+     "lines": [
+      [
+       "PATIENCE",
+       0
+      ],
+      [
+       "WON.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "city",
+     "kicker": "THE PURPOSE",
+     "lines": [
+      [
+       "IMPROVING",
+       0
+      ],
+      [
+       "OTHER PEOPLE'S",
+       0
+      ],
+      [
+       "LIVES.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "LEARN IT WITH",
+      0
+     ],
+     [
+      "US, LIVE.",
+      1
+     ]
+    ],
+    "pill": "COMMENT \"GOLD\""
+   }
   }
  ]
 }
