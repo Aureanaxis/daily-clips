@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Great clinic.<br><span style='color:#7C5CFF'>Clunky bookings.</span>","sub":"Apps and daily reels for clinics."},
+ "business":{"name":"Brightwell Dental","handle":"@brightwelldental","icon":"✦","posts0":3,"followers0":"628","tiles":["✦","♥","✚","●","★","◆","☀","✧","◉","✓","▲","◇"]},
+ "beats":[
+  {"t":"dms","cap":"Patients <b>can't get through</b>.","dms":[{"n":"Hannah","m":"Anything free on Thursday?"},{"n":"Leo","m":"Tried calling, no answer"},{"n":"Grace","m":"Can I book online?"}],"dur":2.6},
+  {"t":"app","cap":"So we build your <b>app</b>.","title":"Hi, Hannah 👋","sub2":"Brightwell Dental","cards":["Next check-up · Thursday","Hygienist slots this week","Reminder: your 6-month visit"],"toast":"✓ Appointment booked","dur":2.8},
+  {"t":"stale","cap":"And your page went <b>quiet</b>?","dur":2.1},
+  {"t":"fill","cap":"Then we post <b>every day</b>.","dur":2.7},
+  {"t":"reel","cap":"Reels patients <b>trust</b>.","title":"Scale & polish, explained","line":"No drills. No surprises.","dur":2.5},
+  {"t":"notifs","cap":"Patients <b>notice</b>.","items":["❤ liked your reel","📅 booked in your app","➕ started following you"],"dur":2.3},
+  {"t":"multi","cap":"Web. App. <b>Every platform.</b>","dur":2.2},
+  {"t":"stat","cap":"+1,130 <b>followers</b>.","p":"+1,130","sub":"Trading pages we run · Instagram Insights","dur":2.3},
+  {"t":"week","cap":"You treat them.<br><b>We build the rest.</b>","title":"This week","dur":2.5}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
