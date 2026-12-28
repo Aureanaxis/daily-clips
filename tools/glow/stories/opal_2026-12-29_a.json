@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Show home ready.<br><span style='color:#7C5CFF'>Feed still empty.</span>","sub":"Daily reels for property developers."},
+ "business":{"name":"Millbrook Homes","handle":"@millbrookhomes","icon":"⌂","posts0":3,"followers0":"508","tiles":["⌂","◆","★","●","✦","☀","▲","✓","◇","◉","✧","⚑"]},
+ "beats":[
+  {"t":"reel","cap":"Buyers scroll <b>before they visit</b>.","title":"Inside our new show home","line":"Three beds, south garden","dur":2.6},
+  {"t":"stale","cap":"Your page went <b>quiet</b>.","dur":2.2},
+  {"t":"fill","cap":"We post <b>every day</b>.","dur":2.7},
+  {"t":"week","cap":"Every plot. <b>Every week.</b>","title":"This week","dur":2.3},
+  {"t":"stat","cap":"4.36M views in <b>60 days</b>.","p":"4.36M","sub":"Trading pages we run · Instagram Insights","dur":2.5},
+  {"t":"dms","cap":"Views turn into <b>viewings</b>.","dms":[{"n":"Priya","m":"Can we book a viewing Saturday?"},{"n":"Tom","m":"Is plot 12 still available?"},{"n":"Leah","m":"Loved the garden tour reel!"}],"dur":2.7},
+  {"t":"notifs","cap":"Buyers <b>share it</b>.","items":["📤 shared your reel","➕ started following you","❤ liked your reel"],"dur":2.3},
+  {"t":"multi","cap":"You build homes.<br><b>We fill the feed.</b>","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Wick & Willow","handle":"@wickandwillow","icon":"✧","posts0":4,"followers0":"624","tiles":["✧","♥","☀","✦","●","◆","★","◇","✓","◉","▲","❀"]},
+ "beats":[
+  {"t":"dms","cap":"Customers <b>can't check out</b>.","dms":[{"n":"Amy","m":"Your shop link isn't working?"},{"n":"Dan","m":"Where do I order the gift set?"},{"n":"Hollie","m":"Page took ages to load"}],"dur":2.7},
+  {"t":"stale","cap":"Lovely candles.<br><b>Slow website.</b>","dur":2.3},
+  {"t":"site","cap":"We build your <b>website</b>.","title":"Hand-poured soy candles","button":"Shop the collection","url":"wickandwillow.co.uk","toast":"New order received","dur":3.6},
+  {"t":"fill","cap":"Then we post <b>every day</b>.","dur":2.6},
+  {"t":"reel","cap":"Every scent, <b>a reel</b>.","title":"Pouring the winter batch","line":"Fig, cedar and smoke","dur":2.5},
+  {"t":"notifs","cap":"Shoppers <b>notice</b>.","items":["🛒 new order","❤ liked your reel","📤 shared your reel"],"dur":2.3},
+  {"t":"stat","cap":"97% from <b>non-followers</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"multi","cap":"You make the candles.<br><b>We build the rest.</b>","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
