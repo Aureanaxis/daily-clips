@@ -1,0 +1,16 @@
+{"palette":"gold","logo":"logo_gold.png","logoW":300,"kicker":"AUREAN AXIS",
+ "light":{"title":"Charts look like<br><span style='color:#A97B2C'>noise?</span>","sub":"Start from the basics."},
+ "scenes":[
+  {"cap":"Charts look like <b>noise</b>?","obj":"orb"},
+  {"cap":"Too many <b>opinions</b>.","obj":"chat"},
+  {"cap":"Start from the <b>basics</b>.","obj":"bulb"},
+  {"cap":"Daily gold zones, <b>explained</b>.","obj":"chart"},
+  {"cap":"Live on Zoom. <b>Every day.</b>","obj":"laptop"},
+  {"cap":"Your own <b>1-to-1 mentor</b>.","obj":"users"},
+  {"cap":"Weekly <b>mindset</b> calls.","obj":"calendar"},
+  {"cap":"The course, <b>in the app</b>.","obj":"phone"},
+  {"cap":"Your account. <b>Your control.</b>","obj":"lock"},
+  {"cap":"Education first. <b>Not signals.</b>","obj":"coin","p":"1st"}
+ ],
+ "end":{"icon":"chat","l1":"Comment","l2":"“GOLD”"},
+ "risk":"Trading forex and CFDs is high risk. Only risk what you can afford to lose. Past results are not a guarantee of future results. Not financial advice."}

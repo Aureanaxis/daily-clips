@@ -1,0 +1,15 @@
+{"palette":"gold","logo":"logo_gold.png","logoW":300,"kicker":"GOLD 101 · LESSON 46",
+ "scenes":[
+  {"cap":"Same mistake, <b>again</b>?","obj":"orb"},
+  {"cap":"Can't fix what you <b>don't track</b>.","obj":"grid"},
+  {"cap":"Keep a trading <b>journal</b>.","obj":"calendar"},
+  {"cap":"Write the <b>plan</b> first.","obj":"text","p":"PLAN"},
+  {"cap":"Entry. Stop. <b>Target.</b>","obj":"target"},
+  {"cap":"Screenshot the <b>chart</b>.","obj":"chart"},
+  {"cap":"How did you <b>feel</b>?","obj":"bulb"},
+  {"cap":"Review it <b>every week</b>.","obj":"clock"},
+  {"cap":"Patterns <b>show up</b>.","obj":"grid"},
+  {"cap":"Fix <b>one thing</b> at a time.","obj":"coin","p":"1"}
+ ],
+ "end":{"icon":"chat","l1":"Comment","l2":"“GOLD”"},
+ "risk":"Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice."}
