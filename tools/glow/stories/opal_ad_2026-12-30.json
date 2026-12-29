@@ -1,0 +1,556 @@
+{
+ "kicker": "OPAL MARKETING",
+ "business": {
+  "name": "Northline Strength",
+  "handle": "@northlinestrength",
+  "icon": "⚡",
+  "posts0": 3,
+  "followers0": "860",
+  "tiles": [
+   "⚡",
+   "♥",
+   "★",
+   "◆",
+   "●",
+   "✦",
+   "▲",
+   "☀",
+   "✧",
+   "◉",
+   "✚",
+   "⚑"
+  ]
+ },
+ "beats": [
+  {
+   "t": "chart",
+   "cap": "January's coming.<br><b>Is your page ready?</b>",
+   "title": "People looking for a gym",
+   "big": "JAN",
+   "bigsub": "new year rush",
+   "vo": "January's coming. Is your gym's page ready?"
+  },
+  {
+   "t": "stale",
+   "cap": "Right now it looks <b>quiet</b>.",
+   "vo": "Right now, your page looks quiet."
+  },
+  {
+   "t": "fill",
+   "cap": "We post <b>every day</b>.",
+   "vo": "We post for you, every single day."
+  },
+  {
+   "t": "reel",
+   "cap": "Every class, <b>a reel</b>.",
+   "title": "6am HIIT. No excuses.",
+   "line": "New faces welcome",
+   "vo": "Every class and personal best becomes a reel."
+  },
+  {
+   "t": "dms",
+   "cap": "Views turn into <b>members</b>.",
+   "dms": [
+    {
+     "n": "Amy",
+     "m": "Can I try a class this week?"
+    },
+    {
+     "n": "Ben",
+     "m": "Do you do PT sessions?"
+    },
+    {
+     "n": "Zara",
+     "m": "Just joined, see you Monday!"
+    }
+   ],
+   "vo": "Then views turn into new members."
+  },
+  {
+   "t": "site",
+   "cap": "Website or app?<br><b>We build those too.</b>",
+   "title": "Stronger this year",
+   "button": "Book a class",
+   "url": "northlinestrength.co.uk",
+   "toast": "New booking request",
+   "vo": "Need a website or app? We build those too."
+  },
+  {
+   "t": "stat",
+   "cap": "97% from <b>non-followers</b>.",
+   "p": "97%",
+   "sub": "Trading pages we run · Instagram Insights",
+   "vo": "On pages we run, ninety seven percent of views are new people."
+  },
+  {
+   "t": "multi",
+   "cap": "On <b>every platform</b>.",
+   "vo": "Instagram, TikTok and Facebook, all covered."
+  },
+  {
+   "t": "week",
+   "cap": "You run the gym.<br><b>We fill the feed.</b>",
+   "title": "This week",
+   "vo": "You run the gym. We fill the feed."
+  },
+  {
+   "t": "notifs",
+   "cap": "Opal Marketing.<br>DM us <b>“OPAL”</b>.",
+   "items": [
+    "💬 New message: “OPAL”"
+   ],
+   "vo": "Opal Marketing. DM us Opal."
+  }
+ ],
+ "end": {
+  "l1": "DM",
+  "l2": "“OPAL”"
+ },
+ "vo_file": "/home/claude/repo/tools/glow/vo_2026-12-30.mp3",
+ "vo_words": [
+  {
+   "text": "January's",
+   "type": "word",
+   "start": 0,
+   "end": 0.56
+  },
+  {
+   "text": "coming.",
+   "type": "word",
+   "start": 0.76,
+   "end": 1.04
+  },
+  {
+   "text": "Is",
+   "type": "word",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "text": "your",
+   "type": "word",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "text": "gym's",
+   "type": "word",
+   "start": 1.68,
+   "end": 1.92
+  },
+  {
+   "text": "page",
+   "type": "word",
+   "start": 2,
+   "end": 2.24
+  },
+  {
+   "text": "ready?",
+   "type": "word",
+   "start": 2.4,
+   "end": 2.64
+  },
+  {
+   "text": "Right",
+   "type": "word",
+   "start": 3.12,
+   "end": 3.36
+  },
+  {
+   "text": "now,",
+   "type": "word",
+   "start": 3.44,
+   "end": 3.84
+  },
+  {
+   "text": "your",
+   "type": "word",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "text": "page",
+   "type": "word",
+   "start": 4.08,
+   "end": 4.32
+  },
+  {
+   "text": "looks",
+   "type": "word",
+   "start": 4.44,
+   "end": 4.56
+  },
+  {
+   "text": "quiet.",
+   "type": "word",
+   "start": 4.64,
+   "end": 5.2
+  },
+  {
+   "text": "We",
+   "type": "word",
+   "start": 5.6,
+   "end": 5.76
+  },
+  {
+   "text": "post",
+   "type": "word",
+   "start": 5.88,
+   "end": 6
+  },
+  {
+   "text": "for",
+   "type": "word",
+   "start": 6.08,
+   "end": 6.24
+  },
+  {
+   "text": "you,",
+   "type": "word",
+   "start": 6.32,
+   "end": 6.72
+  },
+  {
+   "text": "every",
+   "type": "word",
+   "start": 6.8,
+   "end": 7.12
+  },
+  {
+   "text": "single",
+   "type": "word",
+   "start": 7.28,
+   "end": 7.6
+  },
+  {
+   "text": "day.",
+   "type": "word",
+   "start": 7.68,
+   "end": 8
+  },
+  {
+   "text": "Every",
+   "type": "word",
+   "start": 8.48,
+   "end": 8.72
+  },
+  {
+   "text": "class",
+   "type": "word",
+   "start": 8.8,
+   "end": 9.12
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 9.2,
+   "end": 9.28
+  },
+  {
+   "text": "personal",
+   "type": "word",
+   "start": 9.36,
+   "end": 9.76
+  },
+  {
+   "text": "best",
+   "type": "word",
+   "start": 9.84,
+   "end": 10.08
+  },
+  {
+   "text": "becomes",
+   "type": "word",
+   "start": 10.16,
+   "end": 10.48
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 10.52,
+   "end": 10.56
+  },
+  {
+   "text": "reel.",
+   "type": "word",
+   "start": 10.64,
+   "end": 11.04
+  },
+  {
+   "text": "Then",
+   "type": "word",
+   "start": 11.44,
+   "end": 11.6
+  },
+  {
+   "text": "views",
+   "type": "word",
+   "start": 11.68,
+   "end": 12.08
+  },
+  {
+   "text": "turn",
+   "type": "word",
+   "start": 12.16,
+   "end": 12.32
+  },
+  {
+   "text": "into",
+   "type": "word",
+   "start": 12.44,
+   "end": 12.56
+  },
+  {
+   "text": "new",
+   "type": "word",
+   "start": 12.64,
+   "end": 12.72
+  },
+  {
+   "text": "members.",
+   "type": "word",
+   "start": 12.8,
+   "end": 13.36
+  },
+  {
+   "text": "Need",
+   "type": "word",
+   "start": 13.84,
+   "end": 13.92
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 14,
+   "end": 14.04
+  },
+  {
+   "text": "website",
+   "type": "word",
+   "start": 14.08,
+   "end": 14.48
+  },
+  {
+   "text": "or",
+   "type": "word",
+   "start": 14.56,
+   "end": 14.64
+  },
+  {
+   "text": "app?",
+   "type": "word",
+   "start": 14.8,
+   "end": 15.04
+  },
+  {
+   "text": "We",
+   "type": "word",
+   "start": 15.28,
+   "end": 15.36
+  },
+  {
+   "text": "build",
+   "type": "word",
+   "start": 15.44,
+   "end": 15.6
+  },
+  {
+   "text": "those",
+   "type": "word",
+   "start": 15.72,
+   "end": 15.84
+  },
+  {
+   "text": "too.",
+   "type": "word",
+   "start": 15.92,
+   "end": 16.24
+  },
+  {
+   "text": "On",
+   "type": "word",
+   "start": 16.72,
+   "end": 16.88
+  },
+  {
+   "text": "pages",
+   "type": "word",
+   "start": 16.96,
+   "end": 17.28
+  },
+  {
+   "text": "we",
+   "type": "word",
+   "start": 17.36,
+   "end": 17.44
+  },
+  {
+   "text": "run,",
+   "type": "word",
+   "start": 17.52,
+   "end": 18
+  },
+  {
+   "text": "ninety",
+   "type": "word",
+   "start": 18.08,
+   "end": 18.4
+  },
+  {
+   "text": "seven",
+   "type": "word",
+   "start": 18.56,
+   "end": 18.8
+  },
+  {
+   "text": "percent",
+   "type": "word",
+   "start": 18.88,
+   "end": 19.2
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 19.28,
+   "end": 19.36
+  },
+  {
+   "text": "views",
+   "type": "word",
+   "start": 19.52,
+   "end": 19.68
+  },
+  {
+   "text": "are",
+   "type": "word",
+   "start": 19.76,
+   "end": 19.92
+  },
+  {
+   "text": "new",
+   "type": "word",
+   "start": 20,
+   "end": 20.16
+  },
+  {
+   "text": "people.",
+   "type": "word",
+   "start": 20.24,
+   "end": 20.72
+  },
+  {
+   "text": "Instagram,",
+   "type": "word",
+   "start": 21.2,
+   "end": 21.84
+  },
+  {
+   "text": "TikTok",
+   "type": "word",
+   "start": 21.92,
+   "end": 22.32
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 22.4,
+   "end": 22.56
+  },
+  {
+   "text": "Facebook,",
+   "type": "word",
+   "start": 22.64,
+   "end": 23.36
+  },
+  {
+   "text": "all",
+   "type": "word",
+   "start": 23.44,
+   "end": 23.52
+  },
+  {
+   "text": "covered.",
+   "type": "word",
+   "start": 23.6,
+   "end": 24.08
+  },
+  {
+   "text": "You",
+   "type": "word",
+   "start": 24.56,
+   "end": 24.64
+  },
+  {
+   "text": "run",
+   "type": "word",
+   "start": 24.72,
+   "end": 24.8
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 24.88,
+   "end": 24.92
+  },
+  {
+   "text": "gym.",
+   "type": "word",
+   "start": 24.96,
+   "end": 25.48
+  },
+  {
+   "text": "We",
+   "type": "word",
+   "start": 25.68,
+   "end": 25.76
+  },
+  {
+   "text": "fill",
+   "type": "word",
+   "start": 25.84,
+   "end": 26
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 26.08,
+   "end": 26.16
+  },
+  {
+   "text": "feed.",
+   "type": "word",
+   "start": 26.24,
+   "end": 26.56
+  },
+  {
+   "text": "Opal",
+   "type": "word",
+   "start": 27.04,
+   "end": 27.36
+  },
+  {
+   "text": "Marketing.",
+   "type": "word",
+   "start": 27.64,
+   "end": 28.12
+  },
+  {
+   "text": "DM",
+   "type": "word",
+   "start": 28.32,
+   "end": 28.56
+  },
+  {
+   "text": "us",
+   "type": "word",
+   "start": 28.64,
+   "end": 28.88
+  },
+  {
+   "text": "Opal.",
+   "type": "word",
+   "start": 28.96,
+   "end": 29.68
+  }
+ ]
+}
