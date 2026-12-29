@@ -1609,6 +1609,89 @@
     ],
     "pill": "COMMENT \"GOLD\""
    }
+  },
+  {
+   "id": "aa13",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "MEET THE FOUNDER",
+     "lines": [
+      [
+       "FROM WELDING",
+       0
+      ],
+      [
+       "FRAMES TO",
+       0
+      ],
+      [
+       "GOLD CHARTS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "city",
+     "kicker": "LEARNING GOLD",
+     "lines": [
+      [
+       "4 YEARS",
+       0
+      ],
+      [
+       "ON MY OWN.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "city",
+     "kicker": "SO I BUILT",
+     "lines": [
+      [
+       "A PLACE TO",
+       0
+      ],
+      [
+       "LEARN IT",
+       0
+      ],
+      [
+       "PROPERLY.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "city",
+     "kicker": "EDUCATION FIRST",
+     "lines": [
+      [
+       "YOU LEARN TO",
+       0
+      ],
+      [
+       "READ THE CHART.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "START THE YEAR",
+      0
+     ],
+     [
+      "THE RIGHT WAY.",
+      1
+     ]
+    ],
+    "pill": "COMMENT \"GOLD\""
+   }
   }
  ]
 }
