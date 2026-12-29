@@ -1,0 +1,16 @@
+{"palette":"gold","logo":"logo_gold.png","logoW":300,"kicker":"AUREAN AXIS PARTNERS",
+ "scenes":[
+  {"cap":"New year. <b>New partners.</b>","obj":"calendar"},
+  {"cap":"You bring the <b>traders</b>.","obj":"users"},
+  {"cap":"We bring the <b>team</b>.","obj":"shield"},
+  {"cap":"Daily <b>live sessions</b> for your clients.","obj":"laptop"},
+  {"cap":"Your clients get <b>our app</b>.","obj":"shot","img":"app/app_learn_course.jpg","iw":1080,"ih":2337,"crop":[0,250,1080,1650],"scroll":220,"dur":2.8},
+  {"cap":"With an <b>AI assistant</b> inside.","obj":"shot","img":"app/app_coach_answer.jpg","iw":1080,"ih":2337,"crop":[0,400,1080,1500],"scroll":160,"dur":2.6},
+  {"cap":"Events and <b>mastermind</b> classes.","obj":"bulb"},
+  {"cap":"Client <b>analytics</b> at a glance.","obj":"chart"},
+  {"cap":"A <b>competitive</b> rate per lot.","obj":"coin","p":"$"},
+  {"cap":"Story sequences on <b>your profile</b>.","obj":"phone"},
+  {"cap":"1-1 <b>mentoring</b> for you.","obj":"target"}
+ ],
+ "end":{"icon":"chat","l1":"Comment","l2":"“IB”"},
+ "risk":"Trading forex and CFDs is high risk. Partner earnings depend on client trading activity and are not guaranteed. Not financial advice."}

@@ -1,0 +1,16 @@
+{"palette":"gold","logo":"logo_gold.png","logoW":300,"kicker":"GOLD 101 · LESSON 47",
+ "light":{"title":"Too many<br><span style='color:#A97B2C'>trades?</span>","sub":"Gold 101 · Overtrading"},
+ "scenes":[
+  {"cap":"Ten trades <b>before lunch</b>?","obj":"clock"},
+  {"cap":"That's <b>overtrading</b>.","obj":"orb"},
+  {"cap":"Boredom makes you <b>click</b>.","obj":"bulb"},
+  {"cap":"Every trade needs a <b>reason</b>.","obj":"target"},
+  {"cap":"Your zone. Your <b>setup</b>.","obj":"chart"},
+  {"cap":"No setup? <b>No trade.</b>","obj":"lock"},
+  {"cap":"Set a <b>max</b> per day.","obj":"coin","p":"2"},
+  {"cap":"Hit it? <b>Close the charts.</b>","obj":"laptop"},
+  {"cap":"Fewer trades. <b>Clearer head.</b>","obj":"shield"},
+  {"cap":"Quality over <b>quantity</b>.","obj":"grid"}
+ ],
+ "end":{"icon":"send","l1":"Follow for daily lessons","l2":"@aureanaxis"},
+ "risk":"Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice."}
