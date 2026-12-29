@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Five-star app.<br><span style='color:#7C5CFF'>Zero reach.</span>","sub":"Daily reels for apps."},
+ "business":{"name":"Fernwise","handle":"@fernwise.app","icon":"❦","posts0":3,"followers0":"318","tiles":["❦","☀","●","♥","◆","✿","✓","▲","◇","◉","✧","☂"]},
+ "beats":[
+  {"t":"reel","cap":"Great app. <b>Nobody's heard</b>.","title":"My monstera was dying","line":"One tap told me why","dur":2.6},
+  {"t":"stale","cap":"Last post: <b>weeks ago</b>.","dur":2.2},
+  {"t":"fill","cap":"We post <b>every day</b>.","dur":2.6},
+  {"t":"notifs","cap":"Plant lovers <b>save it</b>.","items":["🔖 saved your reel","💬 commented on your reel","➕ started following you"],"dur":2.3},
+  {"t":"stat","cap":"4.36M views in <b>60 days</b>.","p":"4.36M","sub":"Trading pages we run · Instagram Insights","dur":2.5},
+  {"t":"dms","cap":"Viewers become <b>users</b>.","dms":[{"n":"Priya","m":"Does it work for succulents?"},{"n":"Tom","m":"Is there an Android version?"},{"n":"Ellie","m":"My fern's perked right up!"}],"dur":2.7},
+  {"t":"week","cap":"Every day. <b>Done for you.</b>","title":"This week","dur":2.3},
+  {"t":"multi","cap":"You build the app.<br><b>We fill the feed.</b>","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
