@@ -1,0 +1,53 @@
+{
+ "palette": "gold",
+ "logo": "logo_gold.png",
+ "logoW": 300,
+ "kicker": "AUREAN AXIS",
+ "scenes": [
+  {
+   "cap": "All in on <b>one trade</b>?",
+   "obj": "orb"
+  },
+  {
+   "cap": "One bad move and <b>it is gone</b>.",
+   "obj": "text",
+   "p": "GONE"
+  },
+  {
+   "cap": "Big size. <b>Big emotions.</b>",
+   "obj": "coin",
+   "p": "ALL IN"
+  },
+  {
+   "cap": "You panic. You <b>close early</b>.",
+   "obj": "clock"
+  },
+  {
+   "cap": "Your size is <b>your choice</b>.",
+   "obj": "bulb"
+  },
+  {
+   "cap": "Risk a <b>small slice</b>.",
+   "obj": "coin",
+   "p": "1%"
+  },
+  {
+   "cap": "Stop set <b>before you enter</b>.",
+   "obj": "target"
+  },
+  {
+   "cap": "Wrong? You <b>trade tomorrow</b>.",
+   "obj": "calendar"
+  },
+  {
+   "cap": "Small size. <b>Clear head.</b>",
+   "obj": "shield"
+  }
+ ],
+ "end": {
+  "icon": "chat",
+  "l1": "Comment",
+  "l2": "“GOLD”"
+ },
+ "risk": "Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice."
+}
