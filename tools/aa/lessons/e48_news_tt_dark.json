@@ -1,0 +1,55 @@
+{
+ "palette": "gold",
+ "logo": "logo_gold.png",
+ "logoW": 300,
+ "kicker": "GOLD 101 · LESSON 48",
+ "scenes": [
+  {
+   "cap": "Gold jumps <b>out of nowhere</b>?",
+   "obj": "chart"
+  },
+  {
+   "cap": "Check the <b>calendar</b>.",
+   "obj": "calendar"
+  },
+  {
+   "cap": "NFP. CPI. <b>Rate decisions.</b>",
+   "obj": "coin",
+   "p": "NFP"
+  },
+  {
+   "cap": "Big news. <b>Big candles.</b>",
+   "obj": "orb"
+  },
+  {
+   "cap": "Spreads can <b>widen</b>.",
+   "obj": "grid"
+  },
+  {
+   "cap": "Know the <b>time</b> first.",
+   "obj": "clock"
+  },
+  {
+   "cap": "Stop first. <b>Smaller size.</b>",
+   "obj": "shield"
+  },
+  {
+   "cap": "Or just <b>sit it out</b>.",
+   "obj": "lock"
+  },
+  {
+   "cap": "Let the dust <b>settle</b>.",
+   "obj": "bulb"
+  },
+  {
+   "cap": "Then trade your <b>plan</b>.",
+   "obj": "target"
+  }
+ ],
+ "end": {
+  "icon": "send",
+  "l1": "Follow for daily lessons",
+  "l2": "@aureanaxis"
+ },
+ "risk": "Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice."
+}
