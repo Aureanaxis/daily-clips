@@ -1,0 +1,19 @@
+{
+ "palette": "gold",
+ "logo": "logo_gold.png",
+ "logoW": 300,
+ "kicker": "AUREAN AXIS",
+ "scenes": [
+  {"cap": "Trading <b>half asleep</b>?", "obj": "clock"},
+  {"cap": "Long day. <b>Late chart.</b>", "obj": "phone"},
+  {"cap": "Tired eyes <b>miss things</b>.", "obj": "chart"},
+  {"cap": "You click <b>without a plan</b>.", "obj": "text", "p": "RUSHED"},
+  {"cap": "Set your <b>trading hours</b>.", "obj": "calendar"},
+  {"cap": "Plan it <b>when you are fresh</b>.", "obj": "bulb"},
+  {"cap": "Too tired? <b>Skip the session.</b>", "obj": "lock"},
+  {"cap": "The chart will <b>be there tomorrow</b>.", "obj": "orb"},
+  {"cap": "Rest is <b>part of the plan</b>.", "obj": "shield"}
+ ],
+ "end": {"icon": "chat", "l1": "Comment", "l2": "“GOLD”"},
+ "risk": "Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice."
+}
