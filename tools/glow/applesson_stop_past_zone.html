@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+@font-face{font-family:PF;src:url(file:///tmp/claude-0/s/pf/package/700Bold/PlayfairDisplay_700Bold.ttf)}
+body{background:#030303;color:#F0EEE8}
+#open{position:absolute;inset:0;background:#030303;z-index:20}
+#opengrid{position:absolute;inset:0;background-image:linear-gradient(rgba(241,207,122,.07) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(241,207,122,.07) 1.5px,transparent 1.5px);background-size:120px 120px}
+.cap{position:absolute;left:60px;right:60px;top:250px;text-align:center;font-weight:600;font-size:60px;line-height:1.15;letter-spacing:-.5px;color:#F2EFE8;z-index:5}
+.cap b{font-weight:800;color:#F1CF7A}
+#floor{position:absolute;left:-200px;right:-200px;top:1300px;height:900px;background:radial-gradient(ellipse at 50% 0%,rgba(214,170,80,.35),rgba(214,170,80,0) 55%)}
+#beam{position:absolute;left:190px;width:700px;top:0;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(240,200,110,.12),rgba(0,0,0,0) 60%)}
+#dust{position:absolute;inset:0}
+#phone{position:absolute;left:218px;top:478px;width:644px;height:1018px;border-radius:66px;background:#000;border:3px solid rgba(241,207,122,.9);
+ box-shadow:0 0 30px rgba(241,207,122,.55),0 0 90px rgba(214,170,80,.35),inset 0 0 0 16px #0d0a05,inset 0 0 0 18px rgba(241,207,122,.35)}
+#scr{position:absolute;left:16px;top:16px;width:606px;height:980px;border-radius:50px;overflow:hidden;background:#000}
+#top{position:absolute;left:34px;top:58px;font-weight:600;font-size:30px;color:#f3ead6}
+#top i{font-style:normal;color:#dec577;margin-right:14px}
+#panel{position:absolute;left:26px;right:26px;top:130px;height:505px;border-radius:32px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#1c1508,#080604 70%);border:1.5px solid rgba(240,220,156,.35);box-shadow:0 28px 60px rgba(0,0,0,.6)}
+.eb{position:absolute;left:24px;top:22px;font-weight:600;font-size:16.5px;letter-spacing:3.6px;color:#dec577}
+.tt{position:absolute;left:24px;top:48px;font-family:PF;font-size:31px;line-height:40px;color:#f3ead6}
+svg{position:absolute;left:12px;top:100px}
+#pause{position:absolute;left:22px;bottom:18px;width:43px;height:43px;border-radius:22px;background:#dec577}
+#pause:before,#pause:after{content:'';position:absolute;top:14px;width:5px;height:15px;background:#000;border-radius:1px}
+#pause:before{left:15px}#pause:after{left:23px}
+#cc{position:absolute;right:22px;bottom:28px;font-size:17px;color:#8a7a58;font-weight:500}
+.pc{position:absolute;left:40px;right:40px;top:662px;text-align:center;font-size:23px;line-height:33px;color:#f3ead6;font-weight:500}
+#segs{position:absolute;left:30px;right:30px;top:825px;display:flex;gap:10px}
+#segs div{flex:1;height:7px;border-radius:4px;background:rgba(240,220,156,.18);overflow:hidden}
+#segs div span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a24a,#fff1c4)}
+#sub{position:absolute;left:0;right:0;top:1555px;text-align:center;opacity:0}
+#sub span{display:inline-block;padding:18px 40px;border-radius:44px;border:3px solid #F1CF7A;background:rgba(20,15,6,.85);font-weight:800;font-size:34px;letter-spacing:4px;color:#F1CF7A;box-shadow:0 0 30px rgba(241,207,122,.45)}
+#risk{position:absolute;left:120px;right:120px;top:1700px;text-align:center;font-size:24px;line-height:1.45;color:#6d675d;opacity:0}
+</style></head><body>
+<div id="beam"></div><div id="floor"></div>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div id="phone"><div id="scr">
+ <div id="top"><i>‹</i>Stop loss</div>
+ <div id="panel">
+  <div id="h1"><div class="eb">ON A ZONE TRADE</div><div class="tt">Just beyond the zone</div></div>
+  <div id="h2" style="opacity:0"><div class="eb">RECAP · TWO ZONES</div><div class="tt">Beyond both</div></div>
+  <svg id="ch" width="530" height="336" viewBox="0 0 300 190"></svg>
+  <div id="pause"></div><div id="cc">CC · EN / PL</div>
+ </div>
+ <div class="pc" id="pc1">For a buy, under the bottom of the zone; for a sell, above the top. Add a few dollars of room: gold often pokes past a level before turning.</div>
+ <div class="pc" id="pc2" style="opacity:0">If two zones sit very close together, put the stop beyond both rather than squeezing it between them.</div>
+ <div id="segs"><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div></div>
+</div></div>
+<div id="cap" class="cap"></div>
+<div id="sub"><span>JUST PAST THE ZONE</span></div>
+<div id="risk">Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.</div>
+<div id="open"><div id="opengrid"></div>
+ <div style="position:absolute;left:0;right:0;top:640px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#F1CF7A">GOLD 101</div>
+ <div style="position:absolute;left:60px;right:60px;top:720px;text-align:center;font-weight:800;font-size:108px;line-height:1.05;color:#F2EFE8;letter-spacing:-2px">Where does your<br><span style="color:#F1CF7A;text-shadow:0 0 40px rgba(241,207,122,.5)">stop go?</span></div>
+ <div style="position:absolute;left:0;right:0;top:1000px;text-align:center;font-weight:600;font-size:42px;color:#9a8f7c">One rule for every trade.</div>
+</div>
+<script src="common.js"></script><script>
+const CAPS=[[1.6,4.2,'First, mark your <b>zone</b>.'],[4.2,6.9,'Price drops <b>into</b> the zone.'],
+ [6.9,9.4,'Wait for a close<br><b>back above</b> it.'],[9.4,12.0,'Your stop goes<br><b>just past</b> the zone.'],
+ [12.0,14.6,'Two zones<br><b>close together</b>?'],[14.6,17.2,'Put the stop<br><b>beyond both</b>.'],
+ [17.2,99,'Your stop sits where<br>your idea is <b>wrong</b>.']];
+// chartShapes.ts: hammer and twozones, exactly as the course draws them
+const S1={c:[[76,68,78,66],[68,60,70,58],[60,63,65,57],[63,52,64,50],[52,44,53,41],[42,46,47,30],[46,56,58,45],[56,63,65,54],[63,72,74,61]],zone:[28,38],mark:[5],tag:[[5,'Entry','top']],stop:27};
+const S2={c:[[76,68,78,66],[68,58,70,56],[58,61,63,55],[61,52,62,50],[52,47,53,43],[47,50,51,37],[50,58,60,49],[58,66,68,56],[66,74,76,64]],zone:[44,50],zone2:[35,40],stop:31,stopLabel:'Stop beyond both',mark:[5],tag:[[5,'Entry','top']]};
+function chart(sh,n,ring,stopK){
+ const d=sh.c,W=300,H=190,w=16,pad=22,gap=(W-d.length*w)/(d.length+1);
+ const ps=[...d.flatMap(x=>[x[2],x[3]]),...(sh.zone||[]),...(sh.zone2||[]),sh.stop];
+ const lo=Math.min(...ps),hi=Math.max(...ps),y=p=>H-pad-((p-lo)/(hi-lo))*(H-pad*2),cx=i=>gap+i*(w+gap);
+ let s='';
+ for(const z of [sh.zone,sh.zone2]) if(z) s+=`<rect x="0" y="${y(z[1])}" width="${W}" height="${y(z[0])-y(z[1])}" fill="rgba(170,123,31,0.12)" stroke="#aa7b1f" stroke-width="1" opacity="0.9"/><text x="${W-4}" y="${y(z[0])-3}" fill="#dec577" font-size="10" font-family="Inter" font-weight="600" text-anchor="end">Zone</text>`;
+ if(stopK>0) s+=`<g opacity="${stopK}"><line x1="0" x2="${W*stopK}" y1="${y(sh.stop)}" y2="${y(sh.stop)}" stroke="#ec6a5e" stroke-dasharray="5 4" stroke-width="1.2"/><text x="${W-4}" y="${y(sh.stop)+12}" fill="#ec6a5e" font-size="10" font-family="Inter" font-weight="600" text-anchor="end">${sh.stopLabel||'Stop'}</text></g>`;
+ d.slice(0,n).forEach(([o,c,h,l],i)=>{const x=cx(i),col=c>=o?'#62c48a':'#ec6a5e';
+  if(sh.mark.includes(i)&&ring>0) s+=`<rect x="${x-4}" y="${y(h)-4}" width="${w+8}" height="${y(l)-y(h)+8}" rx="5" fill="none" stroke="#dec577" stroke-width="1.5" opacity="${ring}"/>`;
+  s+=`<line x1="${x+w/2}" x2="${x+w/2}" y1="${y(h)}" y2="${y(l)}" stroke="${col}" stroke-width="1.5"/><rect x="${x}" y="${y(Math.max(o,c))}" width="${w}" height="${Math.max(2,Math.abs(y(o)-y(c)))}" fill="${col}" rx="2"/>`;});
+ sh.tag.filter(([i])=>i<n&&ring>0).forEach(([i,lab])=>{s+=`<text x="${cx(i)+w/2}" y="${y(d[i][2])-8}" fill="#dec577" font-size="10" font-family="Inter" font-weight="600" text-anchor="middle" opacity="${ring}">${lab}</text>`;});
+ return s;}
+const rnd=(()=>{let s=11;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
+const P=[...Array(70)].map(()=>[rnd()*1080,rnd()*1920,0.6+rnd()*2.4,rnd()*6.28,0.2+rnd()*0.6]);
+function dust(t){const c=$('dust').getContext('2d');c.clearRect(0,0,1080,1920);P.forEach(p=>{const y=(p[1]-t*30*p[4])%1920;const yy=y<0?y+1920:y;const a=.25+.25*Math.sin(t*2+p[3]);c.fillStyle=`rgba(241,207,122,${a})`;c.beginPath();c.arc(p[0]+Math.sin(t*.5+p[3])*12,yy,p[2],0,7);c.fill();});}
+function render(t){
+ dust(t);
+ const lk=prog(t,1.35,.35);$('open').style.opacity=1-eio(lk);$('open').style.transform=`scale(${1+lk*.08})`;
+ const cp=CAPS.find(c=>t>=c[0]&&t<c[1]);const cap=$('cap');
+ if(cp){cap.innerHTML=cp[2];const k=eo(prog(t,cp[0],.35)),o=cp[1]>50?0:prog(t,cp[1]-.2,.2);cap.style.opacity=k*(1-o);cap.style.transform=`translateY(${(1-k)*20}px)`;}else cap.style.opacity=0;
+ $('phone').style.opacity=clamp(prog(t,1.3,.4));
+ const sw=prog(t,11.85,.3), two=t>=12.0;
+ $('h1').style.opacity=1-sw;$('pc1').style.opacity=1-sw;$('h2').style.opacity=two?prog(t,12.0,.3):0;$('pc2').style.opacity=two?prog(t,12.0,.3):0;
+ let html;
+ if(!two){const n=t<4.3?0:Math.min(9,t<7.5?Math.min(6,1+Math.floor((t-4.3)/0.3)):6+Math.floor((t-7.5)/0.3)+1);
+  html=chart(S1,n,prog(t,7.0,.3),eo(prog(t,9.5,.5)));$('ch').style.opacity=1-sw;}
+ else{const n=Math.min(9,Math.floor((t-12.2)/0.23)+1);html=chart(S2,Math.max(0,n),prog(t,13.9,.3),eo(prog(t,14.7,.5)));$('ch').style.opacity=prog(t,12.0,.3);}
+ $('ch').innerHTML=html;
+ const sp=$('segs').querySelectorAll('span');const cur=two?4:2;const fr=two?prog(t,12,5.2):prog(t,1.5,10.4);
+ sp.forEach((e,i)=>e.style.width=(i<cur?100:i==cur?fr*100:0)+'%');
+ const ks=eo(prog(t,17.4,.5));$('sub').style.opacity=ks;$('sub').style.transform=`translateY(${(1-ks)*20}px)`;
+ $('risk').style.opacity=clamp(prog(t,17.8,.5));
+ $('floor').style.opacity=.7+.3*Math.sin(t*1.3);
+}
+render(0);
+</script></body></html>
