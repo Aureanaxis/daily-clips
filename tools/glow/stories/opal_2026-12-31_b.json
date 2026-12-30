@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Great calls.<br><span style='color:#7C5CFF'>No app.</span>","sub":"Apps and daily reels for trading brands."},
+ "business":{"name":"Northgate Trading Academy","handle":"@northgate.trading","icon":"▲","posts0":3,"followers0":"1,208","tiles":["▲","◆","★","●","✦","◉","▼","✧","♥","◇","✓","☀"]},
+ "beats":[
+  {"t":"dms","cap":"Members <b>miss your calls</b>.","dms":[{"n":"Callum","m":"Where are today's levels?"},{"n":"Aisha","m":"Missed the London open again"},{"n":"Tom","m":"Is there an app for this?"}],"dur":2.7},
+  {"t":"app","cap":"So we build your <b>app</b>.","title":"Hi, Callum 👋","sub2":"Northgate Trading Academy","cards":["Today's levels · London","Live session at 8am","Lesson 12: risk first"],"toast":"✓ Alert switched on","dur":2.8},
+  {"t":"stale","cap":"And your page went <b>quiet</b>?","dur":2.1},
+  {"t":"fill","cap":"Then we post <b>every day</b>.","dur":2.6},
+  {"t":"reel","cap":"Reels traders <b>save</b>.","title":"Why your stop got hit","line":"Liquidity, explained","dur":2.5},
+  {"t":"chart","cap":"Reach <b>grows</b>.","title":"Accounts reached","big":"97%","bigsub":"non-followers","dur":2.4},
+  {"t":"multi","cap":"Web. App. <b>Every platform.</b>","dur":2.2},
+  {"t":"stat","cap":"+1,130 <b>followers</b>.","p":"+1,130","sub":"Trading pages we run · Instagram Insights","dur":2.3},
+  {"t":"week","cap":"You trade.<br><b>We build the rest.</b>","title":"This week","dur":2.5}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
