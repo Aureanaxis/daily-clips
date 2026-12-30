@@ -1,0 +1,16 @@
+{"palette":"gold","logo":"logo_gold.png","logoW":300,"kicker":"AUREAN AXIS",
+ "light":{"title":"2027. The year<br>it <span style='color:#A97B2C'>clicks?</span>","sub":"Learn gold properly."},
+ "scenes":[
+  {"cap":"2027. The year it <b>clicks</b>?","obj":"calendar"},
+  {"cap":"I was a <b>welder</b>.","obj":"orb"},
+  {"cap":"I lost over <b>£65,000</b> learning.","obj":"coin","p":"£65K"},
+  {"cap":"Now I teach it <b>properly</b>.","obj":"bulb"},
+  {"cap":"From the <b>basics</b> up.","obj":"grid"},
+  {"cap":"Daily gold <b>zones</b>.","obj":"target"},
+  {"cap":"Live Zoom Q&A. <b>Every day.</b>","obj":"laptop"},
+  {"cap":"Free events in <b>Leeds</b>.","obj":"users"},
+  {"cap":"No minimum <b>deposit</b>.","obj":"lock"},
+  {"cap":"Education first. <b>Not signals.</b>","obj":"shield"}
+ ],
+ "end":{"icon":"chat","l1":"Comment","l2":"“GOLD”"},
+ "risk":"Trading forex and CFDs is high risk. Only risk what you can afford to lose. Past results are not a guarantee of future results. Not financial advice."}

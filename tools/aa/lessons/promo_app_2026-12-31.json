@@ -1,0 +1,14 @@
+{"palette":"gold","logo":"logo_gold.png","logoW":300,"kicker":"THE AUREAN AXIS APP",
+ "scenes":[
+  {"cap":"New year. <b>New routine?</b>","obj":"calendar"},
+  {"cap":"It all lives in <b>one app</b>.","obj":"phone"},
+  {"cap":"Ask the <b>AI coach</b> first.","obj":"shot","img":"file:///home/claude/daily-clips/tools/glow/app/app_coach_answer.jpg","iw":1080,"ih":2337,"crop":[0,560,1080,1150],"scroll":0,"dur":3.0},
+  {"cap":"Learn it <b>in order</b>.","obj":"shot","img":"file:///home/claude/daily-clips/tools/glow/app/app_learn_top.jpg","iw":1080,"ih":2337,"crop":[0,250,1080,1500],"scroll":300,"dur":3.0},
+  {"cap":"Then the <b>strategy</b>.","obj":"shot","img":"file:///home/claude/daily-clips/tools/glow/app/app_learn_course.jpg","iw":1080,"ih":2337,"crop":[0,480,1080,900],"scroll":0,"dur":2.8},
+  {"cap":"Rules read from your <b>MT5</b>.","obj":"shot","img":"file:///home/claude/daily-clips/tools/glow/app/app_discipline_rules.jpg","iw":1080,"ih":2337,"crop":[0,200,1080,1000],"scroll":0,"dur":2.8},
+  {"cap":"Bad day? <b>Lock me out.</b>","obj":"shot","img":"file:///home/claude/daily-clips/tools/glow/app/app_discipline_lock.jpg","iw":1080,"ih":2337,"crop":[0,940,1080,800],"scroll":0,"dur":2.8},
+  {"cap":"Never learn <b>alone</b>.","obj":"shot","img":"file:///home/claude/daily-clips/tools/glow/app/app_community.jpg","iw":1080,"ih":2337,"crop":[0,150,1080,1500],"scroll":150,"dur":2.6},
+  {"cap":"Try it <b>free for 24 hours</b>.","obj":"coin","p":"24h"}
+ ],
+ "end":{"icon":"chat","l1":"Comment","l2":"“GOLD”"},
+ "risk":"Educational app. Trading is high risk. Only risk what you can afford to lose. Not financial advice."}
