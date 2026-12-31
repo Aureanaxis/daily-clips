@@ -1,0 +1,59 @@
+{
+ "palette": "gold",
+ "logo": "logo_gold.png",
+ "logoW": 300,
+ "kicker": "GOLD 101 · LESSON 49",
+ "light": {
+  "title": "What is<br><span style='color:#A97B2C'>revenge trading?</span>",
+  "sub": "Gold 101 · Trading psychology"
+ },
+ "scenes": [
+  {
+   "cap": "Just took a <b>loss</b>?",
+   "obj": "chart"
+  },
+  {
+   "cap": "Want it <b>back</b> right now?",
+   "obj": "orb"
+  },
+  {
+   "cap": "That's <b>revenge trading</b>.",
+   "obj": "text",
+   "p": "STOP"
+  },
+  {
+   "cap": "Bigger size. <b>No setup.</b>",
+   "obj": "target"
+  },
+  {
+   "cap": "One loss becomes <b>three</b>.",
+   "obj": "grid"
+  },
+  {
+   "cap": "Losses are <b>part of trading</b>.",
+   "obj": "shield"
+  },
+  {
+   "cap": "Step <b>away</b> from the chart.",
+   "obj": "lock"
+  },
+  {
+   "cap": "Give it <b>30 minutes</b>.",
+   "obj": "clock"
+  },
+  {
+   "cap": "Come back to your <b>plan</b>.",
+   "obj": "calendar"
+  },
+  {
+   "cap": "Calm mind. <b>Clear trades.</b>",
+   "obj": "bulb"
+  }
+ ],
+ "risk": "Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.",
+ "end": {
+  "icon": "send",
+  "l1": "Follow for daily lessons",
+  "l2": "@aureanaxis"
+ }
+}
