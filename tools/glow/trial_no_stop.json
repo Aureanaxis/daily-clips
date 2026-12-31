@@ -1,0 +1,20 @@
+{
+ "palette": "gold",
+ "logo": "logo_gold.png",
+ "logoW": 300,
+ "kicker": "AUREAN AXIS",
+ "scenes": [
+  {"cap": "Trading <b>without a stop</b>?", "obj": "orb", "dur": 1.8},
+  {"cap": "“I'll just <b>watch it</b>.”", "obj": "phone", "dur": 1.7},
+  {"cap": "Then <b>life happens</b>.", "obj": "clock", "dur": 1.7},
+  {"cap": "Price runs <b>the other way</b>.", "obj": "text", "p": "↓ ↓ ↓", "dur": 1.7},
+  {"cap": "No exit. <b>No plan.</b>", "obj": "text", "p": "NO STOP", "dur": 1.7},
+  {"cap": "Pick your <b>stop first</b>.", "obj": "target", "dur": 1.7},
+  {"cap": "Then size the trade <b>to fit it</b>.", "obj": "coin", "p": "1%", "dur": 1.8},
+  {"cap": "Then you <b>click</b>.", "obj": "laptop", "dur": 1.6},
+  {"cap": "Every trade. <b>No exceptions.</b>", "obj": "calendar", "dur": 1.8},
+  {"cap": "Your stop is your <b>seatbelt</b>.", "obj": "shield", "dur": 1.9}
+ ],
+ "end": {"icon": "chat", "l1": "Comment", "l2": "“GOLD”"},
+ "risk": "Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice."
+}
