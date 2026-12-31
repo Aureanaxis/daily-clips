@@ -1,0 +1,12 @@
+{"kicker":"OPAL MARKETING","light":{"title":"Sale's live.<br><span style='color:#7C5CFF'>Feed's asleep.</span>","sub":"Daily reels for online shops."},
+ "business":{"name":"Ember Roast","handle":"@emberroastco","icon":"☕","posts0":3,"followers0":"731","tiles":["☕","♥","★","●","✦","◆","☀","✓","◇","◉","▲","✧"]},
+ "beats":[
+  {"t":"reel","cap":"January sale <b>starts now</b>.","title":"Grinding our new single origin","line":"Fresh-roasted every Monday","dur":2.6},
+  {"t":"stale","cap":"But the page <b>went quiet</b>.","dur":2.2},
+  {"t":"fill","cap":"We post <b>every day</b>.","dur":2.6},
+  {"t":"notifs","cap":"Shoppers <b>notice</b>.","items":["🛒 new order","❤ liked your reel","📤 shared your reel"],"dur":2.3},
+  {"t":"dms","cap":"Views turn into <b>orders</b>.","dms":[{"n":"Grace","m":"Do you ship to Scotland?"},{"n":"Leo","m":"Which beans for a cafetière?"},{"n":"Mia","m":"Saw your reel, restock soon?"}],"dur":2.7},
+  {"t":"stat","cap":"+1,130 <b>followers</b>.","p":"+1,130","sub":"Trading pages we run · Instagram Insights","dur":2.3},
+  {"t":"week","cap":"Every drop <b>covered</b>.","title":"This week","dur":2.3},
+  {"t":"multi","cap":"You roast the beans.<br><b>We fill the feed.</b>","dur":2.7}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}

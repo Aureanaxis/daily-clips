@@ -1,0 +1,13 @@
+{"kicker":"OPAL MARKETING",
+ "business":{"name":"Harbour & Hale","handle":"@harbourandhale","icon":"⌂","posts0":4,"followers0":"553","tiles":["⌂","◆","★","●","✦","☀","▲","✓","◇","◉","✧","⚑"]},
+ "beats":[
+  {"t":"dms","cap":"Buyers <b>give up</b>.","dms":[{"n":"Chloe","m":"Can't find the search on your site"},{"n":"James","m":"Does the valuation form work?"},{"n":"Sam","m":"Your site won't load on my phone"}],"dur":2.7},
+  {"t":"stale","cap":"Great listings.<br><b>Dated website.</b>","dur":2.3},
+  {"t":"site","cap":"We build your <b>website</b>.","title":"Find your next home","button":"Book a valuation","url":"harbourandhale.co.uk","toast":"New valuation request","dur":3.6},
+  {"t":"fill","cap":"Then we post <b>every day</b>.","dur":2.6},
+  {"t":"reel","cap":"Every listing, <b>a reel</b>.","title":"Walk through this 3-bed","line":"Garden, garage, new kitchen","dur":2.5},
+  {"t":"week","cap":"Every listing. <b>Every week.</b>","title":"This week","dur":2.3},
+  {"t":"stat","cap":"97% from <b>non-followers</b>.","p":"97%","sub":"Trading pages we run · Instagram Insights","dur":2.4},
+  {"t":"notifs","cap":"Buyers <b>share it</b>.","items":["📤 shared your reel","🏠 new valuation request","❤ liked your reel"],"dur":2.3},
+  {"t":"multi","cap":"You sell homes.<br><b>We build the rest.</b>","dur":2.6}
+ ],"end":{"l1":"DM","l2":"“OPAL”"}}
