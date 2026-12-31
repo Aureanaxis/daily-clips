@@ -1692,6 +1692,93 @@
     ],
     "pill": "COMMENT \"GOLD\""
    }
+  },
+  {
+   "id": "aa14",
+   "brand": "aa",
+   "scenes": [
+    {
+     "pool": "weld",
+     "kicker": "MEET THE FOUNDER",
+     "lines": [
+      [
+       "NEW YEAR.",
+       0
+      ],
+      [
+       "SAME LESSON",
+       0
+      ],
+      [
+       "FROM THE TOOLS.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "weld",
+     "kicker": "ON THE TOOLS",
+     "lines": [
+      [
+       "12-HOUR NIGHT",
+       0
+      ],
+      [
+       "SHIFTS TAUGHT ME",
+       0
+      ],
+      [
+       "PATIENCE.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "city",
+     "kicker": "ON THE CHARTS",
+     "lines": [
+      [
+       "SAME RULE:",
+       0
+      ],
+      [
+       "WAIT FOR THE",
+       0
+      ],
+      [
+       "CANDLE CLOSE.",
+       1
+      ]
+     ]
+    },
+    {
+     "pool": "city",
+     "kicker": "THIS YEAR",
+     "lines": [
+      [
+       "LEARN IT LIVE,",
+       0
+      ],
+      [
+       "EVERY WEEKDAY.",
+       1
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     [
+      "PATIENCE FIRST.",
+      0
+     ],
+     [
+      "ALWAYS.",
+      1
+     ]
+    ],
+    "pill": "COMMENT \"GOLD\""
+   }
   }
  ]
 }
