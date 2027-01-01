@@ -1,0 +1,130 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#030303;color:#F0EEE8}
+#light{position:absolute;inset:0;background:#F3EEE4;z-index:20}
+#lightgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(169,123,44,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(169,123,44,.10) 1.5px,transparent 1.5px);background-size:120px 120px}
+.cap{position:absolute;left:60px;right:60px;top:250px;text-align:center;font-weight:600;font-size:60px;line-height:1.15;letter-spacing:-.5px;color:#F2EFE8;z-index:5}
+.cap b{font-weight:800;color:#F1CF7A}
+#floor{position:absolute;left:-200px;right:-200px;top:1300px;height:900px;background:radial-gradient(ellipse at 50% 0%,rgba(214,170,80,.35),rgba(214,170,80,0) 55%)}
+#beam{position:absolute;left:190px;width:700px;top:0;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(240,200,110,.12),rgba(0,0,0,0) 60%)}
+#dust{position:absolute;inset:0}
+#phone{position:absolute;left:218px;top:478px;width:644px;height:1018px;border-radius:66px;background:#000;border:3px solid rgba(241,207,122,.9);
+ box-shadow:0 0 30px rgba(241,207,122,.55),0 0 90px rgba(214,170,80,.35),inset 0 0 0 16px #0d0a05,inset 0 0 0 18px rgba(241,207,122,.35)}
+#scr{position:absolute;left:16px;top:16px;width:606px;height:980px;border-radius:50px;overflow:hidden;background:#000}
+.view{position:absolute;inset:0;padding:56px 24px 0}
+.eb{font-size:15px;letter-spacing:3px;color:#dec577;font-weight:600}
+.h1{font-size:40px;font-weight:700;color:#f3ead6;margin-top:6px}
+.sub{font-size:18px;color:#b9a77e;font-weight:500;margin-top:8px;line-height:1.4}
+.demo{display:inline-block;margin-left:12px;vertical-align:8px;font-size:15px;font-weight:600;color:#b9a77e;border:1.5px solid #2d2517;border-radius:20px;padding:3px 12px;letter-spacing:.3px}
+.pill{display:inline-block;padding:3px 13px;border-radius:20px;font-size:17px;font-weight:600;letter-spacing:.4px;line-height:24px}
+.long{border:1.5px solid rgba(98,196,138,.35);color:#62c48a}.short{border:1.5px solid rgba(236,106,94,.35);color:#ec6a5e}
+.warn{border:1.5px solid #624614;color:#dec577}.lossp{background:rgba(236,106,94,.13);color:#ec6a5e}
+.tcard{display:flex;gap:14px;padding:18px;border:1.5px solid #2d2517;border-radius:18px;background:#110d07;margin-top:12px}
+.tcard .l{flex:1;display:flex;flex-direction:column;gap:10px}
+.ln{display:flex;align-items:center;gap:12px;font-size:20px;color:#b9a77e;font-weight:500;font-variant-numeric:tabular-nums}
+.ln .ink{color:#f3ead6}
+.tcard .r{text-align:right;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.big{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums}
+.sm{font-size:19px;color:#b9a77e;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chip{border:1.5px solid rgba(222,197,119,.22);background:rgba(170,123,31,.05);border-radius:30px;padding:9px 18px;font-size:20px;color:#b9a77e;font-weight:500}
+.chip.on{border-color:#dec577;background:rgba(170,123,31,.16);color:#dec577;box-shadow:0 0 14px rgba(222,197,119,.45)}
+.lab{font-size:16px;letter-spacing:2.4px;color:#b9a77e;font-weight:600;margin-top:24px;text-transform:uppercase}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:#2d2517;border:1.5px solid #2d2517;border-radius:16px;overflow:hidden;margin-top:18px}
+.strip div{background:#110d07;padding:12px 14px}
+.strip .k{font-size:15px;color:#b9a77e;font-weight:500}.strip .v{font-size:23px;font-weight:600;color:#f3ead6;margin-top:4px;font-variant-numeric:tabular-nums}
+#sub{position:absolute;left:0;right:0;top:1555px;text-align:center;opacity:0}
+#sub span{display:inline-block;padding:18px 40px;border-radius:44px;border:3px solid #F1CF7A;background:rgba(20,15,6,.85);font-weight:800;font-size:34px;letter-spacing:4px;color:#F1CF7A;box-shadow:0 0 30px rgba(241,207,122,.45)}
+#risk{position:absolute;left:120px;right:120px;top:1700px;text-align:center;font-size:24px;line-height:1.45;color:#6d675d;opacity:0}
+</style></head><body>
+<div id="beam"></div><div id="floor"></div>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div id="phone"><div id="scr">
+ <!-- A: Trades, nothing tagged -->
+ <div class="view" id="vA">
+  <div class="eb">LAST 30 DAYS</div>
+  <div class="h1">Trades<span class="demo">Demo account</span></div>
+  <div class="sub">Every MT5 fill grouped into positions. 14 positions match.</div>
+  <div id="listA"></div>
+ </div>
+ <!-- B: one trade, tagging -->
+ <div class="view" id="vB" style="opacity:0"><div id="bIn">
+  <div class="eb">DEMO TRADE · 15 DEC</div>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+   <span class="big" style="font-size:42px;color:#ec6a5e">−1.0R</span><span class="pill short">Short</span><span class="pill lossp">LOSS</span></div>
+  <div class="strip">
+   <div><div class="k">Avg entry</div><div class="v">4128.40</div></div>
+   <div><div class="k">Exit</div><div class="v">4133.40</div></div>
+   <div><div class="k">Move</div><div class="v">50 pips</div></div>
+   <div><div class="k">Lots</div><div class="v">0.20</div></div>
+   <div><div class="k">Session</div><div class="v">New York</div></div>
+   <div><div class="k">Held</div><div class="v">38m</div></div>
+  </div>
+  <div class="lab">Setup</div>
+  <div class="chips" id="cS"></div>
+  <div class="lab">How you felt</div>
+  <div class="chips" id="cE"></div>
+  <div class="lab">Mistakes</div>
+  <div class="chips" id="cM"></div>
+ </div></div>
+ <!-- C: filtered by setup -->
+ <div class="view" id="vC" style="opacity:0">
+  <div class="eb">LAST 30 DAYS</div>
+  <div class="h1">Trades<span class="demo">Demo account</span></div>
+  <div class="sub" id="cnt">Every MT5 fill grouped into positions. 14 positions match.</div>
+  <div class="chips" id="cF" style="margin-top:16px"></div>
+  <div id="listC"></div>
+ </div>
+</div></div>
+<div id="cap" class="cap"></div>
+<div id="sub"><span>TAG EVERY TRADE</span></div>
+<div id="risk">Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.</div>
+<div id="light"><div id="lightgrid"></div>
+ <div style="position:absolute;left:0;right:0;top:640px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#A97B2C">GOLD 101</div>
+ <div style="position:absolute;left:60px;right:60px;top:720px;text-align:center;font-weight:800;font-size:104px;line-height:1.05;color:#16130E;letter-spacing:-2px">Tag <span style="color:#A97B2C">THIS</span><br>on every trade</div>
+ <div style="position:absolute;left:0;right:0;top:1000px;text-align:center;font-weight:600;font-size:42px;color:#7A6F5E">Your journal shows what works.</div>
+</div>
+<script src="common.js"></script><script>
+const CAPS=[[1.55,4.4,'A journal with no tags<br>is just a <b>list</b>.'],[4.4,7.2,'Tag the <b>setup</b><br>on every trade.'],
+ [7.2,10.0,'Add how you <b>felt</b><br>and any <b>mistake</b>.'],[10.0,12.8,'After a few weeks,<br><b>filter by setup</b>.'],
+ [12.8,15.6,'Same setup, same loss?<br>Now you can <b>see it</b>.'],[15.6,99,'Tag every trade.<br><b>Patterns show up.</b>']];
+// demo positions (sessions follow sessionOfHour: London 08-13, New York 13-17, Late NY after)
+const A=[['Short','15 Dec 14:41','New York','−1.0R','l','38m'],['Long','15 Dec 09:12','London','+1.5R','w','1h 05m'],
+ ['Long','12 Dec 10:20','London','−0.5R','l','22m'],['Short','11 Dec 15:36','New York','−1.0R','l','41m'],['Long','10 Dec 08:47','London','+2.0R','w','2h 10m']];
+const Cc=[['Short','15 Dec 14:41','New York','−1.0R'],['Short','11 Dec 15:36','New York','−1.0R'],['Long','4 Dec 14:05','New York','−0.8R']];
+const card=(p,tag)=>`<div class="tcard"><div class="l"><div class="ln"><span class="pill ${p[0]=='Long'?'long':'short'}">${p[0]}</span><span class="ink">${p[1]}</span><span>${p[2]}</span></div><div class="ln">${tag}</div></div><div class="r"><div class="big" style="color:${p[3][0]=='+'?'#62c48a':'#ec6a5e'}">${p[3]}</div></div></div>`;
+$('listA').innerHTML=A.map((p,i)=>card(p,`<span class="pill warn" id="tg${i}">Tag setup</span>`)).join('');
+$('listC').innerHTML=Cc.map((p,i)=>card(p,`<span class="ink">Break &amp; retest</span>`).replace('class="tcard"',`class="tcard" id="fc${i}"`)).join('');
+const SET=['Liquidity sweep','FVG retest','Layering','Break & retest','Zone rejection'],EMO=['Calm','Confident','Patient','Hesitant','FOMO','Revenge','Tired'],MIS=['Moved stop','Early exit','Oversized','Chased entry','No plan'];
+const mk=(id,a,p)=>$(id).innerHTML=a.map((x,i)=>`<span class="chip" id="${p}${i}">${x.replace('&','&amp;')}</span>`).join('');
+mk('cS',SET,'s');mk('cE',EMO,'e');mk('cM',MIS,'m');mk('cF',['All setups'].concat(SET),'f');
+const rnd=(()=>{let s=23;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
+const P=[...Array(70)].map(()=>[rnd()*1080,rnd()*1920,0.6+rnd()*2.4,rnd()*6.28,0.2+rnd()*0.6]);
+function dust(t){const c=$('dust').getContext('2d');c.clearRect(0,0,1080,1920);P.forEach(p=>{const y=(p[1]-t*30*p[4])%1920;const yy=y<0?y+1920:y;const a=.25+.25*Math.sin(t*2+p[3]);c.fillStyle=`rgba(241,207,122,${a})`;c.beginPath();c.arc(p[0]+Math.sin(t*.5+p[3])*12,yy,p[2],0,7);c.fill();});}
+const on=(id,v)=>$(id).classList.toggle('on',v);
+function render(t){
+ dust(t);
+ const lk=prog(t,1.35,.35);$('light').style.opacity=1-eio(lk);$('light').style.transform=`scale(${1+lk*.08})`;
+ const cp=CAPS.find(c=>t>=c[0]&&t<c[1]);const cap=$('cap');
+ if(cp){cap.innerHTML=cp[2];const k=eo(prog(t,cp[0],.35)),o=cp[1]>50?0:prog(t,cp[1]-.2,.2);cap.style.opacity=k*(1-o);cap.style.transform=`translateY(${(1-k)*20}px)`;}else cap.style.opacity=0;
+ $('phone').style.opacity=clamp(prog(t,1.3,.4));
+ // view crossfades
+ const ab=prog(t,4.3,.3),bc=prog(t,9.9,.3);
+ $('vA').style.opacity=1-ab;$('vB').style.opacity=ab*(1-bc);$('vC').style.opacity=bc;
+ // A: untagged pills pulse
+ const pk=seg(t,1.8,4.4)?.5+.5*Math.sin((t-1.8)*5):0;
+ for(let i=0;i<A.length;i++){const e=$('tg'+i);e.style.boxShadow=pk>0?`0 0 ${18*pk}px rgba(222,197,119,${.6*pk})`:'none';}
+ // B: setup chip at 5.3, scroll to feelings 7.2, FOMO 7.8, Chased entry 8.8
+ on('s3',t>=5.3);on('e4',t>=7.8);on('m3',t>=8.8);
+ $('bIn').style.transform=`translateY(${-150*eio(prog(t,7.2,.5))}px)`;
+ // C: filter chip: All setups on until 10.8, then Break & retest
+ const f=t>=10.8;on('f0',!f);on('f4',f);
+ $('cnt').textContent='Every MT5 fill grouped into positions. '+(f?3:14)+' positions match.';
+ $('listC').style.opacity=f?eo(prog(t,10.8,.35)):0;
+ const lg=seg(t,12.8,15.6)?Math.sin(clamp((t-12.8)/2.8)*Math.PI):0;
+ for(let i=0;i<3;i++){const e=$('fc'+i);e.style.borderColor=lg>0?`rgba(236,106,94,${.3+.6*lg})`:'#2d2517';e.style.boxShadow=lg>0?`0 0 ${22*lg}px rgba(236,106,94,${.35*lg})`:'none';}
+ const ks=eo(prog(t,15.9,.5));$('sub').style.opacity=ks;$('sub').style.transform=`translateY(${(1-ks)*20}px)`;
+ $('risk').style.opacity=clamp(prog(t,16.3,.5));
+ $('floor').style.opacity=.7+.3*Math.sin(t*1.3);
+}
+render(0);
+</script></body></html>
