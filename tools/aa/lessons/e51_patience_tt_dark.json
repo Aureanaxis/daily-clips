@@ -1,0 +1,55 @@
+{
+  "palette": "gold",
+  "logo": "logo_gold.png",
+  "logoW": 300,
+  "kicker": "GOLD 101 · LESSON 51",
+  "scenes": [
+    {
+      "cap": "Can't stop <b>clicking</b>?",
+      "obj": "orb"
+    },
+    {
+      "cap": "Most days there's <b>no setup</b>.",
+      "obj": "chart"
+    },
+    {
+      "cap": "That's <b>fine</b>.",
+      "obj": "shield"
+    },
+    {
+      "cap": "Mark your <b>zone</b> first.",
+      "obj": "target"
+    },
+    {
+      "cap": "Set an <b>alert</b>. Walk away.",
+      "obj": "clock"
+    },
+    {
+      "cap": "Price comes to you. <b>Or it doesn't.</b>",
+      "obj": "grid"
+    },
+    {
+      "cap": "Wait for the candle <b>close</b>.",
+      "obj": "text",
+      "p": "CLOSE"
+    },
+    {
+      "cap": "No setup, <b>no trade</b>.",
+      "obj": "lock"
+    },
+    {
+      "cap": "Patience is a <b>skill</b>.",
+      "obj": "bulb"
+    },
+    {
+      "cap": "The wait <b>is</b> the work.",
+      "obj": "calendar"
+    }
+  ],
+  "risk": "Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.",
+  "end": {
+    "icon": "send",
+    "l1": "Follow for daily lessons",
+    "l2": "@aureanaxis"
+  }
+}
