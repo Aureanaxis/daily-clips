@@ -1,0 +1,15 @@
+{"palette":"gold","logo":"logo_gold.png","logoW":300,"kicker":"GOLD 101 · LESSON 52",
+ "scenes":[
+  {"cap":"Demo or <b>live</b>?","obj":"laptop"},
+  {"cap":"Demo is <b>practice</b>.","obj":"grid"},
+  {"cap":"Same chart. <b>No pressure.</b>","obj":"chart"},
+  {"cap":"Live feels <b>different</b>.","obj":"orb"},
+  {"cap":"Fear and greed <b>kick in</b>.","obj":"text","p":"FEAR"},
+  {"cap":"Prove your plan on <b>demo</b> first.","obj":"target"},
+  {"cap":"Then go live <b>small</b>.","obj":"coin","p":"0.01"},
+  {"cap":"Same rules. <b>Same stop.</b>","obj":"lock"},
+  {"cap":"Journal <b>both</b>.","obj":"calendar"},
+  {"cap":"Size up only when it's <b>consistent</b>.","obj":"shield"}
+ ],
+ "risk":"Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.",
+ "end":{"icon":"chat","l1":"Comment","l2":"“GOLD”"}}

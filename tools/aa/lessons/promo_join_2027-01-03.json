@@ -1,0 +1,17 @@
+{"palette":"gold","logo":"logo_gold.png","logoW":300,"kicker":"AUREAN AXIS",
+ "light":{"title":"Sunday.<br>Plan your <span style='color:#A97B2C'>week.</span>","sub":"Learn gold properly."},
+ "scenes":[
+  {"cap":"Sunday. <b>Plan</b> your week.","obj":"calendar"},
+  {"cap":"Most traders <b>wing it</b>.","obj":"orb"},
+  {"cap":"I did too. <b>For years.</b>","obj":"clock"},
+  {"cap":"Lost over <b>£65,000</b> learning.","obj":"coin","p":"£65K"},
+  {"cap":"Now we plan it <b>together</b>.","obj":"users"},
+  {"cap":"Daily gold <b>zones</b>, explained.","obj":"target"},
+  {"cap":"Live Zoom Q&A. <b>Every day.</b>","obj":"laptop"},
+  {"cap":"Weekly <b>mindset</b> calls.","obj":"bulb"},
+  {"cap":"Your own <b>1-to-1</b> mentor.","obj":"chat"},
+  {"cap":"Your account. <b>Withdraw any time.</b>","obj":"lock"},
+  {"cap":"Education first. <b>Not signals.</b>","obj":"shield"}
+ ],
+ "end":{"icon":"chat","l1":"Comment","l2":"“GOLD”"},
+ "risk":"Trading forex and CFDs is high risk. Only risk what you can afford to lose. Past results are not a guarantee of future results. Not financial advice."}
