@@ -1,0 +1,124 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#030303;color:#F0EEE8}
+#light{position:absolute;inset:0;background:#F3EEE4;z-index:20}
+#lightgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(169,123,44,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(169,123,44,.10) 1.5px,transparent 1.5px);background-size:120px 120px}
+.cap{position:absolute;left:60px;right:60px;top:250px;text-align:center;font-weight:600;font-size:60px;line-height:1.15;letter-spacing:-.5px;color:#F2EFE8;z-index:5}
+.cap b{font-weight:800;color:#F1CF7A}
+#floor{position:absolute;left:-200px;right:-200px;top:1300px;height:900px;background:radial-gradient(ellipse at 50% 0%,rgba(214,170,80,.35),rgba(214,170,80,0) 55%)}
+#beam{position:absolute;left:190px;width:700px;top:0;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(240,200,110,.12),rgba(0,0,0,0) 60%)}
+#dust{position:absolute;inset:0}
+#phone{position:absolute;left:218px;top:478px;width:644px;height:1018px;border-radius:66px;background:#000;border:3px solid rgba(241,207,122,.9);
+ box-shadow:0 0 30px rgba(241,207,122,.55),0 0 90px rgba(214,170,80,.35),inset 0 0 0 16px #0d0a05,inset 0 0 0 18px rgba(241,207,122,.35)}
+#scr{position:absolute;left:16px;top:16px;width:606px;height:980px;border-radius:50px;overflow:hidden;background:#000}
+.view{position:absolute;inset:0;padding:56px 24px 0}
+.eb{font-size:15px;letter-spacing:3px;color:#dec577;font-weight:600}
+.h1{font-size:40px;font-weight:700;color:#f3ead6;margin-top:6px}
+.sub{font-size:18px;color:#b9a77e;font-weight:500;margin-top:8px;line-height:1.4}
+.demo{display:inline-block;margin-left:12px;vertical-align:8px;font-size:15px;font-weight:600;color:#b9a77e;border:1.5px solid #2d2517;border-radius:20px;padding:3px 12px;letter-spacing:.3px}
+.pill{display:inline-block;padding:3px 13px;border-radius:20px;font-size:17px;font-weight:600;letter-spacing:.4px;line-height:24px}
+.long{border:1.5px solid rgba(98,196,138,.35);color:#62c48a}.short{border:1.5px solid rgba(236,106,94,.35);color:#ec6a5e}
+.warn{border:1.5px solid #624614;color:#dec577}.lossp{background:rgba(236,106,94,.13);color:#ec6a5e}
+.tcard{display:flex;gap:14px;padding:18px;border:1.5px solid #2d2517;border-radius:18px;background:#110d07;margin-top:12px}
+.tcard .l{flex:1;display:flex;flex-direction:column;gap:10px}
+.ln{display:flex;align-items:center;gap:12px;font-size:20px;color:#b9a77e;font-weight:500;font-variant-numeric:tabular-nums}
+.ln .ink{color:#f3ead6}
+.tcard .r{text-align:right;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.big{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums}
+.sm{font-size:19px;color:#b9a77e;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chip{border:1.5px solid rgba(222,197,119,.22);background:rgba(170,123,31,.05);border-radius:30px;padding:9px 18px;font-size:20px;color:#b9a77e;font-weight:500}
+.chip.on{border-color:#dec577;background:rgba(170,123,31,.16);color:#dec577;box-shadow:0 0 14px rgba(222,197,119,.45)}
+.lab{font-size:16px;letter-spacing:2.4px;color:#b9a77e;font-weight:600;margin-top:24px;text-transform:uppercase}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:#2d2517;border:1.5px solid #2d2517;border-radius:16px;overflow:hidden;margin-top:18px}
+.strip div{background:#110d07;padding:12px 14px}
+.strip .k{font-size:15px;color:#b9a77e;font-weight:500}.strip .v{font-size:23px;font-weight:600;color:#f3ead6;margin-top:4px;font-variant-numeric:tabular-nums}
+#sub{position:absolute;left:0;right:0;top:1555px;text-align:center;opacity:0}
+#sub span{display:inline-block;padding:18px 40px;border-radius:44px;border:3px solid #F1CF7A;background:rgba(20,15,6,.85);font-weight:800;font-size:34px;letter-spacing:4px;color:#F1CF7A;box-shadow:0 0 30px rgba(241,207,122,.45)}
+#risk{position:absolute;left:120px;right:120px;top:1700px;text-align:center;font-size:24px;line-height:1.45;color:#6d675d;opacity:0}
+
+.strip1{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:#2d2517;border:1.5px solid #2d2517;border-radius:16px;overflow:hidden;margin-top:18px}
+.strip1 div{background:#110d07;padding:12px 16px}
+.strip1 .k{font-size:15px;color:#b9a77e;font-weight:500}.strip1 .v{font-size:28px;font-weight:700;color:#f3ead6;margin-top:4px;font-variant-numeric:tabular-nums}
+.focus{margin-top:26px;padding:26px 24px;border:2px solid #dec577;border-radius:22px;background:#110d07;box-shadow:0 0 24px rgba(222,197,119,.35)}
+.focus .t{font-size:38px;font-weight:700;color:#f3ead6;line-height:1.25;margin-top:10px}
+.focus .a{font-size:28px;color:#b9a77e;line-height:1.45;margin-top:14px;padding:10px 12px;border-radius:12px}
+.sesbar{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:20px;color:#b9a77e;font-weight:500}
+.sesbar .nm{width:110px}.sesbar .bw{flex:1;height:16px;position:relative}
+.sesbar .b{position:absolute;top:0;height:16px;border-radius:8px}
+.sesbar .vv{width:80px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+</style></head><body>
+<div id="beam"></div><div id="floor"></div>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div id="phone"><div id="scr">
+ <!-- A/B/C: Trades with session chips -->
+ <div class="view" id="vA">
+  <div class="eb">LAST 30 DAYS</div>
+  <div class="h1">Trades<span class="demo">Demo account</span></div>
+  <div class="sub" id="cnt">Every MT5 fill grouped into positions. 41 positions match.</div>
+  <div class="strip1"><div><div class="k">Positions</div><div class="v" id="pn">41</div></div><div><div class="k">Average R</div><div class="v" id="ar">+0.2R</div></div></div>
+  <div class="chips" id="cF" style="margin-top:16px"></div>
+  <div id="lists" style="position:relative">
+   <div id="l0" style="position:absolute;left:0;right:0"></div><div id="l1" style="position:absolute;left:0;right:0"></div><div id="l2" style="position:absolute;left:0;right:0"></div>
+  </div>
+ </div>
+ <!-- D: this week's focus (coach screen card: title + next step) -->
+ <div class="view" id="vD" style="opacity:0">
+  <div class="eb">AI COACH<span class="demo" style="vertical-align:0">Demo account</span></div>
+  <div class="focus" id="fc" style="margin-top:220px"><div class="eb">THIS WEEK'S FOCUS</div>
+   <div class="t">Your best session is London, your weakest is Late NY</div>
+   <div class="a" id="act">Trade Late NY on a demo account until it shows a positive average.</div></div>
+ </div>
+</div></div>
+<div id="cap" class="cap"></div>
+<div id="sub"><span>KNOW YOUR HOURS</span></div>
+<div id="risk">Trading forex and CFDs is high risk. Only risk what you can afford to lose. Educational content only. Not financial advice.</div>
+<div id="light"><div id="lightgrid"></div>
+ <div style="position:absolute;left:0;right:0;top:640px;text-align:center;font-weight:700;font-size:34px;letter-spacing:6px;color:#A97B2C">GOLD 101</div>
+ <div style="position:absolute;left:60px;right:60px;top:720px;text-align:center;font-weight:800;font-size:100px;line-height:1.05;color:#16130E;letter-spacing:-2px">Your <span style="color:#A97B2C">BEST</span> session<br>tells you <span style="color:#A97B2C">WHEN</span></div>
+ <div style="position:absolute;left:0;right:0;top:1000px;text-align:center;font-weight:600;font-size:42px;color:#7A6F5E">Your journal already knows.</div>
+</div>
+<script src="common.js"></script><script>
+const CAPS=[[1.55,4.4,'Same setup.<br>Different <b>time of day</b>.'],[4.4,7.2,'Filter your trades<br>by <b>session</b>.'],
+ [7.2,10.0,'Now check your<br><b>weakest</b> one.'],[10.0,12.8,'The review names<br>the <b>pattern</b>.'],
+ [12.8,15.6,'Losing session?<br>Practise it on <b>demo</b>.'],[15.6,99,'Trade the hours<br><b>you trade best.</b>']];
+// demo positions; sessions follow sessionOfHour (UK clock): Asia 23-08, London 08-13, New York 13-17, Late NY 17-22
+const L=[
+ [['Long','30 Dec 09:14','London','+1.5R'],['Short','30 Dec 19:22','Late NY','−1.0R'],['Long','29 Dec 14:05','New York','+1.0R'],['Short','29 Dec 10:42','London','+2.0R']],
+ [['Long','30 Dec 09:14','London','+1.5R'],['Short','29 Dec 10:42','London','+2.0R'],['Long','23 Dec 08:36','London','−1.0R'],['Short','22 Dec 11:05','London','+1.0R']],
+ [['Short','30 Dec 19:22','Late NY','−1.0R'],['Long','29 Dec 20:48','Late NY','−1.0R'],['Long','23 Dec 18:10','Late NY','+1.0R'],['Short','22 Dec 21:15','Late NY','−0.5R']]];
+const card=p=>`<div class="tcard"><div class="l"><div class="ln"><span class="pill ${p[0]=='Long'?'long':'short'}">${p[0]}</span><span class="ink">${p[1]} UK</span></div><div class="ln"><span>${p[2]}</span></div></div><div class="r"><div class="big" style="color:${p[3][0]=='+'?'#62c48a':'#ec6a5e'}">${p[3]}</div></div></div>`;
+L.forEach((a,i)=>$('l'+i).innerHTML=a.map(card).join(''));
+$('cF').innerHTML=['All sessions','Asia','London','New York','Late NY'].map((x,i)=>`<span class="chip" id="f${i}">${x}</span>`).join('');
+const B=[['London',0.6],['New York',0.3],['Asia',0.1],['Late NY',-0.4]];
+//B.map((b,i)=>`<div class="sesbar"><span class="nm">${b[0]}</span><span class="bw"><span class="b" id="b${i}"></span></span><span class="vv" style="color:${b[1]>=0?'#62c48a':'#ec6a5e'}">${b[1]>0?'+':b[1]<0?'−':''}${Math.abs(b[1]).toFixed(1)}R</span></div>`).join('');
+const rnd=(()=>{let s=29;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
+const P=[...Array(70)].map(()=>[rnd()*1080,rnd()*1920,0.6+rnd()*2.4,rnd()*6.28,0.2+rnd()*0.6]);
+function dust(t){const c=$('dust').getContext('2d');c.clearRect(0,0,1080,1920);P.forEach(p=>{const y=(p[1]-t*30*p[4])%1920;const yy=y<0?y+1920:y;const a=.25+.25*Math.sin(t*2+p[3]);c.fillStyle=`rgba(241,207,122,${a})`;c.beginPath();c.arc(p[0]+Math.sin(t*.5+p[3])*12,yy,p[2],0,7);c.fill();});}
+const on=(id,v)=>$(id).classList.toggle('on',v);
+function render(t){
+ dust(t);
+ const lk=prog(t,1.35,.35);$('light').style.opacity=__LIGHT__?1-eio(lk):0;$('light').style.transform=`scale(${1+lk*.08})`;
+ const cp=CAPS.find(c=>t>=c[0]&&t<c[1]);const cap=$('cap');
+ if(cp){cap.innerHTML=cp[2];const k=eo(prog(t,cp[0],.35)),o=cp[1]>50?0:prog(t,cp[1]-.2,.2);cap.style.opacity=k*(1-o);cap.style.transform=`translateY(${(1-k)*20}px)`;}else cap.style.opacity=0;
+ $('phone').style.opacity=__LIGHT__?clamp(prog(t,1.3,.4)):1;
+ // filter: all until 5.2, London 5.2-8.0, Late NY from 8.0
+ const st=t<5.2?0:t<8.0?1:2;
+ on('f0',st==0);on('f2',st==1);on('f4',st==2);
+ for(let i=0;i<3;i++){const s=[0,5.2,8.0][i];$('l'+i).style.opacity=st==i?(i?eo(prog(t,s,.35)):1):0;$('l'+i).style.transform=`translateY(${st==i&&i?(1-eo(prog(t,s,.35)))*16:0}px)`;}
+ const N=[41,18,11][st],R=['+0.2R','+0.6R','−0.4R'][st];
+ $('cnt').textContent='Every MT5 fill grouped into positions. '+N+' positions match.';$('pn').textContent=N;$('ar').textContent=R;
+ $('ar').style.color=st==0?'#f3ead6':st==1?'#62c48a':'#ec6a5e';
+ const gl=st==1?Math.sin(clamp((t-5.4)/1.8)*Math.PI):st==2?Math.sin(clamp((t-8.2)/1.8)*Math.PI):0;
+ $('ar').style.textShadow=gl>0?`0 0 ${18*gl}px ${st==1?'rgba(98,196,138,.8)':'rgba(236,106,94,.8)'}`:'none';
+ // view D from 9.9
+ const cd=prog(t,9.9,.3);$('vA').style.opacity=1-cd;$('vD').style.opacity=cd;
+ if(0)B.forEach((b,i)=>{const k=eo(prog(t,10.3+i*.25,.5)),w=Math.abs(b[1])/0.6*50*k;const e=$('b'+i);e.style.width=w+'%';e.style.left=b[1]>=0?'50%':(50-w)+'%';e.style.background=b[1]>=0?'#62c48a':'#ec6a5e';e.style.boxShadow=i==0||i==3?`0 0 14px ${b[1]>=0?'rgba(98,196,138,.6)':'rgba(236,106,94,.6)'}`:'none';});
+ $('fc').style.opacity=eo(prog(t,10.2,.4));$('fc').style.transform=`translateY(${(1-eo(prog(t,10.2,.4)))*24}px)`;
+ const ag=seg(t,12.9,15.6)?Math.sin(clamp((t-12.9)/2.7)*Math.PI):0;
+ $('act').style.background=`rgba(222,197,119,${.14*ag})`;$('act').style.color=ag>.05?'#f3ead6':'#b9a77e';$('act').style.boxShadow=ag>0?`0 0 ${20*ag}px rgba(222,197,119,${.4*ag})`:'none';
+ const ks=eo(prog(t,15.9,.5));$('sub').style.opacity=ks;$('sub').style.transform=`translateY(${(1-ks)*20}px)`;
+ $('risk').style.opacity=clamp(prog(t,16.3,.5));
+ $('floor').style.opacity=.7+.3*Math.sin(t*1.3);
+}
+render(0);
+</script></body></html>
